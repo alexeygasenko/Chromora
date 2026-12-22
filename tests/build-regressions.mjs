@@ -31,6 +31,9 @@ test('the production minifier preserves stored settings and page/worker property
     windowSettings: {x: 50, y: 60, isOpen: true, collapsed: false},
     windowFilter: {x: 44, y: 55, colorLayout: 'horizontal', layoutSizes: {horizontal: {x: 44, y: 55, width: 740, height: 260}},
       isOpen: true, collapsed: true, sortPrimary: 'percent', sortSecondary: 'descending', showUnused: false},
+    gridLayout: {enabled: true, priority: 'windowMain', windows: {
+      windowMain: {x: 1000, y: 0, width: 400, height: 300},
+      windowFilter: {x: 1000, y: 300, width: 400, height: 500}}},
     hotkeys: {paintArea: 'AltLeft', paintAllArea: 'ControlLeft'}, flags: ['ftr-oWin'], filter: [2, 4]};
   const contract = {source: 'blue-marble', blobID: '123', revision: 5, requestSequence: 7, automatedClicks: [], hotkeys: {}, paintArea: true};
   // Use unquoted object keys, exactly the form that used to rename persisted fields.

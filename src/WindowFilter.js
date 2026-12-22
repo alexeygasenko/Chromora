@@ -1,5 +1,6 @@
 import ConfettiManager from "./confetttiManager";
 import Overlay, { minimizeIconExpanded } from "./Overlay";
+import {getWindowLayout} from './WindowLayout.js';
 import {
   closeIcon,
   colorHiddenIcon,
@@ -195,6 +196,9 @@ export default class WindowFilter extends Overlay {
     }
     this.buildWindow();
   }
+
+  /** Closes a filter opened temporarily to arrange the workspace. */
+  async closeLayoutPreview() {await this.#closeWindow();}
 
   /** Spawns a Color Filter window.
    * If another color filter window already exists, we DON'T spawn another!
@@ -601,6 +605,7 @@ export default class WindowFilter extends Overlay {
    * @since 0.95.0
    */
   #saveWindowLayoutSize(windowElement, layout) {
+    if (getWindowLayout(this.settingsManager)?.enabled) {return;}
     const layoutSize = this.#getWindowedLayoutSize(layout);
     if (!layoutSize || !windowElement?.isConnected) {return;}
 
@@ -618,6 +623,7 @@ export default class WindowFilter extends Overlay {
    * @since 0.95.0
    */
   #restoreWindowLayoutSize(windowElement, layout) {
+    if (getWindowLayout(this.settingsManager)?.enabled) {getWindowLayout(this.settingsManager).schedule(); return;}
     const layoutSize = this.#getWindowedLayoutSize(layout);
     if (!layoutSize || !windowElement?.isConnected) {return;}
 
@@ -1036,6 +1042,10 @@ export default class WindowFilter extends Overlay {
    * @since 0.92.0
    */
   #restoreWindowState(windowElement) {
+    if (getWindowLayout(this.settingsManager)?.enabled) {
+      this.initializeWindowState(windowElement, {visibility: false});
+      return;
+    }
     const windowState = this.#getWindowState();
     if (!windowState || !windowElement) {return;}
 
@@ -1083,6 +1093,7 @@ export default class WindowFilter extends Overlay {
    * @since 0.92.0
    */
   #saveWindowState(windowElement) {
+    if (getWindowLayout(this.settingsManager)?.enabled) {return;}
     const windowState = this.#getWindowState();
     if (!windowState || !windowElement?.isConnected || !windowElement.classList.contains('bm-windowed')) {return;}
     const collapsed = !!windowElement.querySelector('.bm-dragbar button[data-button-status="collapsed"]');

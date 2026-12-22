@@ -2,7 +2,7 @@
 
 [Install Chromora](../README.md#installation) · [Project home](../README.md) · [Website](https://alexeygasenko.github.io/Chromora/)
 
-Add your artwork, find an unfinished patch, and prepare your next draft. This guide walks through the controls in **Chromora 1.4.1**.
+Add your artwork, find an unfinished patch, and prepare your next draft. This guide walks through the controls in **Chromora 1.5.0**.
 
 Every screenshot in this guide was captured on Wplace in a real browser, with the **Glass** theme selected.
 
@@ -154,6 +154,10 @@ In **Settings → Hotkeys**, click a shortcut and press the key you want to use.
 ## Make it your space
 
 Move windows by their title bars, minimize them when you need more map space, and use Color Filter's resize grip and layout controls to fit the task. The main window, Templates, Settings, and Color Filter remember their positions and whether they were minimized. Templates, Settings, and Color Filter reopen after a reload only if you left them open. Your theme and the filter's separate layout sizes are saved too.
+
+Click the **Arrange windows** grid button in Chromora's title bar to set up a workspace on a **50 px grid**. Drag a title to move a window or its bottom-right corner to resize it. With a title or resize corner focused, the arrow keys change it by one cell. Press **Done** or **Escape** to finish; use **Arrange windows** again to adjust the layout.
+
+Arrangement temporarily opens all main workspace windows so you can place them together; windows opened just for arrangement close again when you finish. Both compact and fullscreen Color Filter follow the grid and remember separate positions and sizes. Settings and Color Filter may overlap each other; the main window and Templates stay separate. On a smaller browser window the layout temporarily moves and shrinks to fit. Enlarging the browser restores the saved places and sizes, including after a page reload at a smaller size.
 
 <img src="./assets/chromora-workspace-glass.png" alt="Chromora's Glass workspace over the live Wplace map" width="1100">
 

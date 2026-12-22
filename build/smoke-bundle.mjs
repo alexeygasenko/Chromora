@@ -198,6 +198,42 @@ try {
       assert.equal(await page.locator(idSelector('bm-filter-sort-secondary')).inputValue(), 'ascending');
       assert.equal(await page.locator(idSelector('bm-filter-show-unused')).isChecked(), true);
       checks += 4;
+
+      // Fullscreen Filter covers Main, so use keyboard activation of its layout control.
+      await page.getByRole('button', {name: 'Arrange windows', exact: true}).focus();
+      await page.keyboard.press('Enter');
+      const gridWindows = page.locator(`.${cssMap['bm-grid-window'] ?? 'bm-grid-window'}`);
+      await page.waitForFunction(() => JSON.parse(testStorage.get('bmUserSettings')).gridLayout?.enabled === true);
+      const settle = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
+      await settle();
+      assert.equal(await gridWindows.count(), 4, 'arranging shows all main workspace windows, including fullscreen Filter');
+      const checkGrid = async (width, height) => {
+        const rectangles = await gridWindows.evaluateAll(elements => elements.map(element => {
+          const {x, y, width, height} = element.getBoundingClientRect(); return {label: element.getAttribute('aria-label'), x, y, width, height};
+        }));
+        for (const rect of rectangles) {
+          for (const field of ['x', 'y', 'width', 'height']) {assert.equal(rect[field] % 50, 0);}
+          assert.ok(rect.x >= 0 && rect.y >= 0 && rect.x + rect.width <= width && rect.y + rect.height <= height);
+        }
+        for (let a = 0; a < rectangles.length; a++) {for (let b = a + 1; b < rectangles.length; b++) {
+          const r = rectangles[a], s = rectangles[b];
+          if (['Settings', 'Color Filter'].includes(r.label) && ['Settings', 'Color Filter'].includes(s.label)) {continue;}
+          assert.ok(r.x + r.width <= s.x || s.x + s.width <= r.x || r.y + r.height <= s.y || s.y + s.height <= r.y);
+        }}
+        checks++;
+        return rectangles;
+      };
+      await checkGrid(1280, 900);
+      await page.getByRole('button', {name: 'Finish arranging windows'}).click();
+      await settle();
+      const gridBefore = await checkGrid(1280, 900);
+      const preferred = await page.evaluate(() => JSON.parse(testStorage.get('bmUserSettings')).gridLayout);
+      await page.setViewportSize({width: 320, height: 480}); await settle();
+      await checkGrid(320, 480);
+      assert.deepEqual(await page.evaluate(() => JSON.parse(testStorage.get('bmUserSettings')).gridLayout), preferred);
+      await page.setViewportSize({width: 1280, height: 900}); await settle();
+      assert.deepEqual(await checkGrid(1280, 900), gridBefore, 'distributed grid restores preferred places after growing');
+      checks += 3;
     }
     assert.deepEqual(errors, [], 'persisted-window startup and reload must not throw in the shipped bundle');
     assert.deepEqual(remoteRequests, [], 'persisted-window fixtures must remain offline');

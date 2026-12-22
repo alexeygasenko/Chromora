@@ -1,0 +1,144 @@
+/* Workspace geometry is set by the grid coordinator, independently of themes. */
+.bm-window.bm-grid-window {
+  box-sizing: border-box !important;
+  width: var(--bm-grid-width) !important;
+  height: var(--bm-grid-height) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  resize: none !important;
+}
+.bm-grid-window > .bm-dragbar {
+  flex: 0 0 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.bm-grid-window > .bm-window-content {
+  flex: 1 1 auto;
+  min-height: 0 !important;
+  min-width: 0;
+  overflow: auto !important;
+}
+.bm-grid-window.bm-window-collapsed {
+  padding-block: 2px;
+}
+.bm-grid-window.bm-window-collapsed > .bm-window-content {display: none !important;}
+
+/* Main stays usable in a 200 × 150 grid rectangle, including narrow viewports. */
+#bm-window-main.bm-grid-window .bm-window-content {
+  flex: 1 1 auto;
+  max-height: none;
+  gap: 4px;
+  padding: 4px !important;
+  overflow: hidden !important;
+}
+#bm-window-main.bm-grid-window .bm-window-content > hr {display: none;}
+#bm-window-main.bm-grid-window .bm-main-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 0;
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#bm-window-main.bm-grid-window .bm-main-stat-card {min-height: 0; padding: 3px 4px;}
+#bm-window-main.bm-grid-window .bm-main-actions {flex: 0 0 auto; padding: 0;}
+#bm-window-main.bm-grid-window .bm-main-actions > button {
+  min-height: 26px;
+  padding: 2px 6px;
+  font-size: 13px;
+  line-height: 20px;
+}
+#bm-window-main.bm-grid-window {container-type: inline-size; container-name: bm-main-grid;}
+@container bm-main-grid (max-width: 300px) {
+  .bm-main-stat-label {font-size: 7px !important; letter-spacing: 0 !important;}
+  .bm-main-stat-value {font-size: 12px !important; letter-spacing: 0 !important;}
+  .bm-main-stat-card time {font-size: 11px !important; letter-spacing: 0 !important;}
+}
+.bm-grid-window .bm-resize-corner {display: none !important;}
+.bm-layout-editing .bm-grid-window:not(.bm-window-collapsed) .bm-resize-corner {
+  display: block !important;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  z-index: 10;
+  cursor: nwse-resize;
+  touch-action: none;
+  border-right: 3px solid var(--bm-text-primary);
+  border-bottom: 3px solid var(--bm-text-primary);
+  border-radius: 0 0 10px 0;
+}
+.bm-grid-resize {display: none;}
+.bm-layout-editing::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 8999;
+  pointer-events: none;
+  background-image: linear-gradient(to right, #47b9e355 1px, transparent 1px), linear-gradient(to bottom, #47b9e355 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.bm-layout-editing .bm-grid-window {outline: 2px solid #47b9e3; outline-offset: -2px;}
+.bm-layout-toolbar {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 16px);
+  z-index: 9010;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid #8edfff;
+  border-radius: 12px;
+  background: #17334ff2;
+  color: white;
+  font: 14px/1.4 'Segoe UI', sans-serif;
+  box-shadow: 0 4px 20px #0005;
+}
+.bm-layout-toolbar button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #b3eeff;
+  background: #e2f8ff;
+  color: #17334f;
+  cursor: pointer;
+}
+
+/* Keep the original horizontal palette and scroll; use the grid window's height. */
+#bm-window-filter.bm-grid-window.bm-filter-layout-horizontal .bm-window-content {
+  overflow: hidden !important;
+  padding-bottom: 0 !important;
+}
+#bm-window-filter.bm-grid-window.bm-filter-layout-horizontal .bm-container.bm-scrollable {
+  align-self: stretch;
+  height: 100%;
+  max-height: 100% !important;
+  margin-top: 0;
+  padding-bottom: 0;
+}
+#bm-window-filter.bm-grid-window.bm-filter-layout-horizontal #bm-filter-flex {
+  height: calc(100% - 4px);
+  grid-template-rows: repeat(2, minmax(var(--bm-filter-horizontal-row-height), 1fr));
+}
+#bm-window-filter.bm-grid-window.bm-filter-layout-horizontal .bm-filter-color {
+  min-height: 0;
+  margin-bottom: 0;
+}
+#bm-window-filter.bm-grid-window.bm-filter-layout-horizontal .bm-filter-container-rgb {
+  height: 100%;
+}
+#bm-window-filter.bm-grid-window.bm-filter-layout-horizontal .bm-filter-toolbar-horizontal {
+  align-self: stretch;
+  height: calc(100% - var(--bm-filter-horizontal-scrollbar-room));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  margin-top: 0;
+}

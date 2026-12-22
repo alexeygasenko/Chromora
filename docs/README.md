@@ -1,10 +1,10 @@
-<img src="./assets/chromora-header.png" alt="Chromora's white-haired, aqua-accented anime mascot holding a glass globe against bright sky, green hills, and water" width="1200">
+<img src="./assets/chromora-header.png" alt="Chromora 1.5.0 — 2D Graphic Y2K Wplace workspace banner with Chromora's Y2K anime mascot, 50 px snap grid, and pixel Earth globe" width="1200">
 
 # Make your next pixel easier to find
 
 Chromora brings template overlays, color progress, pixel highlights, and paint drafting to [Wplace](https://wplace.live/).
 
-Start with the [three-step installation guide](../README.md#installation), then use the [illustrated feature guide](./FEATURES.md) to find your way around Chromora **1.4.1**.
+Start with the [three-step installation guide](../README.md#installation), then use the [illustrated feature guide](./FEATURES.md) to find your way around Chromora **1.5.0**.
 
 | I want to… | Open |
 | --- | --- |

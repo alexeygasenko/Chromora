@@ -13,6 +13,7 @@ function iconMarkup(source, className = 'bm-button-icon') {
 }
 
 export const closeIcon = iconMarkup(closeAsset);
+export const gridIcon = '<svg class="bm-button-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 export const settingsIcon = iconMarkup(settingsAsset, 'bm-button-icon bm-button-icon-settings');
 export const templatesIcon = `
   <svg class="bm-button-icon bm-button-icon-templates" viewBox="0 0 24 24" fill="none" aria-hidden="true">

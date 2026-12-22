@@ -1,87 +1,133 @@
-<img src="./docs/assets/chromora-header.png" alt="Chromora's white-haired, aqua-accented anime mascot holding a glass globe against bright sky, green hills, and water" width="1200">
+<div align="center">
 
-# Chromora
+<a href="https://alexeygasenko.github.io/Chromora/">
+  <img src="./docs/assets/chromora-header.png" alt="Chromora 1.5.0 — 2D Graphic Y2K Wplace workspace banner with Chromora's Y2K anime mascot, 50 px snap grid, and pixel Earth globe" width="1280">
+</a>
 
-### Your next pixel, made clearer.
+<br>
 
-Bring your artwork to [Wplace](https://wplace.live/), see what still needs painting, and turn a small patch of the map into your next paint draft. Chromora keeps your templates, colors, and progress close at hand — with a little early-2000s optimism.
+[![Version 1.5.0](https://img.shields.io/badge/VERSION-1.5.0-c6ff1a?style=for-the-badge&labelColor=1a191f)](https://github.com/alexeygasenko/Chromora/releases/latest)
+[![Interactive Website](https://img.shields.io/badge/LIVE_DEMO-CHROMORA_SITE-00b0c8?style=for-the-badge&labelColor=1a191f)](https://alexeygasenko.github.io/Chromora/)
+[![50px Snap Grid](https://img.shields.io/badge/WORKSPACE-50PX_SNAP_GRID-f6f3ed?style=for-the-badge&labelColor=1a191f)](./docs/FEATURES.md#make-it-your-space)
+[![License MPL-2.0](https://img.shields.io/badge/LICENSE-MPL--2.0-ff6b42?style=for-the-badge&labelColor=1a191f)](./LICENSE.txt)
 
-[Get Chromora](#installation) · [Explore the website](https://alexeygasenko.github.io/Chromora/) · [Visual guide](./docs/FEATURES.md) · [Releases](https://github.com/alexeygasenko/Chromora/releases)
+<h3><code>YOUR PIXEL WORLD, ORGANIZED</code></h3>
 
-## Installation
+**Multi-template overlays, sortable color analytics, 3×3 pixel highlights, drag-to-draft patches, and a 50 px window snap grid for [Wplace](https://wplace.live/) — 100% inside your browser.**
 
-1. Install a userscript manager such as [Tampermonkey](https://www.tampermonkey.net/) in your browser.
-2. Open the [latest Chromora release](https://github.com/alexeygasenko/Chromora/releases/latest), choose `Chromora.user.js`, and confirm installation in your userscript manager.
-3. Refresh [wplace.live](https://wplace.live/). Open **Templates** in the Chromora title bar to add your first image.
+[**Get Chromora 1.5.0 →**](#install--01--02--03) · [**Try 5 Interactive Demos ↗**](https://alexeygasenko.github.io/Chromora/) · [**Illustrated Guide**](./docs/FEATURES.md) · [**Releases**](https://github.com/alexeygasenko/Chromora/releases)
 
-Working from this repository? The ready-to-install file is [`dist/Chromora.user.js`](./dist/Chromora.user.js). Open its raw contents or copy them into your userscript manager, save, and refresh Wplace.
+</div>
 
-This guide covers **Chromora 1.4.1**.
+---
 
-## Features
+## `INSTALL // 01 → 02 → 03`
 
-- **Keep your artwork together.** Save several templates, jump to them, and track each one separately.
-- **Find the next thing to paint.** Filter colors, spot wrong pixels, and outline empty areas.
-- **Prepare a draft with a drag.** Choose one color or all template colors, review the result, then press **Paint** yourself.
-- **Make the map feel like yours.** Pick Glass, Light, Dark, or Frutiger Aero, then arrange the windows around your artwork.
+| `01` Userscript Manager | `02` Install Chromora `1.5.0` | `03` Meet on Wplace |
+| :--- | :--- | :--- |
+| Install **[Tampermonkey](https://www.tampermonkey.net/)** for Chrome, Firefox, Edge, or Brave. | Open the **[latest release](https://github.com/alexeygasenko/Chromora/releases/latest)**, pick `Chromora.user.js`, and confirm install. | Refresh **[wplace.live](https://wplace.live/)**, click **Templates** in Chromora's title bar, and pin your first pixel artwork. |
 
-## Screenshots
+> Working directly from this repository? Open [`dist/Chromora.user.js`](./dist/Chromora.user.js), copy or install its raw contents in Tampermonkey, and refresh Wplace.
 
-The screenshots below were captured on Wplace in a real browser, using the **Glass** theme.
+---
 
-<img src="./docs/assets/chromora-workspace-glass.png" alt="A real Wplace workspace with Chromora's Glass interface over the map" width="1100">
+## `SYSTEM MODULES // 01 → 05`
 
-### A home for every template
+<div align="center">
+  <a href="https://alexeygasenko.github.io/Chromora/#templates">
+    <img src="./docs/assets/chromora-modules-strip.png" alt="Chromora's five interactive modules: MOD.01 Templates, MOD.02 Color Filter, MOD.03 Pixel Highlights, MOD.04 Area Drafting, MOD.05 50px Grid & Themes" width="1280">
+  </a>
+</div>
 
-Open **Templates** to add an image without replacing your existing work. Each card gives you a preview, coordinates, progress, and a **Go to** shortcut. Turn **Show on map** off to pause a template while keeping it in your library.
+<br>
 
-<img src="./docs/assets/chromora-templates-glass.png" alt="A template card on Wplace in the Glass theme, showing its preview, coordinates, progress, and controls" width="560">
+| Module | System | Highlights |
+| :--- | :--- | :--- |
+| **`MOD.01`** | **Multi-Template Library** | Pin multiple overlays simultaneously, jump with **Go to**, pause with **Show on map**, sample coordinates with **Use last map click**, or paste all 4 numbers at once. |
+| **`MOD.02`** | **Color Filter & Analytics** | Hide/isolate exact Wplace colors across **Horizontal**, **Vertical**, and **Fullscreen** views with loaded tiles, remaining pixels, rough finish ETA, and persistent sorting. |
+| **`MOD.03`** | **Pixel Highlight Scanner** | Cycle **Wrong pixels → Missing areas → Off** with animated multicolor target rings, cyan gap contours, and a live-customizable **3 × 3 marker pattern**. |
+| **`MOD.04`** | **Playable Area Drafting** | Drag a patch for the selected color (`Left Alt`) or all template colors (`Left Ctrl`) inside your live charge pool — Chromora stages the draft and you press **Paint**. |
+| **`MOD.05`** | **50 px Snap Grid & 4 Themes** | Click **Arrange windows** to align and resize every window on a **50 px grid** (mouse drag or arrow keys) with viewport auto-fit & restore, plus **Glass**, **Light**, **Dark**, and **Frutiger Aero**. |
 
-Choose your image's **top-left pixel** on the map. The coordinate picker fills **Tile X / Y** and **Pixel X / Y** for you; **Use last map click** recalls your latest selection. You can also type the numbers or paste all four coordinates into one field. Check the position, then press **Create**.
+---
 
-### Less searching, more painting
+## `MOD.01` // ONE GLOBE. ROOM FOR EVERY IDEA.
 
-**Color Filter** shows what is done and what remains. Hide colors with the eye buttons, use **None / All** for the whole list, and switch between a slim horizontal strip, a vertical list, or a roomy fullscreen view.
+Open **Templates** to manage multiple pixel-art overlays without overwriting active projects. Each card displays a thumbnail, coordinates, live completion %, and a **Go to** jump shortcut. Toggle **Show on map** off to pause an overlay cleanly without deleting it.
 
-<img src="./docs/assets/chromora-filter-horizontal-glass.png" alt="Glass Color Filter on Wplace, arranged horizontally with a progress count for each color" width="1100">
+<div align="center">
+  <img src="./docs/assets/chromora-workspace-glass.png" alt="Real Wplace workspace with Chromora's Glass interface over the live map" width="1100">
+</div>
 
-Use a color's highlight button to cycle through **wrong pixels → empty areas → off**. Missing areas get clear outlines, so the next patch of work is easy to find.
+<br>
 
-<img src="./docs/assets/chromora-highlight-missing.png" alt="Cyan outlines around unpainted areas that need Light Slate Blue on the real Wplace artwork" width="1000">
+<div align="center">
+  <img src="./docs/assets/chromora-templates-glass.png" alt="Chromora template library card showing preview, coordinates, progress bar, and Go to control" width="560">
+</div>
 
-[Explore filter layouts, sorting, and highlights →](./docs/FEATURES.md#find-your-next-pixels)
+Click your artwork's **top-left pixel** on the map to fill `Tile X, Tile Y, Pixel X, Pixel Y` automatically, recall it anytime with **Use last map click**, or paste all four numbers into any single coordinate field.
 
-### Drag an area. Check the draft. Paint.
+---
 
-| What you want to prepare | Default shortcut |
-| --- | --- |
-| Empty pixels that match the selected Wplace color | Hold **Left Alt** and drag |
-| Empty pixels using every color in your template | Hold **Left Ctrl** and drag |
+## `MOD.02` & `MOD.03` // FILTER COLORS. SPOT EVERY GAP.
 
-You can also use the two area buttons on the right side of the map. Chromora adds pixels to Wplace's draft within your available **charges**. Review or clear the draft, then press Wplace's **Paint** button when you are ready.
+**Color Filter** tracks painted vs. remaining pixels per color. Toggle eye buttons to isolate single hues, use **None / All**, and expand to **Fullscreen** for tile counts, completion percentages, rough finish ETA, and persistent multi-mode sorting.
 
-<img src="./docs/assets/chromora-paint-template.png" alt="The lower all-colors area button active on the right side of the Wplace map" width="150">
+<div align="center">
+  <img src="./docs/assets/chromora-filter-horizontal-glass.png" alt="Glass Color Filter in Horizontal mode over Wplace" width="1100">
+</div>
 
-*The all-colors area button is highlighted, ready for a drag.*
+Click any color's highlight reticle to cycle **Wrong pixels → Missing areas → Off**. Misplaced colors get concentric target rings; unpainted patches receive glowing cyan contours shaped by your custom **3 × 3 highlight marker**.
 
-Prefer different keys? Change either shortcut in **Settings → Hotkeys**. [Explore both drafting modes and shortcuts →](./docs/FEATURES.md#prepare-a-paint-draft)
+<div align="center">
+  <img src="./docs/assets/chromora-highlight-missing.png" alt="Cyan missing-area outlines highlighting unpainted pixels on a real Wplace artwork" width="1000">
+</div>
 
-### A brighter place to create
+[`FILTER & HIGHLIGHT DOCS →`](./docs/FEATURES.md#find-your-next-pixels)
 
-Choose **Glass**, **Light**, **Dark**, or **Frutiger Aero** in **Settings → Appearance**. Frutiger Aero brings sky-blue glass, glossy controls, fresh green accents, and its own Exo 2 and PT Sans fonts. Your choice stays with you after a reload; the screenshot below shows Glass.
+---
 
-<img src="./docs/assets/chromora-settings-glass.png" alt="Chromora Settings on Wplace with Glass selected and all four theme choices available" width="800">
+## `MOD.04` // CHOOSE A PATCH. DRAFT SAFELY.
 
-[Explore themes and window controls →](./docs/FEATURES.md#make-it-your-space)
+| Map Button / Draft Scope | Default Shortcut | Behavior |
+| :--- | :--- | :--- |
+| **Top circular map button** — Selected Wplace color only | `Left Alt` + drag | Stages only missing pixels matching your currently active Wplace palette color. |
+| **Bottom circular map button** — All template colors | `Left Ctrl` + drag | Stages missing pixels across every visible color in your template. |
 
-## Explore more
+<div align="center">
+  <img src="./docs/assets/chromora-paint-template.png" alt="Active lower all-colors area drafting button on the right side of the Wplace map" width="150">
+</div>
 
-The [illustrated guide](./docs/FEATURES.md) covers the main window, overlay toggle, template progress and deletion, all Color Filter layouts, custom highlights, shortcuts, and recovery tools.
+Chromora strictly respects your live **charge** limit and never auto-paints — review, clear, or tweak your draft, then click Wplace's **Paint** button yourself. Both shortcuts can be rebound in **Settings → Hotkeys**. [`DRAFTING DOCS →`](./docs/FEATURES.md#prepare-a-paint-draft)
 
-Found something that needs work? [Report a bug or suggest a feature](https://github.com/alexeygasenko/Chromora/issues). For project details, see [the documentation](./docs/README.md), [contributing](./docs/CONTRIBUTING.md), and [security](./docs/SECURITY.md).
+---
 
-## Built on Blue Marble
+## `MOD.05` // 50 PX SNAP GRID & 4 BUILT-IN THEMES.
 
-Chromora is an independent fork of [Blue Marble by SwingTheVine](https://github.com/SwingTheVine/Wplace-BlueMarble). The original architecture, license notices, and [contributor credits](./docs/CREDITS.md) are preserved.
+- **Arrange windows (`50 px grid`)**: Click the grid button in Chromora's title bar to align **Main**, **Templates**, **Settings**, and **Color Filter** onto crisp 50 px cells via drag, corner resize, or arrow keys. Compact and fullscreen Color Filter remember separate grid layouts, Settings and Color Filter may overlap while Main and Templates stay clear, and narrower browser viewports adapt temporarily and restore your exact saved layout when enlarged.
+- **4 live themes**: Switch anytime between **Glass**, **Light**, **Dark**, and **Frutiger Aero** (with bundled **Exo 2** and **PT Sans** fonts — zero external font CDNs).
 
-Chromora is not an official Blue Marble or Wplace project and is not affiliated with a userscript manager. It is distributed under the **Mozilla Public License 2.0**; see [LICENSE.txt](./LICENSE.txt).
+<div align="center">
+  <img src="./docs/assets/chromora-settings-glass.png" alt="Chromora Settings window on Wplace showing Glass, Light, Dark, and Frutiger Aero themes" width="800">
+</div>
+
+[`THEMES & GRID DOCS →`](./docs/FEATURES.md#make-it-your-space)
+
+---
+
+## `MOD.06` // TECHNICAL SPECS & RESOURCES
+
+| Area | Details |
+| :--- | :--- |
+| **Storage & Privacy** | 100% local inside your userscript manager storage; zero analytics, tracking, or external font requests. |
+| **Performance** | Automatic transparent tile skipping on large sprite imports, bounded concurrent rendering, and zero stale overlay overwrites. |
+| **Migration & Safety** | Built-in **Template Wizard** upgrades legacy storage cleanly; strict origin/path validation across page bridges. |
+| **Documentation** | [Live Interactive Website](https://alexeygasenko.github.io/Chromora/) · [Illustrated Guide](./docs/FEATURES.md) · [Docs Index](./docs/README.md) · [Contributing](./docs/CONTRIBUTING.md) · [Security](./docs/SECURITY.md) · [Issues](https://github.com/alexeygasenko/Chromora/issues) |
+
+---
+
+## `CREDITS & LICENSE`
+
+Chromora is an independent open-source fork of **[Blue Marble by SwingTheVine](https://github.com/SwingTheVine/Wplace-BlueMarble)**. Original architecture, license notices, and [contributor credits](./docs/CREDITS.md) are preserved.
+
+Chromora is independent from Wplace and not affiliated with any userscript manager. Distributed under the **Mozilla Public License 2.0** — see [LICENSE.txt](./LICENSE.txt).

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-preview-theme="glass" data-active-module="0">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A brighter workspace for Wplace. Keep your templates together, find unfinished pixels, and prepare your next patch with Chromora.">
-  <meta name="theme-color" content="#d9f4ff">
+  <meta name="description" content="A brighter workspace for Wplace. Keep your templates together, filter colors, spotlight unfinished pixels, arrange windows on a 50px grid, and prepare your next paint draft with Chromora.">
+  <meta name="theme-color" content="#e9e5de">
   <meta property="og:title" content="Chromora — Make something colorful">
   <meta property="og:description" content="Your artwork. Your colors. Your little corner of the world. Meet a friendlier workspace for Wplace.">
   <meta property="og:type" content="website">
@@ -12,67 +12,1000 @@
   <meta property="og:image" content="https://alexeygasenko.github.io/Chromora/assets/art/chromora-banner.webp">
   <title>Chromora — Make something colorful</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="preload" href="./assets/fonts/Exo2-600-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/fonts/PTSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=a65f5fe14e97">
-  <script src="./script.js?v=c0b986fbd806" defer></script>
+  <link rel="preload" href="./assets/fonts/RacingSansOne-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/Kanit-800-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/PlusJakartaSans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/SpaceMono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/Michroma-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=2026y2k17">
+  <script type="module" src="./script.js?v=2026y2k17"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Crisp 2D Y2K Metallic Preloader Curtain -->
+  <div id="y2k-preloader" class="y2k-preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">CHROMORA<span class="brand-dot">.</span></div>
+      <div class="preloader-track"><div class="preloader-fill" data-loader-bar></div></div>
+      <div class="preloader-meta">
+        <span>BOOT // MULTI-MODULE 3D ENGINE</span>
+        <span class="preloader-pct" data-loader-pct>00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offset Contextual Telemetry Tag (never covers the native cursor) -->
+  <div id="y2k-cursor" class="y2k-cursor" aria-hidden="true">
+    <span class="cursor-pill" data-cursor-label></span>
+  </div>
+
+  <!-- Crisp 2D Right-Edge Scroll Telemetry Strip -->
+  <aside class="scroll-rail" aria-label="Page modules">
+    <span class="rail-pct" data-scroll-pct>00%</span>
+    <div class="rail-track"><i data-scroll-bar></i></div>
+    <nav class="rail-dots" aria-label="Quick module jump">
+      <a href="#top" class="rail-dot is-active" data-rail="top" title="MOD.00 Hero"><span>00</span></a>
+      <a href="#templates" class="rail-dot" data-rail="templates" title="MOD.01 Templates"><span>01</span></a>
+      <a href="#colors" class="rail-dot" data-rail="colors" title="MOD.02 Color Filter"><span>02</span></a>
+      <a href="#highlights" class="rail-dot" data-rail="highlights" title="MOD.03 Highlights"><span>03</span></a>
+      <a href="#draft" class="rail-dot" data-rail="draft" title="MOD.04 Area Drafting"><span>04</span></a>
+      <a href="#themes" class="rail-dot" data-rail="themes" title="MOD.05 Themes"><span>05</span></a>
+      <a href="#power-tools" class="rail-dot" data-rail="power-tools" title="MOD.06 Power Tools"><span>06</span></a>
+      <a href="#install" class="rail-dot" data-rail="install" title="MOD.07 Install"><span>07</span></a>
+    </nav>
+  </aside>
+
+  <!-- Three.js Full-Viewport Refined Multi-Module Architectural 3D World -->
+  <canvas id="y2k-canvas" class="y2k-canvas" aria-hidden="true"></canvas>
+
+  <!-- Warm Flat Brushed-Silver Metallic 2D Grid Backdrop -->
+  <div class="metallic-backdrop" aria-hidden="true">
+    <div class="metallic-sheen"></div>
+    <div class="metallic-grid"></div>
+    <div class="warm-glow glow-peach"></div>
+    <div class="warm-glow glow-aqua"></div>
+  </div>
+
+  <!-- Vector Icons (including pixel-centered Chromora Window Controls!) + Liquid Metaball Mask -->
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <filter id="y2k-goo-filter">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur"/>
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -9" result="goo"/>
+      </filter>
+      <mask id="mascot-liquid-mask" maskUnits="objectBoundingBox" maskContentUnits="userSpaceOnUse">
+        <rect x="0" y="0" width="600" height="900" fill="black"/>
+        <g id="mascot-blob-group" filter="url(#y2k-goo-filter)" fill="white">
+          <circle cx="-200" cy="-200" r="110"/>
+          <circle cx="-200" cy="-200" r="88"/>
+          <circle cx="-200" cy="-200" r="70"/>
+          <circle cx="-200" cy="-200" r="56"/>
+          <circle cx="-200" cy="-200" r="44"/>
+          <circle cx="-200" cy="-200" r="34"/>
+        </g>
+      </mask>
+    </defs>
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
     <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></symbol>
     <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5c4 2 10 2 14 0M5 17.5c4-2 10-2 14 0"/></symbol>
     <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5ZM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="icon-pixel" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
     <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+    <!-- Crisp Mathematically Centered Chromora Window Chrome Icons -->
+    <symbol id="icon-ch-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-ch-close" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="icon-ch-grid" viewBox="0 0 16 16"><rect x="2.2" y="2.2" width="4.5" height="4.5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9.3" y="2.2" width="4.5" height="4.5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.2" y="9.3" width="4.5" height="4.5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9.3" y="9.3" width="4.5" height="4.5" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="icon-ch-gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.8v1.8M8 12.4v1.8M1.8 8h1.8M12.4 8h1.8M3.6 3.6l1.3 1.3M11.1 11.1l1.3 1.3M12.4 3.6l-1.3 1.3M4.9 11.1l-1.3 1.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   </svg>
+
+  <!-- CRISP 2D GRAPHIC Y2K ARCHITECTURAL TOP HEADER BAR -->
   <header class="site-header">
-    <div class="nav-shell wrap">
-      <a class="brand" href="#top" aria-label="Chromora home"><span class="brand-orb" aria-hidden="true"><svg class="icon"><use href="#icon-globe"/></svg></span><span>chromora<span class="brand-dot">.</span></span></a>
-      <nav class="primary-nav" aria-label="Main navigation"><a href="#explore">Explore</a><a href="#themes">Themes</a><a href="#install">Get started</a></nav>
-      <a class="button button-small button-glass nav-download" href="https://github.com/alexeygasenko/Chromora/releases/latest"><svg class="icon"><use href="#icon-download"/></svg><span>Download</span></a>
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Chromora home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon"><use href="#icon-globe"/></svg>
+        </span>
+        <span class="brand-word">CHROMORA<span class="brand-dot">.</span></span>
+        <span class="brand-ver">V1.5.0</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main module navigation">
+        <a href="#templates"><span class="nav-idx">[01]</span><span class="roll-wrap"><span class="roll-inner"><span>Templates</span><span>Templates</span></span></span></a>
+        <a href="#colors"><span class="nav-idx">[02]</span><span class="roll-wrap"><span class="roll-inner"><span>Filter</span><span>Filter</span></span></span></a>
+        <a href="#highlights"><span class="nav-idx">[03]</span><span class="roll-wrap"><span class="roll-inner"><span>Highlights</span><span>Highlights</span></span></span></a>
+        <a href="#draft"><span class="nav-idx">[04]</span><span class="roll-wrap"><span class="roll-inner"><span>Draft</span><span>Draft</span></span></span></a>
+        <a href="#themes"><span class="nav-idx">[05]</span><span class="roll-wrap"><span class="roll-inner"><span>Themes</span><span>Themes</span></span></span></a>
+        <a href="#power-tools"><span class="nav-idx">[06]</span><span class="roll-wrap"><span class="roll-inner"><span>Tools</span><span>Tools</span></span></span></a>
+        <a href="#install"><span class="nav-idx">[07]</span><span class="roll-wrap"><span class="roll-inner"><span>Install</span><span>Install</span></span></span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-fx-btn" data-pulse-3d data-cursor="BURST 3D FX" title="Trigger active module 3D scene pulse" aria-label="Trigger active module 3D scene pulse">
+          <svg class="icon icon-spark"><use href="#icon-spark"/></svg>
+          <span>SCENE FX</span>
+        </button>
+        <a class="nav-dl-btn" href="https://github.com/alexeygasenko/Chromora/releases/latest" data-cursor="GET SCRIPT">
+          <svg class="icon"><use href="#icon-download"/></svg>
+          <span class="roll-wrap"><span class="roll-inner"><span>Download</span><span>Download</span></span></span>
+        </a>
+      </div>
     </div>
   </header>
+
   <main id="main" tabindex="-1">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-scenery" aria-hidden="true"><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><span class="bubble bubble-one"></span><span class="bubble bubble-two"></span><span class="bubble bubble-three"></span><span class="hero-hill"></span></div>
-      <div class="hero-mascot"><img src="./assets/art/chromora-mascot.webp" alt="Chromora’s anime mascot, with silver and aqua hair, a green leaf clip, and a glowing blue globe" width="1024" height="1536" fetchpriority="high"></div>
-      <div class="wrap hero-content">
-        <p class="eyebrow hero-eyebrow"><span class="sparkle" aria-hidden="true">✦</span> A brighter workspace for Wplace</p>
-        <h1 id="hero-title">Make something<br><span>colorful.</span></h1>
-        <p class="hero-lede">Your artwork. Your colors. Your little corner of the world. Bring it all together with Chromora.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#install">Let’s get started <svg class="icon"><use href="#icon-arrow"/></svg></a><a class="text-link" href="#explore">Take a look around <span aria-hidden="true">↓</span></a></div>
-        <p class="hero-note"><svg class="icon"><use href="#icon-check"/></svg> Free, open source, and made for your browser.</p>
+    <!-- ==================================================================
+         MOD.00 — HERO STAGE (3D BG: 640-VOXEL PIXEL EARTH GLOBE + CAD GIMBALS)
+         ================================================================== -->
+    <section class="module-block module-hero" id="top" data-scene-module="0" aria-labelledby="hero-title">
+      <div class="wrap-wide hero-grid">
+        <div class="hero-content">
+          <div class="hero-badges hero-anim" style="--d:0">
+            <span class="tag-live"><span class="led-sq" aria-hidden="true"></span>MOD.00 // WPLACE OVERLAY LIVE</span>
+            <span class="tag-spec">VER 1.5.0 · MPL-2.0</span>
+          </div>
+
+          <p class="eyebrow hero-eyebrow hero-anim" style="--d:1">
+            <svg class="icon icon-spark" aria-hidden="true"><use href="#icon-spark"/></svg>
+            Your pixel world, organized
+          </p>
+
+          <h1 id="hero-title" class="hero-title">
+            <span class="line-mask"><span class="line-in title-ink" style="--d:2">MAKE SOMETHING</span></span>
+            <span class="line-mask"><span class="line-in title-accent" style="--d:3">COLORFUL.</span></span>
+          </h1>
+
+          <p class="hero-lede hero-anim" style="--d:4">
+            Pin multiple pixel-art templates onto the Wplace globe, filter and sort colors, spotlight wrong or missing pixels, snap windows onto a 50 px grid, and prepare paint drafts in seconds — 100% inside your browser.
+          </p>
+
+          <div class="hero-actions hero-anim" style="--d:5">
+            <a class="btn btn-acid btn-lg" href="#install" data-magnetic="0.18" data-cursor="INSTALL">
+              <span class="roll-wrap"><span class="roll-inner"><span>Let’s get started</span><span>Let’s get started</span></span></span>
+              <svg class="icon"><use href="#icon-arrow"/></svg>
+            </a>
+            <a class="btn btn-paper btn-lg" href="#templates" data-magnetic="0.16" data-cursor="LIVE DEMOS">
+              <span class="roll-wrap"><span class="roll-inner"><span>Try interactive demos</span><span>Try interactive demos</span></span></span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <ul class="hero-specs hero-anim" style="--d:6" aria-label="Key highlights">
+            <li><svg class="icon"><use href="#icon-check"/></svg>Free &amp; open source</li>
+            <li><svg class="icon"><use href="#icon-layers"/></svg>5 playable product modules below</li>
+            <li><svg class="icon"><use href="#icon-sun"/></svg>7 bespoke 3D architectural scenes</li>
+          </ul>
+        </div>
+
+        <!-- Hero Giant Free-Standing Mascot over Live 3D Pixel-Art Earth Globe -->
+        <div class="hero-stage" data-parallax-stage data-liquid-reveal data-cursor="LIQUID FX">
+          <div class="stage-reticle" aria-hidden="true"></div>
+          <div class="stage-tag stage-tag-top" aria-hidden="true">
+            <span class="led-sq"></span>
+            <span>3D SCENE :: PIXEL EARTH GLOBE</span>
+          </div>
+          <div class="stage-tag stage-tag-mid" aria-hidden="true">
+            <span class="tag-code">TEMPLATE :: 915,550 PX</span>
+            <span class="tag-bar"><i></i></span>
+          </div>
+          <div class="hero-mascot">
+            <img class="mascot-base" src="./assets/art/chromora-mascot-y2k.webp?v=5" alt="Chromora’s 2D Y2K anime mascot in an acid-lime and white corset, silver cropped jacket, pleated charcoal skirt, and metallic platform high heels lifting a glowing pixel-art Earth globe" width="593" height="1240" fetchpriority="high">
+            <img class="mascot-holo" src="./assets/art/chromora-mascot-y2k.webp?v=5" alt="" aria-hidden="true" width="593" height="1240">
+          </div>
+          <div class="hero-caption">
+            <span class="led-sq led-peach" aria-hidden="true"></span>
+            <span>HOVER FOR LIQUID FX // CLICK SCENE FX TO PULSE 3D</span>
+          </div>
+        </div>
       </div>
-      <div class="hero-caption"><span class="caption-dot" aria-hidden="true"></span> A little pixel. A little possibility.</div>
+
+      <!-- Crisp 2D High-Contrast Y2K Ticker Band -->
+      <div class="y2k-marquee" data-velocity-marquee aria-label="Chromora highlights">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span><strong>LESS SEARCHING · MORE CREATING</strong></span>
+            <span class="m-star" aria-hidden="true">✦</span>
+            <span>MOD.01 MULTI-TEMPLATE LIBRARY</span>
+            <span class="m-star" aria-hidden="true">✦</span>
+            <span>MOD.02 SORTABLE COLOR FILTER</span>
+            <span class="m-star" aria-hidden="true">✦</span>
+            <span>MOD.03 3×3 PIXEL HIGHLIGHT SCANNER</span>
+            <span class="m-star" aria-hidden="true">✦</span>
+            <span>MOD.04 DRAG-TO-DRAFT PATCHES</span>
+            <span class="m-star" aria-hidden="true">✦</span>
+            <span>MOD.05 50PX SNAP GRID &amp; 4 THEMES</span>
+            <span class="m-star" aria-hidden="true">✦</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span><strong>LESS SEARCHING · MORE CREATING</strong></span>
+            <span class="m-star">✦</span>
+            <span>MOD.01 MULTI-TEMPLATE LIBRARY</span>
+            <span class="m-star">✦</span>
+            <span>MOD.02 SORTABLE COLOR FILTER</span>
+            <span class="m-star">✦</span>
+            <span>MOD.03 3×3 PIXEL HIGHLIGHT SCANNER</span>
+            <span class="m-star">✦</span>
+            <span>MOD.04 DRAG-TO-DRAFT PATCHES</span>
+            <span class="m-star">✦</span>
+            <span>MOD.05 50PX SNAP GRID &amp; 4 THEMES</span>
+            <span class="m-star">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2D Graphic Overview Metrics + Session Flow -->
+      <div class="wrap-wide overview-band reveal" aria-label="Chromora overview and painting workflow">
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="stat-code">[01]</span>
+            <span class="stat-num">1M+</span>
+            <strong>Pixel Templates</strong>
+            <p>Track massive collaborative artworks with per-color progress and live tile analytics.</p>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-code">[02]</span>
+            <span class="stat-num">50 px</span>
+            <strong>Workspace Snap Grid</strong>
+            <p>Arrange and resize every floating window cleanly with mouse drag or arrow-key nudging.</p>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-code">[03]</span>
+            <span class="stat-num">3 × 3</span>
+            <strong>Custom Marker Grid</strong>
+            <p>Build your own pixel-highlight pattern or switch between Cross, X, and Full presets.</p>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-code">[04]</span>
+            <span class="stat-num">4</span>
+            <strong>Built-In Themes</strong>
+            <p>Switch live between translucent Glass, Light, Dark, and bundled Frutiger Aero.</p>
+          </div>
+        </div>
+
+        <div class="workflow-bar">
+          <span class="tag-spec">SESSION FLOW //</span>
+          <ol class="workflow-steps">
+            <li><a href="#templates"><strong>01</strong> Pin coordinates</a></li>
+            <li><a href="#colors"><strong>02</strong> Filter &amp; sort colors</a></li>
+            <li><a href="#highlights"><strong>03</strong> Scan errors &amp; gaps</a></li>
+            <li><a href="#draft"><strong>04</strong> Drag draft &amp; paint</a></li>
+            <li><a href="#themes"><strong>05</strong> Snap &amp; style UI</a></li>
+          </ol>
+        </div>
+      </div>
     </section>
-    <div class="welcome-strip"><div class="wrap welcome-inner"><p>Less searching.<br><strong>More creating.</strong></p><ul><li><svg class="icon"><use href="#icon-layers"/></svg>Your templates, together</li><li><svg class="icon"><use href="#icon-pixel"/></svg>Every missing pixel, visible</li><li><svg class="icon"><use href="#icon-sun"/></svg>Four ways to feel at home</li></ul></div></div>
-    <section class="section wrap" id="explore" aria-labelledby="explore-title">
-      <div class="section-heading"><p class="eyebrow">A place for every pixel</p><h2 id="explore-title">Big ideas.<br><span class="text-blue">Beautifully small steps.</span></h2><p>Keep an eye on your progress, find your next color, and pick up where you left off. Chromora sits right on the Wplace map.</p></div>
-      <figure class="workspace-figure glass-frame"><div class="frame-bar"><span class="frame-orb" aria-hidden="true"></span><span>Your creative corner of Wplace</span><span class="frame-dots" aria-hidden="true">● ● ●</span></div><a class="image-link" href="./assets/examples/chromora-workspace-glass.webp" data-lightbox data-caption="The Chromora workspace in Glass, captured on Wplace."><img src="./assets/examples/chromora-workspace-glass.webp" alt="Chromora in Glass on the Wplace map, with template artwork and its floating workspace" width="2560" height="1088" loading="lazy"></a><figcaption>Captured on Wplace in the Glass theme. <span>Click any example to see it up close.</span></figcaption></figure>
-      <div class="small-features"><div><span class="small-feature-icon" aria-hidden="true">↗</span><p><strong>A window that fits</strong>Move, resize, or tuck the windows away. Their positions are remembered.</p></div><div><span class="small-feature-icon" aria-hidden="true">◷</span><p><strong>Your progress, in view</strong>See droplets, the next level, and your charge timer in one small window.</p></div><div><span class="small-feature-icon" aria-hidden="true">◉</span><p><strong>Easy on your map</strong>Keep the artwork visible while you check the details that matter.</p></div></div>
+
+    <!-- ==================================================================
+         MOD.01 — MULTI-TEMPLATE LIBRARY
+         GIANT UNBOXED MASCOT LEFT | HEADING + LIVE SIM.01 RIGHT
+         ================================================================== -->
+    <section class="module-block module-alt" id="templates" data-scene-module="1" aria-labelledby="templates-title">
+      <div class="module-bar">
+        <div class="wrap-wide module-bar-inner">
+          <span class="mod-id"><i class="mod-pip pip-aqua"></i>MOD.01 // MULTI-TEMPLATE ENGINE</span>
+          <span class="mod-scene-tag">3D BG :: CARTOGRAPHIC ATLAS &amp; BEACONS</span>
+          <span class="mod-reg" aria-hidden="true">[+] 01 / 07</span>
+        </div>
+      </div>
+
+      <div class="wrap-wide module-body reveal">
+        <div class="module-showcase">
+          <!-- Giant Free-Standing Mascot Focal Accent (LEFT) -->
+          <div class="mod-mascot-stage" data-cursor="CH-01 // MAP">
+            <div class="mod-mascot-halo" aria-hidden="true"></div>
+            <img class="mod-mascot-img" src="./assets/art/chromora-mascot-templates.webp?v=6" alt="Chromora mascot looking back over her shoulder while tapping a glowing holographic world map with pixel-art pins" width="591" height="1020" loading="lazy">
+            <div class="mod-mascot-badge">
+              <span class="led-sq"></span>
+              <span>CH-01 // WORLD MAP PINS</span>
+            </div>
+          </div>
+
+          <!-- Heading + Full Playable SIM.01 Workspace (RIGHT) -->
+          <div class="module-feature-col">
+            <div class="section-heading">
+              <p class="eyebrow"><span class="step-chip">01</span> Multi-template library &amp; main HUD</p>
+              <h2 id="templates-title">
+                <span class="title-ink">ONE GLOBE.</span>
+                <span class="title-aqua">ROOM FOR EVERY IDEA.</span>
+              </h2>
+              <p class="section-lede">Try the live Chromora workspace below: click <strong>Go to</strong> to fly to a template, toggle <strong>Show on map</strong>, click anywhere on the map to sample coordinates, hit <strong>Add template</strong>, or press <strong>Disable</strong> in the main HUD.</p>
+            </div>
+
+            <div class="sim-frame reveal-curtain">
+              <div class="sim-header">
+                <div class="sim-marks" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="sim-code">SIM.01 // LIVE WPLACE MAP + CHROMORA MAIN &amp; TEMPLATES</span>
+                <span class="sim-badge">INTERACTIVE</span>
+              </div>
+
+              <div class="sim-stage sim-stage-tall" data-cursor="CLICK MAP">
+                <canvas class="sim-canvas" data-sim-canvas="templates"></canvas>
+
+                <!-- Authentic Floating Chromora Main Window (top-right) -->
+                <div class="ch-win ch-win-glass ch-main-win">
+                  <div class="ch-win-bar">
+                    <button type="button" class="ch-ico-btn" data-sim1-min aria-expanded="true" title="Minimize window" aria-label="Minimize window">
+                      <svg class="ch-ico-svg" viewBox="0 0 16 16"><use href="#icon-ch-chev"/></svg>
+                    </button>
+                    <span class="ch-win-title">CHROMORA</span>
+                    <span class="ch-win-tools" aria-hidden="true">
+                      <span class="ch-tool-ico"><svg class="ch-ico-svg" viewBox="0 0 16 16"><use href="#icon-ch-grid"/></svg></span>
+                      <span class="ch-tool-ico"><svg class="ch-ico-svg" viewBox="0 0 16 16"><use href="#icon-ch-gear"/></svg></span>
+                    </span>
+                  </div>
+                  <div class="ch-main-body" data-sim1-mainbody>
+                    <div class="ch-metrics">
+                      <div><span>DROPLETS</span><strong>621</strong></div>
+                      <div><span>NEXT LEVEL</span><strong>855 px</strong></div>
+                      <div><span>CHARGES</span><strong data-sim1-timer>00:28:42</strong></div>
+                    </div>
+                    <div class="ch-main-btns">
+                      <button type="button" class="ch-btn ch-btn-pri" data-sim1-disable>Disable</button>
+                      <a class="ch-btn" href="#colors">Filter</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Authentic Floating Chromora Templates Library Window (left) -->
+                <div class="ch-win ch-win-glass ch-tpl-win">
+                  <div class="ch-win-bar">
+                    <span class="ch-ico-btn" aria-hidden="true"><svg class="ch-ico-svg" viewBox="0 0 16 16"><use href="#icon-ch-chev"/></svg></span>
+                    <span class="ch-win-title">TEMPLATES</span>
+                    <span class="ch-ico-btn" aria-hidden="true"><svg class="ch-ico-svg" viewBox="0 0 16 16"><use href="#icon-ch-close"/></svg></span>
+                  </div>
+                  <div class="ch-tpl-head">
+                    <div>
+                      <strong>Template library</strong>
+                      <span>Manage every active overlay in one place.</span>
+                    </div>
+                    <button type="button" class="ch-btn ch-btn-pri" data-sim1-add>Add template</button>
+                  </div>
+                  <div class="ch-add-drawer" data-sim1-addbar hidden>
+                    <input type="text" class="ch-input" data-sim1-coordinput aria-label="Four coordinates: Tile X, Tile Y, Pixel X, Pixel Y" placeholder="Tile X, Tile Y, Pixel X, Pixel Y">
+                    <div class="ch-add-row">
+                      <button type="button" class="ch-mini-btn" data-sim1-lastclick>Use last map click</button>
+                      <button type="button" class="ch-mini-btn ch-mini-accent" data-sim1-create>Create</button>
+                    </div>
+                  </div>
+                  <div class="ch-tpl-list" data-sim1-list></div>
+                </div>
+              </div>
+
+              <div class="sim-footer">
+                <span class="mono-readout" data-sim1-cursor>MAP READY · CLICK ANYWHERE ON THE MAP TO SAMPLE COORDINATES</span>
+                <a class="warm-link" href="https://github.com/alexeygasenko/Chromora/blob/main/docs/FEATURES.md#keep-your-artwork-together">Template guide →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="section section-tinted" aria-labelledby="templates-title">
-      <div class="wrap story-grid"><div class="story-copy"><p class="eyebrow"><span class="step-orb">01</span> Bring your ideas along</p><h2 id="templates-title">One map.<br><span class="text-blue">Room for every idea.</span></h2><p>Keep several templates in the same library. Each has its own preview, coordinates, and progress, so you always know where things stand.</p><ul class="check-list"><li>Jump to any artwork with <strong>Go to</strong>.</li><li>Show or pause each template whenever you like.</li><li>Add another image without replacing your collection.</li></ul><a class="text-link" href="https://github.com/alexeygasenko/Chromora/blob/main/docs/FEATURES.md">Open the full guide <svg class="icon"><use href="#icon-arrow"/></svg></a></div><figure class="shot-figure template-shot"><a class="image-link" href="./assets/examples/chromora-templates.webp" data-lightbox data-caption="A library of templates, each with its own progress and visibility controls."><img src="./assets/examples/chromora-templates.webp" alt="The template library with artwork previews, coordinates, progress, and visibility controls" width="552" height="319" loading="lazy"></a><figcaption>A little organization. A lot more space to create.</figcaption></figure></div>
-      <div class="wrap coordinate-story"><div><span class="tiny-label">The starting point is just a click away</span><h3>Put your artwork in its place.</h3><p>Choose an image, click its top-left pixel on the map, then use <strong>Use last map click</strong>. Prefer exact numbers? Enter the tile and pixel coordinates yourself.</p></div><span class="coordinate-orb" aria-hidden="true"><svg class="icon"><use href="#icon-globe"/></svg></span></div>
+
+    <!-- ==================================================================
+         MOD.02 — COLOR FILTER & FULLSCREEN ANALYTICS
+         HEADING + LIVE SIM.02 LEFT | GIANT UNBOXED MASCOT RIGHT
+         ================================================================== -->
+    <section class="module-block" id="colors" data-scene-module="2" aria-labelledby="colors-title">
+      <div class="module-bar">
+        <div class="wrap-wide module-bar-inner">
+          <span class="mod-id"><i class="mod-pip pip-lime"></i>MOD.02 // COLOR FILTER &amp; ANALYTICS</span>
+          <span class="mod-scene-tag">3D BG :: OPTICAL COLOR SPECTROMETER</span>
+          <span class="mod-reg" aria-hidden="true">[+] 02 / 07</span>
+        </div>
+      </div>
+
+      <div class="wrap-wide module-body reveal">
+        <div class="module-showcase module-showcase-rev">
+          <!-- Heading + Full Playable SIM.02 Color Filter (LEFT) -->
+          <div class="module-feature-col">
+            <div class="section-heading">
+              <p class="eyebrow"><span class="step-chip">02</span> Color filter &amp; fullscreen analytics</p>
+              <h2 id="colors-title">
+                <span class="title-ink">A CLEARER PICTURE.</span>
+                <span class="title-aqua">ONE COLOR AT A TIME.</span>
+              </h2>
+              <p class="section-lede">Click any color swatch in the floating <strong>COLOR FILTER</strong> window to isolate or hide those exact pixels on the live canvas, switch between <strong>Horizontal</strong>, <strong>Vertical</strong>, and <strong>Fullscreen</strong> layouts, or sort by remaining work.</p>
+            </div>
+
+            <div class="sim-frame reveal-curtain">
+              <div class="sim-header">
+                <div class="sim-marks" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="sim-code">SIM.02 // COLOR FILTER + REAL-TIME PIXEL ISOLATION</span>
+                <span class="sim-badge">INTERACTIVE</span>
+              </div>
+
+              <div class="sim-stage sim-stage-tall">
+                <canvas class="sim-canvas" data-sim-canvas="filter"></canvas>
+
+                <!-- Authentic Floating Chromora COLOR FILTER Window (Horizontal / Vertical / Fullscreen) -->
+                <div class="ch-win ch-win-glass ch-cf-win" data-cf-window data-cf-layout="horizontal">
+                  <div class="ch-win-bar">
+                    <span class="ch-cf-total">915,550 / 1,011,691</span>
+                    <span class="ch-win-title">COLOR FILTER</span>
+                    <div class="ch-cf-modes" role="tablist" aria-label="Color Filter layout">
+                      <button type="button" role="tab" aria-selected="true" class="ch-mini-btn is-active" data-cf-mode="horizontal">Horizontal</button>
+                      <button type="button" role="tab" aria-selected="false" class="ch-mini-btn" data-cf-mode="vertical">Vertical</button>
+                      <button type="button" role="tab" aria-selected="false" class="ch-mini-btn" data-cf-mode="fullscreen">Fullscreen</button>
+                    </div>
+                  </div>
+
+                  <!-- Fullscreen Top Hide/Show All Row (matches real Chromora Fullscreen UI!) -->
+                  <div class="ch-cf-fs-bulk" data-cf-fs-bulk hidden>
+                    <button type="button" class="ch-fs-pill" data-cf-none>Hide All Colors</button>
+                    <button type="button" class="ch-fs-pill" data-cf-all>Show All Colors</button>
+                  </div>
+
+                  <!-- Fullscreen Analytics & Dual Sort Options -->
+                  <div class="ch-cf-stats" data-cf-stats hidden>
+                    <div class="ch-cf-stat-row">
+                      <div class="ch-cf-stat-box"><span>TILES</span><strong>4 / 4</strong></div>
+                      <div class="ch-cf-stat-box"><span>CORRECT</span><strong>915,550</strong></div>
+                      <div class="ch-cf-stat-box"><span>TOTAL</span><strong>1,011,691</strong></div>
+                      <div class="ch-cf-stat-box"><span>REMAINING</span><strong>96,141 (9.50%)</strong></div>
+                      <div class="ch-cf-stat-box"><span>FINISH AT</span><strong>~33d 9h</strong></div>
+                    </div>
+                    <div class="ch-cf-sortbar">
+                      <span class="ch-sort-title">SORT OPTIONS</span>
+                      <div class="ch-sort-controls">
+                        <span>Show</span>
+                        <select class="ch-select" data-cf-sort aria-label="Sort metric">
+                          <option value="default">total pixels</option>
+                          <option value="remaining">remaining pixels</option>
+                          <option value="pct">completion %</option>
+                        </select>
+                        <span>in</span>
+                        <select class="ch-select" data-cf-dir aria-label="Sort direction">
+                          <option value="desc">descending</option>
+                          <option value="asc">ascending</option>
+                        </select>
+                        <span>order</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ch-cf-body">
+                    <div class="ch-cf-bulk" data-cf-side-bulk>
+                      <button type="button" class="ch-mini-btn" data-cf-none>None</button>
+                      <button type="button" class="ch-mini-btn" data-cf-all>All</button>
+                    </div>
+                    <div class="ch-cf-list" data-cf-list></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-footer">
+                <span class="mono-readout">CLICK COLOR CARDS TO HIDE/ISOLATE PIXELS · TRY FULLSCREEN FOR ANALYTICS &amp; SORTING</span>
+                <a class="warm-link" href="https://github.com/alexeygasenko/Chromora/blob/main/docs/FEATURES.md#find-your-next-pixels">Filter &amp; sorting docs →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Giant Free-Standing Mascot Focal Accent (RIGHT) -->
+          <div class="mod-mascot-stage" data-cursor="CH-02 // PALETTE">
+            <div class="mod-mascot-halo" aria-hidden="true"></div>
+            <img class="mod-mascot-img" src="./assets/art/chromora-mascot-filter.webp?v=5" alt="Chromora mascot winking while fanning out floating Wplace color palette swatch cards" width="509" height="960" loading="lazy">
+            <div class="mod-mascot-badge">
+              <span class="led-sq"></span>
+              <span>CH-02 // PALETTE FILTER</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="section wrap" aria-labelledby="colors-title">
-      <div class="section-heading section-heading-centered"><p class="eyebrow"><span class="step-orb">02</span> Find your next color</p><h2 id="colors-title">A clearer picture.<br><span class="text-blue">One color at a time.</span></h2><p>Hide colors you’re not working on, check what’s finished, and sort by what’s left. Give the Color Filter as much—or as little—room as you need.</p></div>
-      <div class="example-switcher" data-tabs><div class="tab-list" role="tablist" aria-label="Color Filter layout"><button id="filter-tab-horizontal" type="button" role="tab" aria-selected="true" aria-controls="filter-horizontal">Horizontal</button><button id="filter-tab-vertical" type="button" role="tab" aria-selected="false" aria-controls="filter-vertical" tabindex="-1">Vertical</button><button id="filter-tab-fullscreen" type="button" role="tab" aria-selected="false" aria-controls="filter-fullscreen" tabindex="-1">Fullscreen</button></div>
-        <div id="filter-horizontal" class="filter-panel" role="tabpanel" aria-labelledby="filter-tab-horizontal"><a class="image-link" href="./assets/examples/chromora-filter-horizontal.webp" data-lightbox data-caption="Horizontal Color Filter: a shallow strip for keeping your colors close to the canvas."><img src="./assets/examples/chromora-filter-horizontal.webp" alt="Horizontal Color Filter with two rows of colors and per-color pixel totals" width="1924" height="208" loading="lazy"></a><p>A slim strip of colors that leaves the canvas wide open.</p></div>
-        <div id="filter-vertical" class="filter-panel" role="tabpanel" aria-labelledby="filter-tab-vertical" hidden><a class="image-link" href="./assets/examples/chromora-filter-vertical.webp" data-lightbox data-caption="Vertical Color Filter: a compact checklist that sits beside your artwork."><img src="./assets/examples/chromora-filter-vertical.webp" alt="Vertical Color Filter with a compact list of colors and progress counts" width="400" height="552" loading="lazy"></a><p>A compact checklist beside the artwork. Same colors, a different fit.</p></div>
-        <div id="filter-fullscreen" class="filter-panel" role="tabpanel" aria-labelledby="filter-tab-fullscreen" hidden><a class="image-link" href="./assets/examples/chromora-filter-fullscreen.webp" data-lightbox data-caption="Expanded Color Filter: overall progress, per-color counts, and sorting controls in one view."><img src="./assets/examples/chromora-filter-fullscreen.webp" alt="Expanded Color Filter with overall progress, sorting controls, and a grid of color cards" width="840" height="982" loading="lazy"></a><p>Spread out, compare progress, and bring the colors with the most work to the top.</p></div></div><div class="color-ribbon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- Opposing Parallax Watermark Band -->
+    <div class="parallax-band" aria-hidden="true">
+      <div class="parallax-line" data-parallax-x="140">SCAN · HIGHLIGHT · DRAFT · STAMP · PAINT ·</div>
+    </div>
+
+    <!-- ==================================================================
+         MOD.03 — PIXEL HIGHLIGHTS SCANNER
+         GIANT UNBOXED MASCOT LEFT | HEADING + 3x3 LAB + LIVE SIM.03 RIGHT
+         ================================================================== -->
+    <section class="module-block module-alt" id="highlights" data-scene-module="3" aria-labelledby="highlights-title">
+      <div class="module-bar">
+        <div class="wrap-wide module-bar-inner">
+          <span class="mod-id"><i class="mod-pip pip-peach"></i>MOD.03 // PIXEL HIGHLIGHT SCANNER</span>
+          <span class="mod-scene-tag">3D BG :: OPTICAL TELEMETRY RETICLE</span>
+          <span class="mod-reg" aria-hidden="true">[+] 03 / 07</span>
+        </div>
+      </div>
+
+      <div class="wrap-wide module-body reveal">
+        <div class="module-showcase">
+          <!-- Giant Free-Standing Mascot Focal Accent (LEFT) -->
+          <div class="mod-mascot-stage" data-cursor="CH-03 // SCANNER">
+            <div class="mod-mascot-halo" aria-hidden="true"></div>
+            <img class="mod-mascot-img" src="./assets/art/chromora-mascot-highlights.webp?v=5" alt="Chromora mascot peering through a futuristic target-reticle magnifying scanner" width="479" height="960" loading="lazy">
+            <div class="mod-mascot-badge">
+              <span class="led-sq led-peach"></span>
+              <span>CH-03 // RETICLE SCANNER</span>
+            </div>
+          </div>
+
+          <!-- Heading + Zoomed SIM.03 + Live 3x3 Pattern Editor (RIGHT) -->
+          <div class="module-feature-col">
+            <div class="section-heading">
+              <p class="eyebrow"><span class="step-chip">03</span> Pixel highlights</p>
+              <h2 id="highlights-title">
+                <span class="title-ink">SPOT THE GAPS.</span>
+                <span class="title-lime">MAKE DETAILS SHINE.</span>
+              </h2>
+              <p class="section-lede">Cycle <strong>Wrong pixels → Missing areas → Off</strong>. Concentric multicolor rings lock onto misplaced pixels; glowing cyan contours trace unpainted gaps using your custom <strong>3 × 3 marker</strong>.</p>
+            </div>
+
+            <div class="hl-workbench">
+              <div class="sim-frame reveal-curtain">
+                <div class="sim-header">
+                  <div class="sim-marks" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="sim-code">SIM.03 // ZOOMED WPLACE PIXEL GRID &amp; MARKERS</span>
+                  <span class="sim-badge">CLICK PIXELS</span>
+                </div>
+
+                <div class="sim-stage" data-cursor="CLICK PIXEL">
+                  <canvas class="sim-canvas" data-sim-canvas="highlights"></canvas>
+                  <div class="ch-win ch-win-glass ch-hl-bar">
+                    <span class="ch-win-title">HIGHLIGHT CYCLE</span>
+                    <div class="ch-hl-btns" role="tablist" aria-label="Pixel highlight state">
+                      <button type="button" role="tab" aria-selected="true" class="ch-mini-btn is-active" data-hl-mode="wrong">1 · Wrong pixels</button>
+                      <button type="button" role="tab" aria-selected="false" class="ch-mini-btn" data-hl-mode="missing">2 · Missing areas</button>
+                      <button type="button" role="tab" aria-selected="false" class="ch-mini-btn" data-hl-mode="off">3 · Off</button>
+                      <button type="button" class="ch-mini-btn ch-mini-accent" data-hl-fixall>Fix all ✦</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sim-footer">
+                  <span class="mono-readout" data-hl-readout>HIGHLIGHT: WRONG PIXELS (3 FOUND) · CLICK RING TO FIX</span>
+                </div>
+              </div>
+
+              <!-- Live 3x3 Custom Marker Pattern Editor -->
+              <div class="pattern-lab pattern-lab-compact">
+                <div class="pattern-lab-head">
+                  <span class="tag-spec">SETTINGS // PIXEL HIGHLIGHT 3×3</span>
+                  <div class="pattern-presets" role="group" aria-label="Marker pattern presets">
+                    <button type="button" class="btn-tag is-active" data-preset="cross">Cross</button>
+                    <button type="button" class="btn-tag" data-preset="x">X</button>
+                    <button type="button" class="btn-tag" data-preset="full">Full</button>
+                    <button type="button" class="btn-tag" data-preset="dot">Center</button>
+                  </div>
+                </div>
+                <div class="pattern-lab-body">
+                  <div class="pattern-matrix" role="group" aria-label="Interactive 3 by 3 highlight pattern editor">
+                    <button type="button" class="matrix-cell" data-cell="0" aria-pressed="false" aria-label="Top left pixel"></button>
+                    <button type="button" class="matrix-cell is-on" data-cell="1" aria-pressed="true" aria-label="Top center pixel"></button>
+                    <button type="button" class="matrix-cell" data-cell="2" aria-pressed="false" aria-label="Top right pixel"></button>
+                    <button type="button" class="matrix-cell is-on" data-cell="3" aria-pressed="true" aria-label="Middle left pixel"></button>
+                    <button type="button" class="matrix-cell is-core" data-cell="4" aria-pressed="true" aria-label="Center template pixel" disabled></button>
+                    <button type="button" class="matrix-cell is-on" data-cell="5" aria-pressed="true" aria-label="Middle right pixel"></button>
+                    <button type="button" class="matrix-cell" data-cell="6" aria-pressed="false" aria-label="Bottom left pixel"></button>
+                    <button type="button" class="matrix-cell is-on" data-cell="7" aria-pressed="true" aria-label="Bottom center pixel"></button>
+                    <button type="button" class="matrix-cell" data-cell="8" aria-pressed="false" aria-label="Bottom right pixel"></button>
+                  </div>
+                  <p class="pattern-hint">Toggle cells here to morph the glowing <strong>Missing areas</strong> marker pattern live — or click ringed/outlined pixels directly on the canvas to fix &amp; paint them!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="section highlight-section" aria-labelledby="highlights-title"><div class="wrap"><div class="section-heading"><p class="eyebrow"><span class="step-orb">03</span> See what needs a little love</p><h2 id="highlights-title">Spot the gaps.<br><span>Make the details shine.</span></h2><p>No more hunting pixel by pixel. Choose a color and let clear outlines show you where to work next.</p></div><div class="comparison-grid"><figure><a class="image-link" href="./assets/examples/chromora-highlight-incorrect.webp?v=8d422cca02ed" data-lightbox data-caption="The multicolor ring marks an incorrectly colored pixel on Wplace. Light Indigo is selected in the Glass Color Filter."><img src="./assets/examples/chromora-highlight-incorrect.webp?v=8d422cca02ed" alt="A bright multicolor ring on Wplace marking a pixel that does not match the template, with Light Indigo selected in the Glass Color Filter" width="1280" height="950" loading="lazy"></a><figcaption><span class="example-number">1</span><div><h3>Find a color that’s out of place.</h3><p>Click a color’s highlight control once to find painted pixels that don’t match.</p></div></figcaption></figure><figure><a class="image-link" href="./assets/examples/chromora-highlight-missing.webp?v=2a622436e74b" data-lightbox data-caption="Cyan outlines show the unpainted areas that still need the selected template color. Captured on Wplace in Glass."><img src="./assets/examples/chromora-highlight-missing.webp?v=2a622436e74b" alt="Cyan outlines on the Wplace map marking unpainted areas of the template artwork, with the Glass Color Filter above" width="1280" height="950" loading="lazy"></a><figcaption><span class="example-number">2</span><div><h3>Find the spaces waiting for you.</h3><p>Click again to show missing pixels. One more click turns the highlight off.</p></div></figcaption></figure></div><p class="section-footnote">Make the markers your own with highlight presets and a custom 3 × 3 pattern in Settings.</p></div></section>
-    <section class="section wrap draft-section" aria-labelledby="draft-title"><div class="story-grid"><div class="draft-controls"><p class="controls-location">On the right side of your map <span aria-hidden="true">→</span></p><div class="control-examples"><figure class="control-example"><a class="image-link" href="./assets/examples/chromora-paint-selected.webp?v=0a86ba02b856" data-lightbox data-caption="The upper area button is active: select empty pixels matching your current Wplace color. The screenshot shows the mode ready for a drag, without a filled draft."><img src="./assets/examples/chromora-paint-selected.webp?v=0a86ba02b856" alt="A close-up of the two right-side area buttons on Wplace, with the upper selected-color button active" width="120" height="190" loading="lazy"></a><figcaption><strong>Selected color</strong><span>Top button</span><span class="control-shortcut"><kbd>Left Alt</kbd> + drag</span></figcaption></figure><figure class="control-example"><a class="image-link" href="./assets/examples/chromora-paint-template.webp?v=f18df351af92" data-lightbox data-caption="The lower area button is active: select empty pixels using all template colors. The screenshot shows the mode ready for a drag, without a filled draft."><img src="./assets/examples/chromora-paint-template.webp?v=f18df351af92" alt="A close-up of the same two right-side area buttons, with the lower all-template-colors button active" width="120" height="190" loading="lazy"></a><figcaption><strong>Template colors</strong><span>Bottom button</span><span class="control-shortcut"><kbd>Left Ctrl</kbd> + drag</span></figcaption></figure></div><p class="controls-footnote">Real buttons, shown up close.<br>Keyboard shortcuts shown are the defaults.</p></div><div class="story-copy"><p class="eyebrow">A helping hand, when you need it</p><h2 id="draft-title">Choose a patch.<br><span class="text-blue">Make it yours.</span></h2><p>Open Wplace’s paint panel, then choose an area button on the right side of the map. Drag over empty pixels to prepare a draft using your available charges.</p><ul class="check-list"><li><strong>Top button:</strong> use your currently selected Wplace color.</li><li><strong>Bottom button:</strong> use all the colors from your template.</li></ul><p class="draft-note"><svg class="icon"><use href="#icon-check"/></svg><span>Review your draft, then press <strong>Paint</strong> yourself. You can change both shortcuts in Settings.</span></p></div></div></section>
-    <section class="section theme-section" id="themes" aria-labelledby="themes-title"><div class="wrap theme-layout"><div class="theme-copy"><p class="eyebrow">A fresh view</p><h2 id="themes-title">Choose your<br><span class="text-green">happy place.</span></h2><p>Four themes. The same familiar tools. Go clear, keep it simple, dim the lights, or bring back the bright optimism of the early 2000s.</p><div class="aero-label"><span class="aero-orb" aria-hidden="true">✦</span><div><strong>Meet Frutiger Aero</strong><span>Sky-blue glass. Fresh greens.<br>Exo 2 and PT Sans, built right in.</span></div></div></div><div class="theme-showcase"><ul class="theme-options" aria-label="Available interface themes"><li><i class="theme-swatch swatch-glass" aria-hidden="true"></i>Glass</li><li><i class="theme-swatch swatch-light" aria-hidden="true"></i>Light</li><li><i class="theme-swatch swatch-dark" aria-hidden="true"></i>Dark</li><li><i class="theme-swatch swatch-aero" aria-hidden="true"></i>Frutiger Aero</li></ul><figure class="theme-panel"><a class="image-link" href="./assets/examples/chromora-settings-glass.webp" data-lightbox data-caption="The Settings window, captured in Glass on Wplace."><img src="./assets/examples/chromora-settings-glass.webp" alt="Chromora Settings in Glass, showing the theme choices and customizable keyboard shortcuts" width="976" height="952" loading="lazy"></a><figcaption>Settings shown in Glass. Pick your theme inside Chromora.</figcaption></figure></div></div></section>
-    <section class="section wrap install-section" id="install" aria-labelledby="install-title"><div class="install-heading"><p class="eyebrow">Ready when you are</p><h2 id="install-title">Your next little<br><span class="text-blue">masterpiece starts here.</span></h2><p>A browser, a userscript manager, and an idea. That’s all you need to get going.</p></div><ol class="install-steps"><li><span class="install-number">01</span><h3>Get a userscript manager.</h3><p>Install Tampermonkey for your browser. It runs Chromora on Wplace.</p><a class="text-link" href="https://www.tampermonkey.net/">Get Tampermonkey <span aria-hidden="true">↗</span></a></li><li><span class="install-number">02</span><h3>Add Chromora.</h3><p>Open the latest release, choose <strong>Chromora.user.js</strong>, then confirm the install in your manager.</p><a class="button button-primary" href="https://github.com/alexeygasenko/Chromora/releases/latest">Download Chromora <svg class="icon"><use href="#icon-download"/></svg></a></li><li><span class="install-number">03</span><h3>Meet you on the map.</h3><p>Open or refresh Wplace, find Chromora, and add your first image from <strong>Templates</strong>.</p><a class="text-link" href="https://wplace.live/">Open Wplace <span aria-hidden="true">↗</span></a></li></ol><div class="install-footnote"><svg class="icon"><use href="#icon-globe"/></svg><p>Chromora is free and open source. Choose Chromora.user.js from the latest release to install it.</p></div></section>
-    <section class="faq-section wrap" aria-labelledby="faq-title"><h2 id="faq-title">A few good things to know.</h2><div class="faq-list"><details><summary>Does Chromora paint for me?</summary><p>Chromora can help prepare a local paint draft from your template. You review that draft and press Wplace’s <strong>Paint</strong> button yourself.</p></details><details><summary>Can I use more than one template?</summary><p>Yes. Add multiple images to your library, show or pause them individually, and jump straight to each one. Turning a template off keeps it out of the map overlay, color statistics, and area drafting.</p></details><details><summary>Where are my templates and settings saved?</summary><p>They are saved in your userscript manager’s storage in your browser. Keep a backup of your original images. Removing the script’s stored data removes its saved setup.</p></details><details><summary>What if something looks wrong?</summary><p>Check that you have the latest Chromora release and refresh Wplace. If the problem continues, <a href="https://github.com/alexeygasenko/Chromora/issues">open an issue on GitHub</a> with what happened, your browser, and a screenshot if it helps.</p></details></div></section>
-    <div class="closing-scene"><div class="wrap closing-inner"><span class="closing-orb" aria-hidden="true"><svg class="icon"><use href="#icon-globe"/></svg></span><p>The world could use<br><strong>a little more color.</strong></p><a class="text-link" href="#top">Back to the sunshine <span aria-hidden="true">↑</span></a></div></div>
+
+    <!-- ==================================================================
+         MOD.04 — PLAYABLE AREA DRAFTING
+         HEADING + LIVE SIM.04 + SHORTCUTS LEFT | GIANT UNBOXED MASCOT RIGHT
+         ================================================================== -->
+    <section class="module-block" id="draft" data-scene-module="4" aria-labelledby="draft-title">
+      <div class="module-bar">
+        <div class="wrap-wide module-bar-inner">
+          <span class="mod-id"><i class="mod-pip pip-aqua"></i>MOD.04 // AREA DRAFTING ENGINE</span>
+          <span class="mod-scene-tag">3D BG :: ISOMETRIC CAD RELIEF TABLE</span>
+          <span class="mod-reg" aria-hidden="true">[+] 04 / 07</span>
+        </div>
+      </div>
+
+      <div class="wrap-wide module-body reveal">
+        <div class="module-showcase module-showcase-rev module-showcase-wide">
+          <div class="module-feature-col">
+            <div class="section-heading">
+              <p class="eyebrow"><span class="step-chip">04</span> Area drafting</p>
+              <h2 id="draft-title">
+                <span class="title-ink">CHOOSE A PATCH.</span>
+                <span class="title-aqua">MAKE IT YOURS.</span>
+              </h2>
+              <p class="section-lede"><strong>Drag a rectangle directly across the Wplace map below!</strong> Toggle the two authentic right-side circular buttons to draft either your selected Wplace color (<kbd>Left Alt</kbd>) or all template colors (<kbd>Left Ctrl</kbd>), then press <strong>Paint</strong> yourself.</p>
+            </div>
+
+            <div class="sim-frame reveal-curtain">
+              <div class="sim-header">
+                <div class="sim-marks" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="sim-code">SIM.04 // PLAYABLE AREA DRAFTING ON WPLACE</span>
+                <span class="sim-badge">DRAG CANVAS</span>
+              </div>
+
+              <div class="sim-stage" data-cursor="DRAG AREA">
+                <canvas class="sim-canvas" data-sim-canvas="drafting"></canvas>
+
+                <!-- Authentic Chromora Right-Side Circular Map Buttons -->
+                <div class="ch-map-right" role="group" aria-label="Area draft mode">
+                  <button type="button" class="ch-area-btn is-active" data-draft-mode="selected" aria-pressed="true" title="Draft selected color only (Left Alt + drag)">
+                    <span class="ch-area-ico ch-area-one" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="ch-area-btn" data-draft-mode="all" aria-pressed="false" title="Draft all template colors (Left Ctrl + drag)">
+                    <span class="ch-area-ico ch-area-all" aria-hidden="true"></span>
+                  </button>
+                </div>
+
+                <!-- Authentic Bottom Wplace Paint Draft Dock -->
+                <div class="ch-wplace-dock">
+                  <div class="ch-dock-swatch"><i></i><span>Cyan</span></div>
+                  <div class="ch-dock-charge">CHARGES <strong data-draft-charges>48 / 48</strong></div>
+                  <div class="ch-dock-actions">
+                    <button type="button" class="ch-mini-btn" data-draft-clear>Clear</button>
+                    <button type="button" class="ch-mini-btn" data-draft-replay>Reset</button>
+                    <button type="button" class="ch-paint-btn" data-draft-paint>Paint (0)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-footer">
+                <span class="mono-readout" data-draft-readout>TOP BUTTON (LEFT ALT + DRAG) · SELECTED CYAN</span>
+              </div>
+            </div>
+
+            <div class="shortcut-cards">
+              <div class="shortcut-card">
+                <span class="shortcut-badge">TOP MAP BUTTON</span>
+                <strong>Selected color only</strong>
+                <span class="shortcut-keys"><kbd>Left Alt</kbd> + drag</span>
+              </div>
+              <div class="shortcut-card">
+                <span class="shortcut-badge">BOTTOM MAP BUTTON</span>
+                <strong>All template colors</strong>
+                <span class="shortcut-keys"><kbd>Left Ctrl</kbd> + drag</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Giant Free-Standing Mascot Focal Accent (RIGHT) -->
+          <div class="mod-mascot-stage mod-mascot-stage-wide" data-cursor="CH-04 // STYLUS">
+            <div class="mod-mascot-halo" aria-hidden="true"></div>
+            <img class="mod-mascot-img mod-mascot-img-wide" src="./assets/art/chromora-mascot-draft.webp?v=6" alt="Chromora mascot in a dynamic athletic lunge sweeping a glowing digital stylus across a dashed pixel selection rectangle" width="922" height="917" loading="lazy">
+            <div class="mod-mascot-badge">
+              <span class="led-sq"></span>
+              <span>CH-04 // AREA DRAFTING</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         MOD.05 — REAL THEMES & 50PX GRID
+         GIANT UNBOXED MASCOT LEFT | HEADING + LIVE SIM.05 RIGHT
+         ================================================================== -->
+    <section class="module-block module-alt" id="themes" data-scene-module="5" aria-labelledby="themes-title">
+      <div class="module-bar">
+        <div class="wrap-wide module-bar-inner">
+          <span class="mod-id"><i class="mod-pip pip-lime"></i>MOD.05 // THEMES &amp; 50PX SNAP GRID</span>
+          <span class="mod-scene-tag">3D BG :: ARCHITECTURAL 50PX STUDIO</span>
+          <span class="mod-reg" aria-hidden="true">[+] 05 / 07</span>
+        </div>
+      </div>
+
+      <div class="wrap-wide module-body reveal">
+        <div class="module-showcase">
+          <!-- Giant Free-Standing Mascot Focal Accent (LEFT) -->
+          <div class="mod-mascot-stage" data-cursor="CH-05 // THEMES">
+            <div class="mod-mascot-halo" aria-hidden="true"></div>
+            <img class="mod-mascot-img" src="./assets/art/chromora-mascot-themes.webp?v=6" alt="Chromora mascot seated legs-crossed on a glowing translucent cyan wireframe 50px cube wearing Y2K sunglasses and adjusting floating UI theme cards" width="602" height="1020" loading="lazy">
+            <div class="mod-mascot-badge">
+              <span class="led-sq"></span>
+              <span>CH-05 // 4 BUILT-IN THEMES</span>
+            </div>
+          </div>
+
+          <!-- Heading + Full Playable Draggable SIM.05 Workspace (RIGHT) -->
+          <div class="module-feature-col">
+            <div class="section-heading">
+              <p class="eyebrow"><span class="step-chip">05</span> Real themes &amp; 50 px window grid</p>
+              <h2 id="themes-title">
+                <span class="title-ink">CHOOSE YOUR</span>
+                <span class="title-lime">HAPPY PLACE.</span>
+              </h2>
+              <p class="section-lede">Click any theme inside the simulated <strong>SETTINGS</strong> window below to restyle all three Chromora windows in real time — then toggle <strong>Arrange windows (50 px grid)</strong> and <strong>drag any window by its title bar</strong> to snap it onto the grid.</p>
+            </div>
+
+            <div class="sim-frame reveal-curtain">
+              <div class="sim-header">
+                <div class="sim-marks" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="sim-code">SIM.05 // SETTINGS + 4 LIVE THEMES + DRAGGABLE 50PX ARRANGE GRID</span>
+                <span class="sim-badge" data-theme-tag>THEME: GLASS</span>
+              </div>
+
+              <div class="sim-stage sim-stage-tall" data-theme-stage data-sim-theme="glass">
+                <canvas class="sim-canvas" data-sim-canvas="themes"></canvas>
+                <div class="sim-snap-grid" aria-hidden="true"></div>
+
+                <!-- Draggable Simulated Chromora SETTINGS Window -->
+                <div class="ch-win ch-theme-win ch-settings-win" data-sim-win style="left:18px;top:20px;">
+                  <div class="ch-win-bar" data-cursor="DRAG WINDOW">
+                    <span class="ch-ico-btn" aria-hidden="true"><svg class="ch-ico-svg" viewBox="0 0 16 16"><use href="#icon-ch-chev"/></svg></span>
+                    <span class="ch-win-title">SETTINGS</span>
+                    <span class="ch-ico-btn" aria-hidden="true"><svg class="ch-ico-svg" viewBox="0 0 16 16"><use href="#icon-ch-close"/></svg></span>
+                  </div>
+                  <div class="ch-set-body">
+                    <span class="ch-set-sec">Appearance</span>
+                    <div class="ch-theme-grid" role="group" aria-label="Switch live Chromora theme">
+                      <button type="button" class="ch-th-opt is-active" data-theme-choice="glass" aria-pressed="true">
+                        <i class="ch-th-bar th-bar-glass"></i>
+                        <strong>GLASS</strong>
+                        <small>Transparent &amp; blurred</small>
+                      </button>
+                      <button type="button" class="ch-th-opt" data-theme-choice="light" aria-pressed="false">
+                        <i class="ch-th-bar th-bar-light"></i>
+                        <strong>LIGHT</strong>
+                        <small>Solid light surfaces</small>
+                      </button>
+                      <button type="button" class="ch-th-opt" data-theme-choice="dark" aria-pressed="false">
+                        <i class="ch-th-bar th-bar-dark"></i>
+                        <strong>DARK</strong>
+                        <small>Solid dark surfaces</small>
+                      </button>
+                      <button type="button" class="ch-th-opt" data-theme-choice="aero" aria-pressed="false">
+                        <i class="ch-th-bar th-bar-aero"></i>
+                        <strong>Frutiger Aero</strong>
+                        <small>Sky, glass &amp; green</small>
+                      </button>
+                    </div>
+                    <div class="ch-hotkeys-mini">
+                      <span>HOTKEYS</span>
+                      <div><kbd>Left Alt</kbd> <kbd>Left Ctrl</kbd></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Draggable Simulated Chromora MAIN Window -->
+                <div class="ch-win ch-theme-win ch-sub-main" data-sim-win style="left:372px;top:20px;">
+                  <div class="ch-win-bar" data-cursor="DRAG WINDOW">
+                    <span class="ch-ico-btn" aria-hidden="true"><svg class="ch-ico-svg" viewBox="0 0 16 16"><use href="#icon-ch-chev"/></svg></span>
+                    <span class="ch-win-title">CHROMORA</span>
+                    <span class="ch-win-tools" aria-hidden="true">
+                      <span class="ch-tool-ico"><svg class="ch-ico-svg" viewBox="0 0 16 16"><use href="#icon-ch-grid"/></svg></span>
+                      <span class="ch-tool-ico"><svg class="ch-ico-svg" viewBox="0 0 16 16"><use href="#icon-ch-gear"/></svg></span>
+                    </span>
+                  </div>
+                  <div class="ch-main-body">
+                    <div class="ch-metrics">
+                      <div><span>DROPLETS</span><strong>621</strong></div>
+                      <div><span>NEXT LEVEL</span><strong>855 px</strong></div>
+                      <div><span>CHARGES</span><strong>77:10:22</strong></div>
+                    </div>
+                    <div class="ch-main-btns">
+                      <span class="ch-btn ch-btn-pri">Disable</span>
+                      <span class="ch-btn">Filter</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Draggable Simulated Chromora Mini COLOR FILTER Window -->
+                <div class="ch-win ch-theme-win ch-sub-cf" data-sim-win style="left:372px;top:196px;">
+                  <div class="ch-win-bar" data-cursor="DRAG WINDOW">
+                    <span class="ch-cf-total">915k/1.01M</span>
+                    <span class="ch-win-title">COLOR FILTER</span>
+                    <span class="ch-ico-btn" aria-hidden="true"><svg class="ch-ico-svg" viewBox="0 0 16 16"><use href="#icon-ch-close"/></svg></span>
+                  </div>
+                  <div class="ch-mini-swatches">
+                    <span style="--sw:#2850a8;--sw-ink:#fff">Dark Blue · 100%</span>
+                    <span style="--sw:#14e0f0;--sw-ink:#04262e">Cyan · 73%</span>
+                    <span style="--sw:#7ce846;--sw-ink:#0f2b06">Light Green · 78%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-footer sim-footer-wrap">
+                <div class="sim-footer-left">
+                  <button type="button" class="btn btn-paper btn-sm" data-arrange-toggle aria-pressed="false">
+                    <svg class="icon"><use href="#icon-grid"/></svg>
+                    <span>Arrange windows (50 px grid)</span>
+                  </button>
+                  <span class="mono-readout" data-arrange-readout>CLICK ARRANGE TO SNAP ON 50PX GRID</span>
+                </div>
+                <div class="theme-desc-inline">
+                  <strong data-spotlight-title>Frosted Glass (Default)</strong> — <span data-spotlight-desc>Translucent blurred surfaces with Michroma headings.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         MOD.06 — POWER TOOLS BENTO (3D BG: CHROMORA PRECISION ASTROLABE)
+         ================================================================== -->
+    <section class="module-block" id="power-tools" data-scene-module="6" aria-labelledby="tools-title">
+      <div class="module-bar">
+        <div class="wrap-wide module-bar-inner">
+          <span class="mod-id"><i class="mod-pip pip-peach"></i>MOD.06 // QUALITY-OF-LIFE SUITE</span>
+          <span class="mod-scene-tag">3D BG :: CHROMORA PRECISION ASTROLABE</span>
+          <span class="mod-reg" aria-hidden="true">[+] 06 / 07</span>
+        </div>
+      </div>
+
+      <div class="wrap-wide module-body reveal">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="step-chip">06</span> Built for real Wplace sessions</p>
+          <h2 id="tools-title">
+            <span class="title-ink">EVERY DETAIL,</span>
+            <span class="title-accent">THOUGHT THROUGH.</span>
+          </h2>
+          <p class="section-lede">Beyond the headline tools, Chromora 1.5.0 packs thoughtful quality-of-life upgrades engineered for long, calm collaborative builds.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-head"><span class="bento-idx">T-01</span><span class="tag-spec">50PX GRID</span></div>
+            <h3>Persistent window memory</h3>
+            <p>Arrange Main, Templates, Settings, and Color Filter on a <strong>50 px grid</strong> with drag or arrow keys. Smaller browser viewports adapt cleanly and restore automatically when enlarged.</p>
+          </article>
+          <article class="bento-card">
+            <div class="bento-head"><span class="bento-idx">T-02</span><span class="tag-spec">COORDINATES</span></div>
+            <h3>Smart 4-number paste</h3>
+            <p>Paste <code>Tile X, Tile Y, Pixel X, Pixel Y</code> into any single input field and Chromora fills all four automatically — or recall your latest canvas click in one press.</p>
+          </article>
+          <article class="bento-card">
+            <div class="bento-head"><span class="bento-idx">T-03</span><span class="tag-spec">ACCOUNT HUD</span></div>
+            <h3>Droplets, level &amp; refill timer</h3>
+            <p>Keep droplets, next-level pixel countdown, and live charge timer in one compact bar. Collapse to a title strip or hit <strong>Disable</strong> to view the clean map anytime.</p>
+          </article>
+          <article class="bento-card">
+            <div class="bento-head"><span class="bento-idx">T-04</span><span class="tag-spec">ANALYTICS</span></div>
+            <h3>Fullscreen stats &amp; sorting</h3>
+            <p>View loaded tiles, exact correct and remaining totals, and a rough finish ETA. Sort colors by remaining work, completion %, ID, or premium status — persisted across reloads.</p>
+          </article>
+          <article class="bento-card">
+            <div class="bento-head"><span class="bento-idx">T-05</span><span class="tag-spec">PERFORMANCE</span></div>
+            <h3>Transparent tile skipping</h3>
+            <p>Automatically skips empty transparent tiles when importing huge sprites (plus an optional aggressive mode) so overlays stay snappy and light in storage.</p>
+          </article>
+          <article class="bento-card">
+            <div class="bento-head"><span class="bento-idx">T-06</span><span class="tag-spec">LOCAL ONLY</span></div>
+            <h3>Zero tracking &amp; Template Wizard</h3>
+            <p>Everything lives locally in your userscript manager storage. If an older format ever needs migration, the built-in <strong>Template Wizard</strong> exports and upgrades it cleanly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         MOD.07 — INSTALL DECK, FAQ & CLOSING PORTAL (3D BG: ASTROLABE)
+         ================================================================== -->
+    <section class="module-block module-alt" id="install" data-scene-module="6" aria-labelledby="install-title">
+      <div class="module-bar">
+        <div class="wrap-wide module-bar-inner">
+          <span class="mod-id"><i class="mod-pip pip-lime"></i>MOD.07 // DEPLOY &amp; QUICK ANSWERS</span>
+          <span class="mod-scene-tag">3D BG :: CHROMORA PRECISION ASTROLABE</span>
+          <span class="mod-reg" aria-hidden="true">[+] 07 / 07</span>
+        </div>
+      </div>
+
+      <div class="wrap-wide module-body reveal">
+        <div class="section-heading section-heading-centered">
+          <p class="eyebrow"><span class="step-chip">07</span> Ready when you are</p>
+          <h2 id="install-title">
+            <span class="title-ink">YOUR NEXT LITTLE</span><br>
+            <span class="title-accent">MASTERPIECE STARTS HERE.</span>
+          </h2>
+          <p class="section-lede">A browser, a userscript manager, and an idea. You’ll be painting with Chromora on Wplace in under a minute.</p>
+        </div>
+
+        <ol class="install-steps">
+          <li class="install-card">
+            <div class="install-top"><span class="install-number">01</span><span class="tag-spec">STEP ONE</span></div>
+            <h3>Get a userscript manager.</h3>
+            <p>Install Tampermonkey for Chrome, Firefox, Edge, or Brave so it can run Chromora cleanly on Wplace.</p>
+            <a class="warm-link" href="https://www.tampermonkey.net/" data-cursor="OPEN">Get Tampermonkey ↗</a>
+          </li>
+
+          <li class="install-card install-card-featured">
+            <div class="install-top"><span class="install-number">02</span><span class="tag-live">RECOMMENDED</span></div>
+            <h3>Add Chromora 1.5.0.</h3>
+            <p>Open the latest GitHub release, choose <strong>Chromora.user.js</strong>, and confirm installation in your manager.</p>
+            <a class="btn btn-acid" href="https://github.com/alexeygasenko/Chromora/releases/latest" data-magnetic="0.18" data-cursor="DOWNLOAD">
+              <span class="roll-wrap"><span class="roll-inner"><span>Download Chromora</span><span>Download Chromora</span></span></span>
+              <svg class="icon"><use href="#icon-download"/></svg>
+            </a>
+          </li>
+
+          <li class="install-card">
+            <div class="install-top"><span class="install-number">03</span><span class="tag-spec">STEP THREE</span></div>
+            <h3>Meet you on the map.</h3>
+            <p>Open or refresh Wplace, click <strong>Templates</strong> in Chromora’s title bar, and pin your first pixel artwork.</p>
+            <a class="warm-link" href="https://wplace.live/" data-cursor="LAUNCH">Open Wplace ↗</a>
+          </li>
+        </ol>
+
+        <div class="install-footnote">
+          <svg class="icon"><use href="#icon-globe"/></svg>
+          <p>Chromora is free and open source under <strong>MPL-2.0</strong>. Pick <code>Chromora.user.js</code> from the latest release to install it.</p>
+        </div>
+
+        <!-- EXPANDED FAQ DRAWERS -->
+        <div class="faq-block" id="faq" aria-labelledby="faq-title">
+          <div class="faq-header">
+            <p class="eyebrow"><span class="step-chip">FAQ</span> Good things to know</p>
+            <h2 id="faq-title"><span class="title-ink">QUICK ANSWERS.</span></h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary><span>Does Chromora paint automatically for me?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>No. Chromora prepares a local paint draft from your template within your available charges. You inspect or adjust that draft and press Wplace’s <strong>Paint</strong> button yourself.</p>
+            </details>
+            <details>
+              <summary><span>Can I manage more than one template at once?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Yes. Add multiple artworks to your library, jump straight to any one with <strong>Go to</strong>, and toggle <strong>Show on map</strong> individually. Paused templates stay saved without affecting overlays, color counts, or area drafts.</p>
+            </details>
+            <details>
+              <summary><span>Can I customize window positions and keyboard shortcuts?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Yes. Use the <strong>Arrange windows</strong> button to snap and resize windows on a 50 px grid (or nudge them with arrow keys), and rebind both area-drafting shortcuts inside <strong>Settings → Hotkeys</strong>.</p>
+            </details>
+            <details>
+              <summary><span>Where are my templates and preferences saved?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Everything is stored locally in your browser’s userscript manager storage — nothing is sent to external servers. Keep a backup of your original artwork files in case you clear browser or script data.</p>
+            </details>
+            <details>
+              <summary><span>Does Frutiger Aero require external font downloads?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>No — Chromora’s Frutiger Aero theme bundles its own <strong>Exo 2</strong> and <strong>PT Sans</strong> fonts right inside the userscript, and your theme choice persists automatically after every reload.</p>
+            </details>
+            <details>
+              <summary><span>What if something looks off after a Wplace update?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+              <p>Check that you’re on the latest Chromora release and refresh Wplace. If an issue persists, <a href="https://github.com/alexeygasenko/Chromora/issues">open an issue on GitHub</a> with your browser version, steps to reproduce, and a screenshot.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLOSING PORTAL -->
+      <div class="closing-scene" aria-label="Closing call to action">
+        <div class="wrap-wide closing-inner">
+          <span class="closing-mark" aria-hidden="true"><svg class="icon"><use href="#icon-globe"/></svg></span>
+          <p class="closing-title">
+            <span class="title-ink">THE WORLD COULD USE</span><br>
+            <span class="title-accent">A LITTLE MORE COLOR.</span>
+          </p>
+          <div class="closing-actions">
+            <a class="btn btn-acid btn-lg" href="https://github.com/alexeygasenko/Chromora/releases/latest" data-magnetic="0.18" data-cursor="GET IT">
+              <span class="roll-wrap"><span class="roll-inner"><span>Download Chromora</span><span>Download Chromora</span></span></span>
+              <svg class="icon"><use href="#icon-download"/></svg>
+            </a>
+            <a class="btn btn-paper btn-lg" href="#top" data-magnetic="0.16" data-cursor="TOP ↑">
+              <span class="roll-wrap"><span class="roll-inner"><span>Back to top</span><span>Back to top</span></span></span>
+              <span aria-hidden="true">↑</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer wrap"><a class="brand footer-brand" href="#top"><span>chromora<span class="brand-dot">.</span></span></a><p>Made for people who love making things.<br>Based on <a href="https://github.com/SwingTheVine/Wplace-BlueMarble">Blue Marble</a>. Independent from Wplace.</p><nav aria-label="Project links"><a href="https://github.com/alexeygasenko/Chromora">GitHub</a><a href="https://github.com/alexeygasenko/Chromora/blob/main/docs/FEATURES.md">Guide</a><a href="https://github.com/alexeygasenko/Chromora/blob/main/LICENSE.txt">MPL-2.0</a></nav></footer>
-  <dialog class="image-dialog" aria-label="Image preview"><form method="dialog"><button type="submit" class="dialog-close" aria-label="Close image preview">×</button></form><img alt="" width="1440" height="900"><p class="dialog-caption"></p></dialog>
+
+  <!-- FOOTER -->
+  <footer class="site-footer wrap-wide">
+    <div class="footer-brand-col">
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-word">CHROMORA<span class="brand-dot">.</span></span>
+      </a>
+      <span class="tag-spec">WPLACE // OPEN SOURCE // V1.5.0</span>
+    </div>
+    <p class="footer-credits">Made for people who love making things.<br>Based on <a href="https://github.com/SwingTheVine/Wplace-BlueMarble">Blue Marble</a>. Independent from Wplace.</p>
+    <nav class="footer-nav" aria-label="Project links">
+      <a href="https://github.com/alexeygasenko/Chromora">GitHub</a>
+      <a href="https://github.com/alexeygasenko/Chromora/blob/main/docs/FEATURES.md">Guide</a>
+      <a href="https://github.com/alexeygasenko/Chromora/blob/main/LICENSE.txt">MPL-2.0</a>
+    </nav>
+  </footer>
 </body>
 </html>

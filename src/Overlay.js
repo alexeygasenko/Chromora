@@ -1,6 +1,8 @@
 export const minimizeIconExpanded = '<svg class="bm-button-icon bm-button-icon-minimize" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export const minimizeIconCollapsed = '<svg class="bm-button-icon bm-button-icon-minimize" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+import {getWindowLayout, layoutForWindow} from './WindowLayout.js';
+
 const motionAnimations = new WeakMap();
 const motionTiming = Object.freeze({
   fast: 180,
@@ -174,6 +176,9 @@ export default class Overlay {
         await this.handleMinimization(button, {animate: false, persist: false});
       }
       if (!windowElement.isConnected || windowElement.classList.contains('bm-window-closing')) {return;}
+      const layout = getWindowLayout(manager);
+      layout?.register(windowElement, this);
+      if (layout?.enabled && layoutForWindow(windowElement)) {return;}
       restorePosition?.();
       if (position && Number.isFinite(state.x) && Number.isFinite(state.y)) {
         const clamped = this.clampWindowPosition(windowElement, state.x, state.y);
@@ -192,7 +197,7 @@ export default class Overlay {
     const persistence = this.persistentWindows.get(windowElement);
     if (!persistence) {return;}
     const {manager, state, position} = persistence;
-    if (savePosition && position && windowElement.isConnected) {
+    if (savePosition && position && windowElement.isConnected && !layoutForWindow(windowElement)?.enabled) {
       const rect = windowElement.getBoundingClientRect();
       // Coordinate selection temporarily hides the other windows.
       if (rect.width && rect.height && !document.body.classList.contains('bm-template-coordinate-mode')) {
@@ -1748,6 +1753,7 @@ export default class Overlay {
       targetY = position.y;
     };
     const clampToViewport = () => {
+      if (layoutForWindow(moveMe)?.enabled) {return;}
       if (!moveMe.isConnected) {return;}
       const rect = moveMe.getBoundingClientRect();
       if (!rect.width || !rect.height) {return;}

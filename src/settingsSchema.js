@@ -1,3 +1,5 @@
+import {normalizeGridLayout} from './windowGrid.js';
+
 /** Stable, validated persisted settings, shared with the renderer. */
 export const DEFAULT_HIGHLIGHT = Object.freeze([Object.freeze([2, 0, 0])]);
 export const INTERFACE_THEMES = Object.freeze([
@@ -21,6 +23,7 @@ export function normalizeHighlight(value) {
 
 export function normalizeUserSettings(value) {
   const settings = isRecord(value) ? structuredClone(value) : {};
+  settings.gridLayout = normalizeGridLayout(settings.gridLayout);
   settings.flags = Array.isArray(settings.flags)
     ? [...new Set(settings.flags.filter(flag => typeof flag === 'string' && flag.length <= 100))] : [];
   settings.highlight = normalizeHighlight(settings.highlight);

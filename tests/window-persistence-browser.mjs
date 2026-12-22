@@ -95,7 +95,7 @@ try {
       assert.equal(await page.locator('#bm-window-settings, #bm-window-templates').count(), 0,
         'missing visibility settings must not open optional windows');
       const positions = {};
-      for (const [name, stateKey, steps] of [['main', 'windowMain', 1], ['templates', 'windowTemplates', 10], ['settings', 'windowSettings', 18]]) {
+      for (const [name, stateKey, steps] of [['main', 'windowMain', 1], ['templates', 'windowTemplates', 10], ['settings', 'windowSettings', 14]]) {
         if (name === 'templates') {await page.evaluate(() => main.buildWindowTemplates());}
         if (name === 'settings') {await page.evaluate(() => settings.buildWindow());}
         const selector = `#bm-window-${name}`;

@@ -137,11 +137,13 @@ body.bm-template-coordinate-mode .bm-window:not(#bm-window-template-coordinates)
   color: #a92842;
 }
 
-:root[data-chromora-theme="dark"] #bm-window-template-coordinates .bm-template-coordinate-status[data-tone="success"] {
+:root[data-chromora-theme="dark"] #bm-window-template-coordinates .bm-template-coordinate-status[data-tone="success"],
+:root:not([data-chromora-theme])[data-theme="dark"] #bm-window-template-coordinates .bm-template-coordinate-status[data-tone="success"] {
   color: #78e8b8;
 }
 
-:root[data-chromora-theme="dark"] #bm-window-template-coordinates .bm-template-coordinate-status[data-tone="error"] {
+:root[data-chromora-theme="dark"] #bm-window-template-coordinates .bm-template-coordinate-status[data-tone="error"],
+:root:not([data-chromora-theme])[data-theme="dark"] #bm-window-template-coordinates .bm-template-coordinate-status[data-tone="error"] {
   color: #ff8fa1;
 }
 

@@ -15,12 +15,7 @@ for (const field of ['windowMain', 'windowTemplates', 'windowSettings', 'windowF
   'gridLayout', 'sortPrimary', 'sortSecondary', 'showUnused', 'colorLayout', 'layoutSizes', 'requestSequence', 'blobID', 'automatedClicks', 'bm-last-me', 'bm-revision']) {
   assert.ok(source.includes(field), `Bundle lost the public contract ${field}`);
 }
-for (const directory of ['build/assets/aero', 'build/assets/interface']) {
-  const fonts = JSON.parse(fs.readFileSync(`${directory}/manifest.json`, 'utf8'));
-  for (const font of fonts) {
-    assert.ok(source.includes(font.family), `Missing font family ${font.family}`);
-    assert.ok(source.includes(fs.readFileSync(`${directory}/${font.file}`).toString('base64')), `Missing font face ${font.file}`);
-  }
-}
+assert.ok(source.includes('Roboto Mono'), 'Missing bundled monospace font family Roboto Mono');
+assert.ok(source.includes(fs.readFileSync('build/assets/RobotoMonoLatin.woff2').toString('base64')), 'Missing bundled font face RobotoMonoLatin.woff2');
 assert.ok(source.includes('SIL OPEN FONT LICENSE'));
 console.log(`Bundle contracts, syntax, embedded fonts and licenses verified: ${filename}`);

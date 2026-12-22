@@ -107,7 +107,11 @@
 }
 
 #bm-window-filter .bm-filter-scrollable {
-  padding-right: 0.08rem;
+  padding-right: 0.22rem;
+}
+
+#bm-window-filter.bm-filter-layout-horizontal .bm-filter-scrollable {
+  padding-right: 0;
 }
 
 #bm-window-filter .bm-filter-insights {

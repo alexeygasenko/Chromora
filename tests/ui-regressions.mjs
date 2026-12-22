@@ -69,6 +69,15 @@ try {
     for (const selector of ['#bm-window-main', '#bm-window-filter']) {
       const rect = await page.locator(selector).boundingBox();
       assert.ok(rect.x >= 0 && rect.x + rect.width <= width + 1, `${selector} must fit ${width}px viewport: ${JSON.stringify(rect)}`);
+      if (width >= 375) {
+        const titleOffset = await page.locator(selector).evaluate(win => {
+          const h1 = win.querySelector('.bm-dragbar h1');
+          if (!h1) return 0;
+          const wr = win.getBoundingClientRect(), hr = h1.getBoundingClientRect();
+          return Math.abs((hr.left + hr.width / 2) - (wr.left + wr.width / 2));
+        });
+        assert.ok(titleOffset <= 1, `${selector} title must stay geometrically centered (${titleOffset}px)`);
+      }
       const clippedActions = await page.locator(`${selector} .bm-dragbar button, ${selector} .bm-main-actions button`).evaluateAll(buttons => buttons.filter(button => {
         const rect = button.getBoundingClientRect();
         return rect.width > 0 && (rect.left < 0 || rect.right > innerWidth);
@@ -89,18 +98,16 @@ try {
     const {page} = test;
     await page.evaluate(() => {
       main.buildWindowFilter();
-      const element = document.getElementById('bm-window-filter');
-      Object.assign(element.style, {width: '600px', height: '500px', left: '0px', top: '0px', transform: 'translate(220px,140px)'});
     });
     await page.waitForTimeout(220);
     const before = await page.locator('#bm-window-filter').boundingBox();
-    const savedBefore = await page.evaluate(() => structuredClone(settings.userSettings.windowFilter));
+    const savedBefore = await page.evaluate(() => structuredClone(settings.userSettings.gridLayout.windows.windowFilter));
     await page.evaluate(() => {
       window.picker = new UI.WindowTemplateCoordinates(main, new File([], 'example.png'));
       picker.buildWindow();
     });
     await page.waitForTimeout(220);
-    assert.deepEqual(await page.evaluate(() => settings.userSettings.windowFilter), savedBefore, 'hidden ResizeObserver must preserve saved geometry');
+    assert.deepEqual(await page.evaluate(() => settings.userSettings.gridLayout.windows.windowFilter), savedBefore, 'hidden coordinate picker must preserve saved geometry');
     await page.getByRole('button', {name: 'Cancel', exact: true}).click();
     await page.waitForTimeout(220);
     assert.deepEqual(await page.locator('#bm-window-filter').boundingBox(), before, 'returning from coordinates restores the same geometry');
@@ -108,8 +115,8 @@ try {
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowDown');
     const keyboardResized = await page.locator('#bm-window-filter').boundingBox();
-    assert.equal(keyboardResized.width, before.width + 10, 'keyboard resize changes width');
-    assert.equal(keyboardResized.height, before.height + 10, 'keyboard resize changes height');
+    assert.equal(keyboardResized.width, before.width + 50, 'keyboard resize changes width by one 50px cell');
+    assert.equal(keyboardResized.height, before.height + 50, 'keyboard resize changes height by one 50px cell');
     await page.setViewportSize({width: 320, height: 700});
     await page.waitForTimeout(220);
     const resized = await page.locator('#bm-window-filter').boundingBox();
@@ -144,8 +151,6 @@ try {
     await page.locator('#trigger').focus();
     await page.evaluate(() => {
       main.buildWindowTemplates();
-      const element = document.getElementById('bm-window-templates');
-      Object.assign(element.style, {left: '0px', top: '0px', right: '', transform: 'translate(100px,100px)'});
     });
     const dragbar = await page.locator('#bm-window-templates .bm-dragbar').boundingBox();
     await page.mouse.move(dragbar.x + dragbar.width / 2, dragbar.y + dragbar.height / 2);
@@ -153,13 +158,13 @@ try {
     await page.mouse.move(-500, -600);
     await page.mouse.up();
     const rect = await page.locator('#bm-window-templates').boundingBox();
-    assert.equal(rect.x, 8);
-    assert.equal(rect.y, 8);
+    assert.equal(rect.x, 0);
+    assert.equal(rect.y, 0);
     await page.locator('#bm-window-templates .bm-dragbar').focus();
     await page.keyboard.press('ArrowRight');
-    assert.equal((await page.locator('#bm-window-templates').boundingBox()).x, 18);
+    assert.equal((await page.locator('#bm-window-templates').boundingBox()).x, 50);
     await page.keyboard.press('Home');
-    assert.equal((await page.locator('#bm-window-templates').boundingBox()).x, 8);
+    assert.equal((await page.locator('#bm-window-templates').boundingBox()).x, 0);
     await page.getByRole('button', {name: 'Close window "Templates"', exact: true}).click();
     assert.equal(await page.evaluate(() => document.activeElement.id), 'trigger', 'closing window returns focus');
     assert.deepEqual(test.errors, []);

@@ -69,18 +69,27 @@ try {
     await fit(main, 'Main');
     await page.getByRole('button', {name: 'Open settings', exact: true}).click();
     const settings = page.getByRole('heading', {name: 'Settings', exact: true}).locator('xpath=ancestor::div[@id][1]');
-    for (const theme of ['Light: Solid light surfaces', 'Dark: Solid dark surfaces', 'Glass: Transparent & blurred', 'Frutiger Aero: Sky, glass & fresh green']) {
-      await page.getByRole('radio', {name: theme, exact: true}).click();
+    assert.equal(await page.getByRole('radiogroup', {name: 'Interface theme'}).count(), 0);
+    for (const mode of [
+      {theme: 'dark', expectedTheme: 'dark', standard: false, expectedUi: 'pixel'},
+      {theme: 'custom-winter', expectedTheme: 'light', standard: true, expectedUi: 'standard'},
+      {theme: 'custom-winter', expectedTheme: 'light', standard: false, expectedUi: 'pixel'}
+    ]) {
+      await page.evaluate(({theme, standard}) => {
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.toggleAttribute('data-standard-ui', standard);
+      }, mode);
+      await page.waitForFunction(({expectedTheme, expectedUi}) =>
+        document.documentElement.getAttribute('data-chromora-theme') === expectedTheme
+        && document.documentElement.getAttribute('data-chromora-ui') === expectedUi, mode);
       await page.evaluate(() => document.fonts.ready);
       // ResizeObserver applies the viewport correction on the next rendering step.
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      await fit(settings, theme);
-      await fit(main, 'Main after theme change');
+      await fit(settings, `Settings (${mode.expectedTheme}/${mode.expectedUi})`);
+      await fit(main, `Main (${mode.expectedTheme}/${mode.expectedUi})`);
     }
-    assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-chromora-theme')), 'aero');
-    assert.ok((await settings.evaluate(el => getComputedStyle(el).fontFamily)).includes('PT Sans'));
-    await page.evaluate(async () => {await document.fonts.load('600 16px "Exo 2"', 'Настройки'); await document.fonts.load('400 16px "PT Sans"', 'Привет');});
-    assert.equal(await page.evaluate(() => document.fonts.check('600 16px "Exo 2"', 'Настройки') && document.fonts.check('400 16px "PT Sans"', 'Привет')), true);
+    assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-chromora-theme')), 'light');
+    assert.equal(await settings.evaluate(el => getComputedStyle(el).borderRadius), '0px');
     await page.getByRole('button', {name: 'Preset "Cross Shape"', exact: true}).click();
     await page.waitForFunction(() => JSON.parse(testStorage.get('bmUserSettings')).highlight?.length === 5);
     assert.equal(await page.getByRole('button', {name: 'top center sub-pixel: incorrect', exact: true}).count(), 1);
@@ -125,10 +134,18 @@ try {
   // Start the shipped bundle from persisted state, then restart it from the JSON
   // written by a real close action. Every pass gets a fresh page and runtime.
   let savedWindowSettings = JSON.stringify({
-    windowMain: {x: 40, y: 55, collapsed: true},
-    windowTemplates: {isOpen: true, collapsed: true, x: 80, y: 300},
-    windowSettings: {isOpen: true, collapsed: true, x: 500, y: 150},
-    windowFilter: {isOpen: false, mode: 'fullscreen', sortPrimary: 'name', sortSecondary: 'ascending', showUnused: true}
+    windowMain: {collapsed: true},
+    windowTemplates: {isOpen: true, collapsed: true},
+    windowSettings: {isOpen: true, collapsed: true},
+    windowFilter: {isOpen: false, mode: 'fullscreen', sortPrimary: 'name', sortSecondary: 'ascending', showUnused: true},
+    gridLayout: {
+      enabled: true,
+      windows: {
+        windowMain: {x: 50, y: 50, width: 400, height: 150},
+        windowTemplates: {x: 100, y: 300, width: 500, height: 450},
+        windowSettings: {x: 500, y: 150, width: 400, height: 450}
+      }
+    }
   });
   for (const reloaded of [false, true]) {
     const context = await browser.newContext({viewport: {width: 1280, height: 900}, reducedMotion: 'reduce'});
@@ -168,7 +185,7 @@ try {
     await page.addScriptTag({content: `((window, globalThis) => {${script}\n})(window.testSandbox, window.testSandbox);`});
     await page.waitForFunction(() => document.querySelector('meta[data-blue-marble-runtime]')?.dataset.runtimeState === 'ready');
     for (const [id, x, y] of [
-      ['bm-window-main', 40, 55], ['bm-window-templates', 80, 300],
+      ['bm-window-main', 50, 50], ['bm-window-templates', 100, 300],
       ...(!reloaded ? [['bm-window-settings', 500, 150]] : [])
     ]) {
       const selector = idSelector(id);
@@ -197,16 +214,37 @@ try {
       assert.equal(await page.locator(idSelector('bm-filter-sort-primary')).inputValue(), 'name');
       assert.equal(await page.locator(idSelector('bm-filter-sort-secondary')).inputValue(), 'ascending');
       assert.equal(await page.locator(idSelector('bm-filter-show-unused')).isChecked(), true);
-      checks += 4;
+      const filterScrollbar = await page.locator(idSelector('bm-window-filter')).evaluate((win, {contentCls, scrollCls}) => {
+        const content = win.querySelector(`.${contentCls}`);
+        const sc = win.querySelector(`.${scrollCls}`);
+        const scStyle = getComputedStyle(sc);
+        const sb = getComputedStyle(sc, '::-webkit-scrollbar');
+        const btn = getComputedStyle(sc, '::-webkit-scrollbar-button');
+        return {
+          contentOverflowY: getComputedStyle(content).overflowY,
+          scrollbarWidth: scStyle.scrollbarWidth,
+          scrollbarColor: scStyle.scrollbarColor,
+          width: sb.width,
+          height: sb.height,
+          buttonDisplay: btn.display
+        };
+      }, {contentCls: cssMap['bm-window-content'] ?? 'bm-window-content', scrollCls: cssMap['bm-scrollable'] ?? 'bm-scrollable'});
+      assert.deepEqual(filterScrollbar, {
+        contentOverflowY: 'hidden',
+        scrollbarWidth: 'auto',
+        scrollbarColor: 'auto',
+        width: '10px',
+        height: '10px',
+        buttonDisplay: 'none'
+      }, 'Color Filter uses a single slim 10 px Wplace pixel scrollbar');
+      checks += 5;
 
-      // Fullscreen Filter covers Main, so use keyboard activation of its layout control.
-      await page.getByRole('button', {name: 'Arrange windows', exact: true}).focus();
-      await page.keyboard.press('Enter');
       const gridWindows = page.locator(`.${cssMap['bm-grid-window'] ?? 'bm-grid-window'}`);
       await page.waitForFunction(() => JSON.parse(testStorage.get('bmUserSettings')).gridLayout?.enabled === true);
       const settle = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
       await settle();
-      assert.equal(await gridWindows.count(), 4, 'arranging shows all main workspace windows, including fullscreen Filter');
+      assert.equal(await page.getByRole('button', {name: 'Arrange windows', exact: true}).count(), 0);
+      assert.equal(await gridWindows.count(), 3, 'all open workspace windows use the always-on 50 px grid');
       const checkGrid = async (width, height) => {
         const rectangles = await gridWindows.evaluateAll(elements => elements.map(element => {
           const {x, y, width, height} = element.getBoundingClientRect(); return {label: element.getAttribute('aria-label'), x, y, width, height};
@@ -217,15 +255,13 @@ try {
         }
         for (let a = 0; a < rectangles.length; a++) {for (let b = a + 1; b < rectangles.length; b++) {
           const r = rectangles[a], s = rectangles[b];
-          if (['Settings', 'Color Filter'].includes(r.label) && ['Settings', 'Color Filter'].includes(s.label)) {continue;}
+          if ((r.label === 'Settings' && ['Color Filter', 'Templates'].includes(s.label))
+            || (s.label === 'Settings' && ['Color Filter', 'Templates'].includes(r.label))) {continue;}
           assert.ok(r.x + r.width <= s.x || s.x + s.width <= r.x || r.y + r.height <= s.y || s.y + s.height <= r.y);
         }}
         checks++;
         return rectangles;
       };
-      await checkGrid(1280, 900);
-      await page.getByRole('button', {name: 'Finish arranging windows'}).click();
-      await settle();
       const gridBefore = await checkGrid(1280, 900);
       const preferred = await page.evaluate(() => JSON.parse(testStorage.get('bmUserSettings')).gridLayout);
       await page.setViewportSize({width: 320, height: 480}); await settle();

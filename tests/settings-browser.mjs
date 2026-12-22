@@ -1,4 +1,4 @@
-// Real-browser settings interactions and offline theme/font verification.
+// Real-browser settings interactions and live Wplace light/dark + Pixel/Legacy UI theme sync verification.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -12,14 +12,6 @@ const bundle = await build({stdin: {contents: `export {default as SettingsManage
   bundle: true, write: false, format: 'iife', globalName: 'UI', loader: {'.png': 'dataurl'}, logLevel: 'silent'});
 const css = (await Promise.all((await fs.readdir(path.join(root, 'src'))).filter(file => file.endsWith('.css')).sort()
   .map(file => fs.readFile(path.join(root, 'src', file), 'utf8')))).join('\n');
-let fonts = '';
-for (const directory of ['aero', 'interface']) {
-  const fontRoot = path.join(root, 'build/assets', directory);
-  for (const face of JSON.parse(await fs.readFile(path.join(fontRoot, 'manifest.json'), 'utf8'))) {
-    const data = await fs.readFile(path.join(fontRoot, face.file));
-    fonts += `@font-face{font-family:'${face.family}';font-style:normal;font-weight:${face.weight};font-display:swap;src:url(data:font/woff2;base64,${data.toString('base64')}) format('woff2');unicode-range:${face.unicodeRange}}`;
-  }
-}
 const browser = await chromium.launch({headless: true, ...(process.platform === 'win32' ? {channel: 'msedge'} : {})});
 let checks = 0;
 try {
@@ -30,23 +22,24 @@ try {
     const errors = [], remoteRequests = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/*', route => {
-      if (route.request().url() === 'http://127.0.0.1:8766/') return route.fulfill({contentType: 'text/html', body: '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body></body></html>'});
+      if (route.request().url() === 'http://127.0.0.1:8766/') return route.fulfill({contentType: 'text/html', body: '<!doctype html><html data-theme="custom-winter" data-game-ui=""><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body></body></html>'});
       remoteRequests.push(route.request().url()); return route.abort();
     });
     await page.goto('http://127.0.0.1:8766/');
-    await page.addStyleTag({content: `*,::before,::after{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(155deg,#d4eddf,#ecf3dc 45%,#d1e7ea);font-family:sans-serif} ${css} ${fonts}`});
+    await page.addStyleTag({content: `*,::before,::after{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f2f7fe;font-family:sans-serif} ${css}`});
     await page.addScriptTag({content: bundle.outputFiles[0].text});
     await page.evaluate(() => {
       window.storage = new Map(); window.failStorage = false; window.deferStorage = null;
       window.GM_getValue = (key, fallback) => storage.get(key) ?? fallback;
       window.GM = {setValue: async (key, value) => {if (failStorage) throw new Error('Storage unavailable'); if (deferStorage) await deferStorage; storage.set(key, value);}};
-      window.settings = new UI.SettingsManager('Chromora', '1.3.0', {theme: {toString: null, valueOf: null}, flags: {}});
+      window.settings = new UI.SettingsManager('Chromora', '1.6.0', {theme: 'aero', flags: {}});
       window.changes = 0; settings.onRenderingSettingsChanged(() => changes++);
       settings.buildWindow();
     });
     await page.evaluate(() => settings.saveUserStorageNow());
-    assert.equal(await page.evaluate(() => JSON.parse(storage.get('bmUserSettings')).theme), 'glass');
-    checks++;
+    assert.equal(await page.evaluate(() => JSON.parse(storage.get('bmUserSettings')).theme), undefined, 'legacy theme key is stripped');
+    assert.equal(await page.getByRole('radiogroup', {name: 'Interface theme'}).count(), 0, 'legacy theme picker is removed');
+    checks += 2;
     assert.deepEqual(await page.evaluate(() => settings.userSettings.highlight), [[2, 0, 0]]);
     assert.equal(await page.locator('.bm-highlight-grid button[data-status="Incorrect"]').count(), 0);
     await page.getByRole('button', {name: 'Preset "Cross Shape"', exact: true}).click();
@@ -73,42 +66,32 @@ try {
     await page.evaluate(() => {releaseStorage(); window.deferStorage = null;});
     checks += 5;
 
-    await page.getByRole('radio', {name: 'Frutiger Aero: Sky, glass & fresh green', exact: true}).click();
-    await page.waitForFunction(() => JSON.parse(storage.get('bmUserSettings')).theme === 'aero');
-    await page.evaluate(async () => {await document.fonts.load('700 16px "PT Sans"', 'Привет'); await document.fonts.load('600 16px "Exo 2"', 'Настройки'); await document.fonts.ready;});
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.chromoraTheme), 'aero');
-    assert.ok((await page.locator('#bm-window-settings').evaluate(el => getComputedStyle(el).fontFamily)).startsWith('"PT Sans"'));
-    assert.ok((await page.locator('#bm-window-settings h1').evaluate(el => getComputedStyle(el).fontFamily)).startsWith('"Exo 2"'));
-    assert.equal(await page.evaluate(() => document.fonts.check('700 16px "PT Sans"', 'Привет') && document.fonts.check('600 16px "Exo 2"', 'Настройки')), true);
+    // Live sync with Wplace <html data-theme> and <html data-standard-ui>.
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.chromoraTheme), 'light');
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.chromoraUi), 'pixel');
+    assert.equal(await page.locator('#bm-window-settings').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+    assert.equal(await page.locator('#bm-window-settings').evaluate(el => getComputedStyle(el).borderRadius), '0px');
+
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+    await page.waitForFunction(() => document.documentElement.dataset.chromoraTheme === 'dark');
+    assert.equal(await page.locator('#bm-window-settings').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(42, 48, 60)');
+
+    await page.evaluate(() => document.documentElement.setAttribute('data-standard-ui', ''));
+    await page.waitForFunction(() => document.documentElement.dataset.chromoraUi === 'standard');
+    assert.equal(await page.locator('#bm-window-settings').evaluate(el => getComputedStyle(el).borderRadius), '16px');
+
+    await page.evaluate(() => {
+      document.documentElement.removeAttribute('data-standard-ui');
+      document.documentElement.setAttribute('data-theme', 'custom-winter');
+    });
+    await page.waitForFunction(() => document.documentElement.dataset.chromoraTheme === 'light' && document.documentElement.dataset.chromoraUi === 'pixel');
+    assert.equal(await page.locator('#bm-window-settings').evaluate(el => getComputedStyle(el).borderRadius), '0px');
+
     const rect = await page.locator('#bm-window-settings').boundingBox();
     assert.ok(rect.x >= 0 && rect.x + rect.width <= width + 1, `settings fits ${width}px: ${JSON.stringify(rect)}`);
     assert.deepEqual(remoteRequests, []);
-    checks += 6;
+    checks += 9;
 
-    if (width === 1280) {
-      await page.evaluate(() => {
-        window.main = new UI.WindowMain('Chromora', '1.3.0'); main.apiManager = {}; main.settingsManager = settings; main.buildWindow();
-        const mainElement = document.getElementById('bm-window-main'); Object.assign(mainElement.style, {top: '100px', left: '60px', transform: 'none'});
-        const settingsElement = document.getElementById('bm-window-settings'); Object.assign(settingsElement.style, {top: '70px', left: '560px', transform: 'none'});
-        document.getElementById('bm-user-droplets').textContent = '2,480'; document.getElementById('bm-user-nextlevel').textContent = '180 px';
-        mainElement.querySelector('time').textContent = '24 / 60';
-      });
-      await fs.mkdir(path.join(root, 'tests/evidence'), {recursive: true});
-      await page.screenshot({path: path.join(root, 'tests/evidence/frutiger-aero-desktop.png')});
-      await page.evaluate(() => main.dispose());
-    } else if (width === 375) {
-      await page.screenshot({path: path.join(root, 'tests/evidence/frutiger-aero-mobile.png')});
-    }
-
-    // Roving keyboard selection reaches all themes and immediately persists.
-    await page.getByRole('radio', {name: 'Frutiger Aero: Sky, glass & fresh green', exact: true}).focus();
-    await page.keyboard.press('Home');
-    await page.waitForFunction(() => document.documentElement.dataset.chromoraTheme === 'glass');
-    for (const theme of ['light', 'dark', 'aero']) {
-      await page.keyboard.press('ArrowRight');
-      assert.equal(await page.evaluate(() => document.documentElement.dataset.chromoraTheme), theme);
-      checks++;
-    }
     await page.evaluate(() => {failStorage = true;});
     await page.getByRole('button', {name: 'Preset "None"', exact: true}).click();
     await page.waitForFunction(() => document.getElementById('bm-settings-status').textContent === 'Storage unavailable');
@@ -117,10 +100,13 @@ try {
     await page.evaluate(() => settings.userSettingsSavePromise.catch(() => {}));
     assert.deepEqual(errors, [], 'storage failure must be handled');
     await page.evaluate(() => {failStorage = false; settings.dispose();});
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+    await page.waitForTimeout(20);
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.chromoraTheme), 'light', 'dispose disconnects Wplace theme observer');
     assert.equal(await page.locator('#bm-window-settings').count(), 0);
     assert.equal(await page.evaluate(() => settings.renderingSettingsListeners.size), 0);
-    checks += 4;
+    checks += 5;
     await context.close();
   }
-  console.log(`Settings/Aero browser regression: ${checks} checks passed`);
+  console.log(`Settings/Wplace-theme browser regression: ${checks} checks passed`);
 } finally {await browser.close();}

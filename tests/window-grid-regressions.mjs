@@ -55,19 +55,26 @@ test('persisted grid ignores invalid rectangles and snaps legacy fractional coor
     windowSettings: {x: 0, y: 0, width: -10, height: 400},
     unrelated: {x: 0, y: 0, width: 100, height: 100}
   }};
-  assert.deepEqual(normalizeGridLayout(source), {enabled: false, windows: {
+  assert.deepEqual(normalizeGridLayout(source), {enabled: true, windows: {
     windowMain: {x: 150, y: 0, width: 400, height: 200}
   }});
   assert.equal(source.windows.windowMain.x, 127.5);
 });
 
-test('only Settings and both Filter modes may overlap; Main keeps a usable footprint', () => {
-  const items = ['windowMain', 'windowTemplates', 'windowSettings', 'windowFilter', 'windowFilterFullscreen']
+test('Settings may overlap Templates and all Filter modes; Main keeps a usable footprint', () => {
+  const items = ['windowMain', 'windowTemplates', 'windowSettings', 'windowFilter', 'windowFilterHorizontal', 'windowFilterFullscreen']
     .map(key => ({key, x: key === 'windowMain' ? 0 : 400, y: 0, width: 300, height: 300}));
+  assert.equal(canOverlapWindows('windowTemplates', 'windowSettings'), true);
+  assert.equal(canOverlapWindows('windowSettings', 'windowTemplates'), true);
+  assert.equal(canOverlapWindows('windowSettings', 'windowFilter'), true);
+  assert.equal(canOverlapWindows('windowSettings', 'windowFilterHorizontal'), true);
+  assert.equal(canOverlapWindows('windowTemplates', 'windowFilter'), false);
+  assert.equal(canOverlapWindows('windowMain', 'windowSettings'), false);
   const result = fitGridWindows(items, 1200, 900);
   assertFitted(result, 1200, 900);
-  assert.deepEqual(result.windowFilter, result.windowSettings);
-  assert.deepEqual(result.windowFilterFullscreen, result.windowSettings);
+  assert.deepEqual(result.windowTemplates, result.windowSettings);
+  assert.deepEqual(result.windowFilter, result.windowFilterHorizontal);
+  assert.deepEqual(result.windowFilterFullscreen, result.windowFilter);
   const small = fitGridWindows(items, 375, 667);
   assertFitted(small, 375, 667);
   assert.ok(small.windowMain.width >= 200 && small.windowMain.height >= 150);

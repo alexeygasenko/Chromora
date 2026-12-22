@@ -1,8 +1,5 @@
 import WindowSettings from "./WindowSettings";
-import {DEFAULT_HIGHLIGHT, INTERFACE_THEMES, normalizeHighlight, normalizeUserSettings} from './settingsSchema.js';
-
-const interfaceThemes = INTERFACE_THEMES;
-const interfaceThemeIDs = new Set(interfaceThemes.map(({id}) => id));
+import {DEFAULT_HIGHLIGHT, normalizeHighlight, normalizeUserSettings, resolveWplaceTheme} from './settingsSchema.js';
 
 /** SettingsManager class for handling user settings and making them persist between sessions.
  * Logic for {@link WindowSettings} is managed here.
@@ -15,7 +12,6 @@ const interfaceThemeIDs = new Set(interfaceThemes.map(({id}) => id));
  * @since 0.91.11
  * @example
  * {
- *   "theme": "dark",
  *   "flags": ["hl-noTrans", "ftr-oWin", "te-noSkip"],
  *   "highlight": [[1,0,-1],[1,-1,0],[2,1,0],[1,0,1]],
  *   "filter": [-2,0,4,5,6,29,63],
@@ -44,8 +40,10 @@ export default class SettingsManager extends WindowSettings {
     this.userSettings.hotkeys['paintArea'] = this.#normalizeHotkeyCode(this.userSettings.hotkeys['paintArea'], 'AltLeft');
     this.userSettings.hotkeys['paintAllArea'] = this.#normalizeHotkeyCode(this.userSettings.hotkeys['paintAllArea'], 'ControlLeft');
     delete this.userSettings.hotkeys['clearPaintArea'];
-    this.userSettings['theme'] = this.#normalizeTheme(this.userSettings['theme']);
-    this.#applyTheme(this.userSettings['theme']);
+    this.wplaceThemeObserver = null;
+    this.wplaceThemeStorageListener = null;
+    this.syncWplaceTheme();
+    this.#startWplaceThemeSync();
     // Compare against the actual persisted input so repaired settings are saved too.
     this.userSettingsOld = structuredClone(userSettings ?? {});
     this.userSettingsSaveLocation = 'bmUserSettings'; // Storage save location
@@ -60,10 +58,16 @@ export default class SettingsManager extends WindowSettings {
     this.#broadcastPaintAreaHotkeys();
   }
 
-  /** Release storage polling and any active keyboard recording when the runtime is disposed. */
+  /** Release storage polling, theme observers, and any active keyboard recording when the runtime is disposed. */
   dispose() {
     this.settingsDisposed = true;
     clearInterval(this.userStorageInterval);
+    this.wplaceThemeObserver?.disconnect();
+    this.wplaceThemeObserver = null;
+    if (this.wplaceThemeStorageListener) {
+      window.removeEventListener?.('storage', this.wplaceThemeStorageListener);
+      this.wplaceThemeStorageListener = null;
+    }
     for (const cleanup of this.hotkeyRecordingCleanups) {cleanup();}
     this.hotkeyRecordingCleanups.clear();
     this.renderingSettingsListeners.clear();
@@ -92,38 +96,42 @@ export default class SettingsManager extends WindowSettings {
     void this.saveUserStorageNow().catch(error => this.#reportSettingsError(error));
   }
 
-  /** Normalizes a persisted interface theme.
-   * @param {string} theme
-   * @returns {'glass'|'light'|'dark'|'aero'}
-   * @since 1.1.0
+  /** Syncs Chromora's light/dark and Pixel/Legacy UI attributes from Wplace's live document state.
+   * @returns {{theme: 'light'|'dark', ui: 'pixel'|'standard'}}
    */
-  #normalizeTheme(theme) {
-    const normalizedTheme = typeof theme === 'string' ? theme.toLowerCase() : 'glass';
-    return interfaceThemeIDs.has(normalizedTheme) ? normalizedTheme : 'glass';
-  }
-
-  /** Applies an interface theme to every Chromora surface in the page.
-   * @param {string} theme
-   * @since 1.1.0
-   */
-  #applyTheme(theme) {
-    document.documentElement?.setAttribute('data-chromora-theme', this.#normalizeTheme(theme));
-  }
-
-  /** Applies and immediately persists a new interface theme.
-   * @param {string} theme
-   * @returns {Promise<string>}
-   * @since 1.1.0
-   */
-  async setTheme(theme) {
-    const normalizedTheme = this.#normalizeTheme(theme);
-    const themeChanged = this.userSettings['theme'] != normalizedTheme;
-    this.userSettings['theme'] = normalizedTheme;
-    this.#applyTheme(normalizedTheme);
-    if (themeChanged) {
-      await this.saveUserStorageNow();
+  syncWplaceTheme() {
+    const resolved = resolveWplaceTheme(document);
+    const root = document.documentElement;
+    if (root) {
+      if (root.getAttribute('data-chromora-theme') !== resolved.theme) {
+        root.setAttribute('data-chromora-theme', resolved.theme);
+      }
+      if (root.getAttribute('data-chromora-ui') !== resolved.ui) {
+        root.setAttribute('data-chromora-ui', resolved.ui);
+      }
     }
-    return normalizedTheme;
+    return resolved;
+  }
+
+  /** Watches Wplace's `<html data-theme>` and `<html data-standard-ui>` attributes and storage events. */
+  #startWplaceThemeSync() {
+    if (typeof MutationObserver === 'function' && document.documentElement) {
+      this.wplaceThemeObserver = new MutationObserver(() => {
+        if (!this.settingsDisposed) {this.syncWplaceTheme();}
+      });
+      this.wplaceThemeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme', 'data-standard-ui', 'data-game-ui']
+      });
+    }
+    if (typeof window.addEventListener === 'function') {
+      this.wplaceThemeStorageListener = event => {
+        if (!this.settingsDisposed && (event?.key === 'theme' || event?.key === null)) {
+          this.syncWplaceTheme();
+        }
+      };
+      window.addEventListener('storage', this.wplaceThemeStorageListener);
+    }
   }
 
   /** Normalizes a persisted KeyboardEvent.code value.
@@ -268,89 +276,6 @@ export default class SettingsManager extends WindowSettings {
   }
 
   // This is one of the most insane OOP setups I have ever laid my eyes on
-
-  /** Builds the appearance category of the settings window.
-   * @since 1.1.0
-   * @see WindowSettings#buildAppearance
-   */
-  buildAppearance() {
-    const syncButtons = (group, selectedTheme) => {
-      for (const button of group.querySelectorAll('.bm-settings-theme-option')) {
-        const isSelected = button.dataset['theme'] == selectedTheme;
-        button.setAttribute('aria-checked', String(isSelected));
-        button.tabIndex = isSelected ? 0 : -1;
-      }
-    };
-
-    this.window = this.addDiv({'class': 'bm-container'})
-      .addHeader(2, {'textContent': 'Appearance'}).buildElement()
-      .addHr().buildElement()
-      .addDiv({
-        'class': 'bm-settings-theme-grid',
-        'role': 'radiogroup',
-        'aria-label': 'Interface theme'
-      }, (instance, group) => {
-        const selectButton = button => {
-          const selectedTheme = this.#normalizeTheme(button.dataset['theme']);
-          syncButtons(group, selectedTheme);
-          void this.setTheme(selectedTheme).catch(error => {
-            this.#reportSettingsError(error);
-          });
-        };
-
-        for (const theme of interfaceThemes) {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'bm-settings-theme-option';
-          button.dataset['theme'] = theme.id;
-          button.setAttribute('role', 'radio');
-          button.setAttribute('aria-label', `${theme.label}: ${theme.description}`);
-
-          const preview = document.createElement('span');
-          preview.className = 'bm-settings-theme-preview';
-          preview.dataset['themePreview'] = theme.id;
-          preview.setAttribute('aria-hidden', 'true');
-          for (let previewLineIndex = 0; previewLineIndex < 3; previewLineIndex++) {
-            preview.appendChild(document.createElement('span'));
-          }
-
-          const label = document.createElement('span');
-          label.className = 'bm-settings-theme-label';
-          label.textContent = theme.label;
-
-          const description = document.createElement('span');
-          description.className = 'bm-settings-theme-description';
-          description.textContent = theme.description;
-
-          button.append(preview, label, description);
-          button.onclick = () => selectButton(button);
-          button.onkeydown = event => {
-            const buttons = Array.from(group.querySelectorAll('.bm-settings-theme-option'));
-            const currentIndex = buttons.indexOf(button);
-            let nextIndex = currentIndex;
-            if (['ArrowRight', 'ArrowDown'].includes(event['key'])) {
-              nextIndex = (currentIndex + 1) % buttons.length;
-            } else if (['ArrowLeft', 'ArrowUp'].includes(event['key'])) {
-              nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
-            } else if (event['key'] == 'Home') {
-              nextIndex = 0;
-            } else if (event['key'] == 'End') {
-              nextIndex = buttons.length - 1;
-            } else {
-              return;
-            }
-            event.preventDefault();
-            const nextButton = buttons[nextIndex];
-            nextButton.focus({'preventScroll': true});
-            selectButton(nextButton);
-          };
-          group.appendChild(button);
-        }
-
-        syncButtons(group, this.userSettings['theme']);
-      }).buildElement()
-    .buildElement();
-  }
 
   /** Builds the hotkey category of the settings window.
    * @since 0.99.0

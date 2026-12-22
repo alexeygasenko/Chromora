@@ -1209,7 +1209,7 @@ inject((paintAreaIcons) => {
 const cssOverlay = GM_getResourceText("CSS-BM-File");
 GM_addStyle(cssOverlay);
 
-// The build embeds every interface font, including Latin/Cyrillic Aero faces.
+// The build embeds the monospace fallback font locally; UI typography inherits Wplace's live fonts.
 const bundledFontStyles = 'chromoraFontInjectionPoint';
 if (bundledFontStyles.includes('@font-face')) {GM_addStyle(bundledFontStyles);}
 

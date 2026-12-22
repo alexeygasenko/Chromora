@@ -2,7 +2,7 @@
 
 [Install Chromora](../README.md#installation) · [Project home](../README.md) · [Website](https://alexeygasenko.github.io/Chromora/)
 
-Add your artwork, find an unfinished patch, and prepare your next draft. This guide walks through the controls in **Chromora 1.5.1**.
+Add your artwork, find an unfinished patch, and prepare your next draft. This guide walks through the controls in **Chromora 1.6.0**.
 
 Every screenshot in this guide was captured on Wplace in a real browser, with the **Glass** theme selected.
 
@@ -153,25 +153,13 @@ In **Settings → Hotkeys**, click a shortcut and press the key you want to use.
 
 ## Make it your space
 
-Move windows by their title bars, minimize them when you need more map space, and use Color Filter's resize grip and layout controls to fit the task. The main window, Templates, Settings, and Color Filter remember their positions and whether they were minimized. Templates, Settings, and Color Filter reopen after a reload only if you left them open. Your theme and the filter's separate layout sizes are saved too.
+Move windows by their title bars, minimize them when you need more map space, and drag any window's bottom-right corner grip to resize it. Every workspace window snaps directly onto an **always-on 50 px grid** — no separate arrangement mode required. Subtle 50 px guide lines appear only while you actively drag or resize, and arrow keys nudge a focused title bar or resize corner by one cell.
 
-Click the **Arrange windows** grid button in Chromora's title bar to set up a workspace on a **50 px grid**. Drag a title to move a window or its bottom-right corner to resize it. With a title or resize corner focused, the arrow keys change it by one cell. Press **Done** or **Escape** to finish; use **Arrange windows** again to adjust the layout.
+The main window, Templates, Settings, and Color Filter remember their preferred grid positions, sizes, and collapsed state. Vertical, horizontal, and fullscreen Color Filter remember independent grid rectangles. **Settings** may overlap **Templates** and **Color Filter** cleanly (clicking brings a window to the front), while **Main** stays clear. When the browser window shrinks, Chromora temporarily groups and fits open windows inside the smaller viewport without overwriting your saved layout — enlarging the browser restores your exact preferred positions and sizes, including across page reloads.
 
-Arrangement temporarily opens all main workspace windows so you can place them together; windows opened just for arrangement close again when you finish. Both compact and fullscreen Color Filter follow the grid and remember separate positions and sizes. Settings and Color Filter may overlap each other; the main window and Templates stay separate. On a smaller browser window the layout temporarily moves and shrinks to fit. Enlarging the browser restores the saved places and sizes, including after a page reload at a smaller size.
+### Native Wplace Pixel & Legacy UI
 
-<img src="./assets/chromora-workspace-glass.png" alt="Chromora's Glass workspace over the live Wplace map" width="1100">
-
-<img src="./assets/chromora-settings-glass.png" alt="Chromora Settings on Wplace with the Glass theme selected" width="800">
-
-### Frutiger Aero
-
-Sky-blue glass, glossy buttons, green accents, and an early-2000s feel. This theme has its own **Exo 2** and **PT Sans** fonts, bundled with the userscript.
-
-### Glass, Light, and Dark
-
-**Glass** keeps the map visible through blurred, translucent surfaces. **Light** uses solid light surfaces, while **Dark** uses solid dark surfaces.
-
-Choose a theme in **Settings → Appearance**. It applies immediately across Chromora's windows and area-selection controls.
+Chromora automatically mirrors Wplace's live appearance: **Light** and **Dark** themes sync in real time from Wplace's settings, and Wplace's **Legacy UI** toggle switches Chromora between crisp 0 px Pixel UI (with 3D beveled buttons and slim 10 px pixel scrollbars) and rounded Legacy UI automatically.
 
 ## Recover older templates
 

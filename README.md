@@ -1,12 +1,12 @@
 <div align="center">
 
 <a href="https://alexeygasenko.github.io/Chromora/">
-  <img src="./docs/assets/chromora-header.png" alt="Chromora 1.5.1 — 2D Graphic Y2K Wplace workspace banner with Chromora's Y2K anime mascot, 50 px snap grid, and pixel Earth globe" width="1280">
+  <img src="./docs/assets/chromora-header.png" alt="Chromora 1.6.0 — 2D Graphic Y2K Wplace workspace banner with Chromora's Y2K anime mascot, 50 px snap grid, and pixel Earth globe" width="1280">
 </a>
 
 <br>
 
-[![Version 1.5.1](https://img.shields.io/badge/VERSION-1.5.1-c6ff1a?style=for-the-badge&labelColor=1a191f)](https://github.com/alexeygasenko/Chromora/releases/latest)
+[![Version 1.6.0](https://img.shields.io/badge/VERSION-1.6.0-c6ff1a?style=for-the-badge&labelColor=1a191f)](https://github.com/alexeygasenko/Chromora/releases/latest)
 [![Interactive Website](https://img.shields.io/badge/LIVE_DEMO-CHROMORA_SITE-00b0c8?style=for-the-badge&labelColor=1a191f)](https://alexeygasenko.github.io/Chromora/)
 [![50px Snap Grid](https://img.shields.io/badge/WORKSPACE-50PX_SNAP_GRID-f6f3ed?style=for-the-badge&labelColor=1a191f)](./docs/FEATURES.md#make-it-your-space)
 [![License MPL-2.0](https://img.shields.io/badge/LICENSE-MPL--2.0-ff6b42?style=for-the-badge&labelColor=1a191f)](./LICENSE.txt)
@@ -15,7 +15,7 @@
 
 **Multi-template overlays, sortable color analytics, 3×3 pixel highlights, drag-to-draft patches, and a 50 px window snap grid for [Wplace](https://wplace.live/) — 100% inside your browser.**
 
-[**Get Chromora 1.5.1 →**](#install--01--02--03) · [**Try 5 Interactive Demos ↗**](https://alexeygasenko.github.io/Chromora/) · [**Illustrated Guide**](./docs/FEATURES.md) · [**Releases**](https://github.com/alexeygasenko/Chromora/releases)
+[**Get Chromora 1.6.0 →**](#install--01--02--03) · [**Try 5 Interactive Demos ↗**](https://alexeygasenko.github.io/Chromora/) · [**Illustrated Guide**](./docs/FEATURES.md) · [**Releases**](https://github.com/alexeygasenko/Chromora/releases)
 
 </div>
 
@@ -23,7 +23,7 @@
 
 ## `INSTALL // 01 → 02 → 03`
 
-| `01` Userscript Manager | `02` Install Chromora `1.5.1` | `03` Meet on Wplace |
+| `01` Userscript Manager | `02` Install Chromora `1.6.0` | `03` Meet on Wplace |
 | :--- | :--- | :--- |
 | Install **[Tampermonkey](https://www.tampermonkey.net/)** for Chrome, Firefox, Edge, or Brave. | Open the **[latest release](https://github.com/alexeygasenko/Chromora/releases/latest)**, pick `Chromora.user.js`, and confirm install. | Refresh **[wplace.live](https://wplace.live/)**, click **Templates** in Chromora's title bar, and pin your first pixel artwork. |
 
@@ -47,7 +47,7 @@
 | **`MOD.02`** | **Color Filter & Analytics** | Hide/isolate exact Wplace colors across **Horizontal**, **Vertical**, and **Fullscreen** views with loaded tiles, remaining pixels, rough finish ETA, and persistent sorting. |
 | **`MOD.03`** | **Pixel Highlight Scanner** | Cycle **Wrong pixels → Missing areas → Off** with animated multicolor target rings, cyan gap contours, and a live-customizable **3 × 3 marker pattern**. |
 | **`MOD.04`** | **Playable Area Drafting** | Drag a patch for the selected color (`Left Alt`) or all template colors (`Left Ctrl`) inside your live charge pool — Chromora stages the draft and you press **Paint**. |
-| **`MOD.05`** | **50 px Snap Grid & 4 Themes** | Click **Arrange windows** to align and resize every window on a **50 px grid** (mouse drag or arrow keys) with viewport auto-fit & restore, plus **Glass**, **Light**, **Dark**, and **Frutiger Aero**. |
+| **`MOD.05`** | **Always-On 50 px Grid & Native Wplace UI** | Drag any title bar or corner grip to snap windows directly on a **50 px grid** with viewport auto-fit & exact restore, styled natively in **Wplace Pixel / Legacy UI** with live Light & Dark sync. |
 
 ---
 
@@ -102,10 +102,10 @@ Chromora strictly respects your live **charge** limit and never auto-paints — 
 
 ---
 
-## `MOD.05` // 50 PX SNAP GRID & 4 BUILT-IN THEMES.
+## `MOD.05` // ALWAYS-ON 50 PX GRID & NATIVE WPLACE UI.
 
-- **Arrange windows (`50 px grid`)**: Click the grid button in Chromora's title bar to align **Main**, **Templates**, **Settings**, and **Color Filter** onto crisp 50 px cells via drag, corner resize, or arrow keys. Compact and fullscreen Color Filter remember separate grid layouts, Settings and Color Filter may overlap while Main and Templates stay clear, and narrower browser viewports adapt temporarily and restore your exact saved layout when enlarged.
-- **4 live themes**: Switch anytime between **Glass**, **Light**, **Dark**, and **Frutiger Aero** (with bundled **Exo 2** and **PT Sans** fonts — zero external font CDNs).
+- **Always-on `50 px` snap grid**: Drag any window's title bar or bottom-right corner grip (or use arrow keys while focused) to move and resize directly in crisp 50 px steps — no separate edit mode needed. Vertical, Horizontal, and Fullscreen Color Filter keep separate saved rectangles; **Templates** and **Settings** (as well as **Settings** and **Color Filter**) may overlap freely while **Main** stays clear. Narrower browser viewports temporarily group and fit your windows without overwriting your saved layout, restoring exact coordinates once enlarged.
+- **Native Wplace Pixel & Legacy UI sync**: Chromora mirrors Wplace's native 3D pixel-bevel buttons, crisp 0 px corners, slim 10 px pixel scrollbars, and typography — automatically switching between **Light** and **Dark** (and **Legacy UI** when enabled in Wplace) in real time with zero external font CDNs.
 
 <div align="center">
   <img src="./docs/assets/chromora-settings-glass.png" alt="Chromora Settings window on Wplace showing Glass, Light, Dark, and Frutiger Aero themes" width="800">

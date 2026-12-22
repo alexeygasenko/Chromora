@@ -1,4 +1,4 @@
-/* Workspace geometry is set by the grid coordinator, independently of themes. */
+/* Workspace geometry is always managed by the 50 px grid coordinator. */
 .bm-window.bm-grid-window {
   box-sizing: border-box !important;
   width: var(--bm-grid-width) !important;
@@ -14,19 +14,54 @@
 .bm-grid-window > .bm-dragbar {
   flex: 0 0 auto;
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  overflow: hidden;
 }
 .bm-grid-window > .bm-window-content {
   flex: 1 1 auto;
   min-height: 0 !important;
   min-width: 0;
-  overflow: auto !important;
+  overflow: auto;
 }
 .bm-grid-window.bm-window-collapsed {
   padding-block: 2px;
 }
 .bm-grid-window.bm-window-collapsed > .bm-window-content {display: none !important;}
+
+/* Windows with their own .bm-scrollable child never spawn a second outer scrollbar. */
+:is(#bm-window-filter, #bm-window-settings, #bm-window-templates).bm-grid-window > .bm-window-content {
+  overflow: hidden !important;
+}
+:is(#bm-window-settings, #bm-window-templates).bm-grid-window > .bm-window-content {
+  display: flex;
+  flex-direction: column;
+}
+:is(#bm-window-settings, #bm-window-templates).bm-grid-window .bm-container.bm-scrollable {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none !important;
+  margin-bottom: 0;
+}
+#bm-window-filter.bm-grid-window:not(.bm-windowed) > .bm-window-content {
+  display: flex;
+  flex-direction: column;
+}
+#bm-window-filter.bm-grid-window:not(.bm-windowed) .bm-container.bm-scrollable {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none !important;
+  margin-bottom: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+#bm-window-filter.bm-grid-window.bm-windowed:not(.bm-filter-layout-horizontal) .bm-container.bm-scrollable {
+  margin-bottom: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+#bm-window-filter.bm-grid-window.bm-windowed.bm-filter-layout-horizontal .bm-container.bm-scrollable {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
 
 /* Main stays usable in a 200 × 150 grid rectangle, including narrow viewports. */
 #bm-window-main.bm-grid-window .bm-window-content {
@@ -60,60 +95,70 @@
   .bm-main-stat-value {font-size: 12px !important; letter-spacing: 0 !important;}
   .bm-main-stat-card time {font-size: 11px !important; letter-spacing: 0 !important;}
 }
-.bm-grid-window .bm-resize-corner {display: none !important;}
-.bm-layout-editing .bm-grid-window:not(.bm-window-collapsed) .bm-resize-corner {
+
+/* Crisp always-available corner resize handle on every expanded grid window. */
+.bm-grid-window.bm-window-collapsed .bm-resize-corner {
+  display: none !important;
+}
+.bm-grid-window:not(.bm-window-collapsed) > .bm-resize-corner,
+#bm-window-filter.bm-grid-window.bm-windowed:not(.bm-window-collapsed) > .bm-resize-corner {
   display: block !important;
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 24px;
-  height: 24px;
+  right: 2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
   z-index: 10;
   cursor: nwse-resize;
   touch-action: none;
-  border-right: 3px solid var(--bm-text-primary);
-  border-bottom: 3px solid var(--bm-text-primary);
-  border-radius: 0 0 10px 0;
+  font-size: 0;
+  color: transparent !important;
+  background: none;
+  border: 0;
+  border-right: 3px solid var(--wp-btn-frame, #8090a8);
+  border-bottom: 3px solid var(--wp-btn-frame, #8090a8);
+  border-radius: 0;
+  opacity: 0.72;
+  transition: border-color 120ms ease, opacity 120ms ease;
+}
+.bm-grid-window:not(.bm-window-collapsed) > .bm-resize-corner:hover,
+.bm-grid-window:not(.bm-window-collapsed) > .bm-resize-corner:focus-visible,
+.bm-layout-editing .bm-grid-window:not(.bm-window-collapsed) > .bm-resize-corner {
+  border-right-color: var(--wp-primary, #0069ff);
+  border-bottom-color: var(--wp-primary, #0069ff);
+  opacity: 1;
+}
+:root:is([data-chromora-ui="standard"], :not([data-chromora-ui])[data-standard-ui]) .bm-grid-window:not(.bm-window-collapsed) > .bm-resize-corner {
+  right: 4px;
+  bottom: 4px;
+  border-radius: 0 0 8px 0;
 }
 .bm-grid-resize {display: none;}
+
+/* Subtle 50 px snap grid overlay appears only while actively dragging or resizing. */
 .bm-layout-editing::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 8999;
   pointer-events: none;
-  background-image: linear-gradient(to right, #47b9e355 1px, transparent 1px), linear-gradient(to bottom, #47b9e355 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(0, 105, 255, 0.24) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 105, 255, 0.24) 1px, transparent 1px);
   background-size: 50px 50px;
 }
-.bm-layout-editing .bm-grid-window {outline: 2px solid #47b9e3; outline-offset: -2px;}
-.bm-layout-toolbar {
-  position: fixed;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: calc(100vw - 16px);
-  z-index: 9010;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 12px;
-  border: 1px solid #8edfff;
-  border-radius: 12px;
-  background: #17334ff2;
-  color: white;
-  font: 14px/1.4 'Segoe UI', sans-serif;
-  box-shadow: 0 4px 20px #0005;
+:root[data-chromora-theme="dark"] .bm-layout-editing::before,
+:root:not([data-chromora-theme])[data-theme="dark"] .bm-layout-editing::before {
+  background-image: linear-gradient(to right, rgba(96, 93, 255, 0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(96, 93, 255, 0.28) 1px, transparent 1px);
 }
-.bm-layout-toolbar button {
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid #b3eeff;
-  background: #e2f8ff;
-  color: #17334f;
-  cursor: pointer;
+.bm-layout-editing .bm-grid-window.bm-window-interacting {
+  outline: 2px solid var(--wp-primary, #0069ff);
+  outline-offset: -2px;
 }
 
-/* Keep the original horizontal palette and scroll; use the grid window's height. */
+/* Keep the horizontal palette crisp and horizontally scrollable inside its grid rectangle. */
+#bm-window-filter.bm-grid-window.bm-filter-layout-horizontal {
+  --bm-filter-horizontal-scrollbar-room: 14px;
+}
 #bm-window-filter.bm-grid-window.bm-filter-layout-horizontal .bm-window-content {
   overflow: hidden !important;
   padding-bottom: 0 !important;
@@ -123,6 +168,7 @@
   height: 100%;
   max-height: 100% !important;
   margin-top: 0;
+  margin-bottom: 0;
   padding-bottom: 0;
 }
 #bm-window-filter.bm-grid-window.bm-filter-layout-horizontal #bm-filter-flex {

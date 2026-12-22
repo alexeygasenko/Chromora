@@ -1,266 +1,789 @@
-/* Shared legible surfaces for Light, Dark and Frutiger Aero. Glass remains the default. */
+/* Native Wplace Pixel UI (+ Legacy UI) theme, synced live with Wplace's light/dark setting. */
 
-:root[data-chromora-theme="light"] {
-  --chromora-window-bg: #f4f7fb;
-  --chromora-dragbar-bg: #e9eff6;
-  --chromora-panel-bg: #ffffff;
-  --chromora-panel-soft-bg: #edf2f7;
-  --chromora-control-bg: #f8fafc;
-  --chromora-control-hover-bg: #e7f0f8;
-  --chromora-control-selected-bg: #d9eff6;
-  --chromora-border: #c6d1df;
-  --chromora-border-strong: #4a9dbc;
-  --chromora-text: #16243a;
-  --chromora-text-secondary: #52647b;
-  --chromora-heading: #0d1c31;
-  --chromora-placeholder: #718198;
-  --chromora-link: #17689b;
-  --chromora-primary-bg: #ccecf5;
-  --chromora-primary-hover-bg: #b9e4f0;
-  --chromora-primary-text: #082738;
-  --chromora-focus: #1689ad;
-  --chromora-focus-ring: rgba(22, 137, 173, 0.2);
-  --chromora-shadow: 0 14px 34px rgba(25, 44, 70, 0.2);
-  --chromora-panel-shadow: 0 6px 16px rgba(25, 44, 70, 0.1);
-  --chromora-divider: #cbd6e3;
-  --chromora-scrollbar: #6ba9c1;
-  --chromora-scrollbar-track: #e3eaf2;
-  --chromora-checkmark: #082738;
-  --chromora-icon-cutout: #ffffff;
-  --chromora-checker-bg: #53657b;
+:root {
+  --wp-base-100: var(--color-base-100, #ffffff);
+  --wp-base-200: var(--color-base-200, #f2f7fe);
+  --wp-base-300: var(--color-base-300, #e3e9f4);
+  --wp-content: var(--color-base-content, #394e6a);
+  --wp-title: var(--pixel-title, #1b2a44);
+  --wp-muted: var(--pixel-muted, #52647d);
+  --wp-placeholder: var(--pixel-placeholder, #8a99ae);
+  --wp-ink: var(--pixel-ink, #1b2a44);
+  --wp-btn: var(--pixel-button, #e3e9f4);
+  --wp-btn-hover: #edf2fa;
+  --wp-btn-frame: var(--pixel-button-frame, #8090a8);
+  --wp-btn-light: var(--pixel-button-light, #ffffff);
+  --wp-btn-shade: var(--pixel-button-shade, #aebbd0);
+  --wp-primary: var(--color-primary, #0069ff);
+  --wp-primary-hover: #1a78ff;
+  --wp-primary-content: var(--color-primary-content, #ffffff);
+  --wp-primary-light: var(--pixel-primary-light, #5a9dff);
+  --wp-primary-shade: var(--pixel-primary-shade, #003f9e);
+  --wp-soft: var(--pixel-soft, #d3e3ff);
+  --wp-soft-ink: var(--pixel-soft-ink, #0050c4);
+  --wp-soft-frame: var(--pixel-soft-frame, #0050c4);
+  --wp-soft-light: var(--pixel-soft-light, #f0f5ff);
+  --wp-soft-shade: var(--pixel-soft-shade, #a9c6f7);
+  --wp-well: var(--pixel-well, #e3e9f4);
+  --wp-well-shade: var(--pixel-well-shade, #c5cfdf);
+  --wp-field-shade: var(--pixel-field-shade, #d3dcea);
+  --wp-shadow: var(--pixel-shadow, rgba(2, 20, 49, 0.3));
+  --wp-divider: rgba(57, 78, 106, 0.14);
+  --wp-success: var(--color-success, #007d82);
+  --wp-success-bg: #e1f5f4;
+  --wp-success-shade: #a9d9d7;
+  --wp-warning: var(--color-warning, #a36000);
+  --wp-error: var(--color-error, #c74a51);
+  --wp-error-bg: #fce8ea;
+  --wp-error-shade: #e5b7bc;
+  --wp-checker-bg: #6b7b92;
+  --wp-scrollbar-track: var(--pixel-scrollbar-track, #d3dcea);
+  --wp-scrollbar-track-shade: var(--pixel-scrollbar-track-shade, #bcc7d8);
+  --wp-scrollbar-thumb: var(--pixel-button, #e3e9f4);
+  --wp-scrollbar-thumb-shade: var(--pixel-scrollbar-shade, #b9c5d8);
+  --wp-scrollbar-hover: var(--pixel-scrollbar-hover, #f4f7fc);
+  --wp-scrollbar-hover-light: var(--pixel-scrollbar-hover-light, #ffffff);
+  --wp-scrollbar-hover-shade: var(--pixel-scrollbar-hover-shade, #c5cfdf);
+  --wp-scrollbar-active-light: var(--pixel-scrollbar-active-light, #4d96ff);
+  --wp-scrollbar-active-shade: var(--pixel-scrollbar-active-shade, #0050c4);
+  --wp-scrollbar-moz-thumb: #7b8ba4;
+
+  /* Shared Chromora semantic aliases consumed by window stylesheets. */
+  --chromora-border: var(--wp-btn-frame);
+  --chromora-panel-bg: var(--wp-base-200);
+  --chromora-panel-soft-bg: var(--wp-well);
+  --chromora-panel-shadow: inset -2px -2px 0 var(--wp-well-shade);
+  --chromora-focus-ring: rgba(0, 105, 255, 0.24);
+  --chromora-icon-cutout: var(--wp-base-100);
+  --chromora-checker-bg: var(--wp-checker-bg);
 }
 
-:root[data-chromora-theme="dark"] {
-  --chromora-window-bg: #101824;
-  --chromora-dragbar-bg: #172235;
-  --chromora-panel-bg: #1a2638;
-  --chromora-panel-soft-bg: #202e43;
-  --chromora-control-bg: #223147;
-  --chromora-control-hover-bg: #2a405c;
-  --chromora-control-selected-bg: #17485b;
-  --chromora-border: #36475f;
-  --chromora-border-strong: #67d7ec;
-  --chromora-text: #edf5ff;
-  --chromora-text-secondary: #aebdd0;
-  --chromora-heading: #f7fbff;
-  --chromora-placeholder: #8495ab;
-  --chromora-link: #83dff2;
-  --chromora-primary-bg: #65d3e8;
-  --chromora-primary-hover-bg: #83e2f3;
-  --chromora-primary-text: #08202d;
-  --chromora-focus: #74e7ff;
-  --chromora-focus-ring: rgba(116, 231, 255, 0.22);
-  --chromora-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
-  --chromora-panel-shadow: 0 7px 18px rgba(0, 0, 0, 0.28);
-  --chromora-divider: #34465f;
-  --chromora-scrollbar: #528ea5;
-  --chromora-scrollbar-track: #162235;
-  --chromora-checkmark: #071b27;
-  --chromora-icon-cutout: #101824;
-  --chromora-checker-bg: #53657b;
+:root[data-chromora-theme="dark"],
+:root:not([data-chromora-theme])[data-theme="dark"] {
+  --wp-base-100: var(--color-base-100, #2a303c);
+  --wp-base-200: var(--color-base-200, #242933);
+  --wp-base-300: var(--color-base-300, #20252e);
+  --wp-content: var(--color-base-content, #c9d4e3);
+  --wp-title: var(--pixel-title, #ecf9ff);
+  --wp-muted: var(--pixel-muted, #9aa7b9);
+  --wp-placeholder: var(--pixel-placeholder, #6b7587);
+  --wp-ink: var(--pixel-ink, #0b0e14);
+  --wp-btn: var(--pixel-button, #3a4252);
+  --wp-btn-hover: #464f62;
+  --wp-btn-frame: var(--pixel-button-frame, #0b0e14);
+  --wp-btn-light: var(--pixel-button-light, #4d5669);
+  --wp-btn-shade: var(--pixel-button-shade, #262c36);
+  --wp-primary: var(--color-primary, #605dff);
+  --wp-primary-hover: #716eff;
+  --wp-primary-content: var(--color-primary-content, #ffffff);
+  --wp-primary-light: var(--pixel-primary-light, #8f8cff);
+  --wp-primary-shade: var(--pixel-primary-shade, #3431b8);
+  --wp-soft: var(--pixel-soft, #3a3d78);
+  --wp-soft-ink: var(--pixel-soft-ink, #b4b3ff);
+  --wp-soft-frame: var(--pixel-soft-frame, #8f8cff);
+  --wp-soft-light: var(--pixel-soft-light, #4b4f94);
+  --wp-soft-shade: var(--pixel-soft-shade, #2b2d58);
+  --wp-well: var(--pixel-well, #1f242d);
+  --wp-well-shade: var(--pixel-well-shade, #15181e);
+  --wp-field-shade: var(--pixel-field-shade, #1c2028);
+  --wp-shadow: var(--pixel-shadow, rgba(0, 0, 0, 0.45));
+  --wp-divider: rgba(201, 212, 227, 0.12);
+  --wp-success: #2fd19f;
+  --wp-success-bg: #183a33;
+  --wp-success-shade: #0e2420;
+  --wp-warning: #f5b942;
+  --wp-error: #ff7a90;
+  --wp-error-bg: #45232b;
+  --wp-error-shade: #2b141a;
+  --wp-checker-bg: #4c576b;
+  --wp-scrollbar-track: var(--pixel-scrollbar-track, #1f242d);
+  --wp-scrollbar-track-shade: var(--pixel-scrollbar-track-shade, #15181e);
+  --wp-scrollbar-thumb: var(--pixel-button, #3a4252);
+  --wp-scrollbar-thumb-shade: var(--pixel-scrollbar-shade, #262c36);
+  --wp-scrollbar-hover: var(--pixel-scrollbar-hover, #444d5f);
+  --wp-scrollbar-hover-light: var(--pixel-scrollbar-hover-light, #59637a);
+  --wp-scrollbar-hover-shade: var(--pixel-scrollbar-hover-shade, #2c323e);
+  --wp-scrollbar-active-light: var(--pixel-scrollbar-active-light, #8f8cff);
+  --wp-scrollbar-active-shade: var(--pixel-scrollbar-active-shade, #3431b8);
+  --wp-scrollbar-moz-thumb: #687791;
+
+  --chromora-border: var(--wp-ink);
+  --chromora-panel-bg: var(--wp-base-200);
+  --chromora-panel-soft-bg: var(--wp-well);
+  --chromora-panel-shadow: inset -2px -2px 0 var(--wp-well-shade);
+  --chromora-focus-ring: rgba(96, 93, 255, 0.3);
+  --chromora-icon-cutout: var(--wp-base-100);
+  --chromora-checker-bg: var(--wp-checker-bg);
 }
 
-/* Opaque foundation shared by both solid themes. */
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window {
-  --bm-text-primary: var(--chromora-text);
-  --bm-text-secondary: var(--chromora-text-secondary);
-  color: var(--chromora-text);
+/* ============================================================================
+ * WPLACE PIXEL UI WINDOWS & TYPOGRAPHY
+ * ============================================================================ */
+
+.bm-window {
+  --bm-font-body: var(--font-sans, "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+  --bm-font-display: var(--font-sans, "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+  --bm-font-mono: var(--font-geist-mono, "Roboto Mono", ui-monospace, "Courier New", monospace);
+  --bm-text-primary: var(--wp-title);
+  --bm-text-secondary: var(--wp-muted);
+  --bm-accent-start: var(--wp-primary);
+  --bm-accent-end: var(--wp-primary);
+  --bm-border-soft: var(--wp-btn-frame);
+  --bm-border-strong: var(--wp-ink);
+  --pixel-scrollbar-size: 10px;
+  --pixel-scrollbar-button-size: 0px;
+  --pixel-scrollbar-grip-size: 0 0;
+  --pixel-scrollbar-grip-horizontal-size: 0 0;
+  color: var(--wp-content);
   color-scheme: light;
-  background: var(--chromora-window-bg);
-  border-color: var(--chromora-border);
-  box-shadow: var(--chromora-shadow);
+  background: var(--wp-base-100);
+  border: 2px solid var(--wp-ink);
+  border-radius: 0;
+  box-shadow:
+    inset -3px -3px 0 var(--wp-base-300),
+    6px 6px 0 var(--wp-shadow);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  font-family: var(--bm-font-body);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
 }
 
-:root[data-chromora-theme="dark"] .bm-window {
+:root[data-chromora-theme="dark"] .bm-window,
+:root:not([data-chromora-theme])[data-theme="dark"] .bm-window {
   color-scheme: dark;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window::before,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window::after,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter.bm-windowed .bm-filter-color::before {
+.bm-window::before,
+.bm-window::after,
+#bm-window-filter.bm-windowed .bm-filter-color::before {
   content: none;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-dragbar {
+.bm-dragbar {
+  display: grid;
+  grid-template-columns: minmax(min-content, 1fr) minmax(0, auto) minmax(min-content, 1fr);
+  align-items: center;
+  gap: 0.35rem;
   background: transparent;
   border: 0;
+  border-radius: 0;
   box-shadow: none;
+  padding: 0.16rem 0.2rem;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window :is(h1, h2, h3),
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-dragbar :is(h1, .bm-dragbar-text) {
-  color: var(--chromora-heading);
+.bm-dragbar > :first-child {
+  justify-self: start;
+}
+
+.bm-dragbar > :nth-child(2),
+.bm-dragbar h1 {
+  justify-self: center;
+  margin: 0;
+}
+
+.bm-dragbar > :last-child {
+  justify-self: end;
+}
+
+#bm-window-filter.bm-windowed.bm-filter-layout-horizontal .bm-dragbar {
+  grid-template-columns: auto 1fr auto;
+}
+
+#bm-window-filter.bm-windowed.bm-filter-layout-horizontal #bm-filter-windowed-color-totals-dragbar {
+  justify-self: start;
+}
+
+#bm-window-filter.bm-windowed .bm-dragbar h1 {
+  margin-left: 0;
+}
+
+#bm-window-template-coordinates .bm-template-coordinate-drag-spacer {
+  width: 0;
+}
+
+.bm-window :is(h1, h2, h3),
+.bm-dragbar :is(h1, .bm-dragbar-text) {
+  color: var(--wp-title);
+  font-family: var(--bm-font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
   text-shadow: none;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window hr {
-  background: var(--chromora-divider);
+.bm-dragbar :is(h1, .bm-dragbar-text) {
+  font-size: 0.94rem;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window button {
-  color: var(--chromora-text);
-  background: var(--chromora-control-bg);
-  border-color: var(--chromora-border);
-  box-shadow: var(--chromora-panel-shadow);
+.bm-window h2 {
+  font-size: 0.92rem;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window button:hover,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window button:focus-visible {
-  background: var(--chromora-control-hover-bg);
-  border-color: var(--chromora-border-strong);
-  box-shadow: var(--chromora-panel-shadow);
+.bm-window p {
+  color: var(--wp-content);
+  letter-spacing: 0;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window button:focus-visible,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window input:focus-visible,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window select:focus-visible,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window textarea:focus-visible {
-  border-color: var(--chromora-focus);
-  box-shadow: 0 0 0 3px var(--chromora-focus-ring);
+.bm-window small {
+  font-family: var(--bm-font-body);
+  letter-spacing: 0;
+  color: var(--wp-muted);
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window button.bm-button-primary {
-  color: var(--chromora-primary-text);
-  background: var(--chromora-primary-bg);
-  border-color: var(--chromora-border-strong);
-  box-shadow: var(--chromora-panel-shadow);
+.bm-window hr {
+  height: 1px;
+  background: var(--wp-divider);
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window button.bm-button-primary:hover,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window button.bm-button-primary:focus-visible {
-  background: var(--chromora-primary-hover-bg);
+.bm-window .bm-window-divider-top {
+  margin-top: 0.36rem;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window button.bm-button-secondary,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-button-circle {
-  background: var(--chromora-control-bg) !important;
-  border-color: var(--chromora-border) !important;
-  box-shadow: var(--chromora-panel-shadow) !important;
+.bm-favicon {
+  border-radius: 0;
+  background: var(--wp-base-200);
+  border: 2px solid var(--wp-ink);
+  box-shadow: inset -2px -2px 0 var(--wp-well-shade);
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window button.bm-button-secondary:hover,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window button.bm-button-secondary:focus-visible,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-button-circle:hover,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-button-circle:focus-visible {
-  background: var(--chromora-control-hover-bg) !important;
-  border-color: var(--chromora-border-strong) !important;
+/* ============================================================================
+ * WPLACE 3D PIXEL-BEVEL BUTTONS
+ * ============================================================================ */
+
+.bm-window button {
+  color: var(--wp-title);
+  font-family: var(--bm-font-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  background: var(--wp-btn);
+  border: 2px solid var(--wp-btn-frame);
+  border-radius: 0;
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-btn-shade);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-button-circle:focus-visible {
-  border-color: var(--chromora-focus) !important;
-  box-shadow: 0 0 0 3px var(--chromora-focus-ring), var(--chromora-panel-shadow) !important;
+.bm-window button:hover:not(:disabled) {
+  background: var(--wp-btn-hover);
+  border-color: var(--wp-ink);
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-btn-shade);
+  transform: none;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window :is(input[type="number"], select, textarea) {
-  color: var(--chromora-text);
-  background: var(--chromora-panel-bg);
-  border-color: var(--chromora-border);
+.bm-window button:active:not(:disabled) {
+  transform: translateY(1px);
+  filter: none;
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-shade),
+    inset -2px -2px 0 var(--wp-btn-light);
+}
+
+.bm-window button:disabled {
+  opacity: 0.5;
+  filter: none;
   box-shadow: none;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window :is(textarea, input)::placeholder {
-  color: var(--chromora-placeholder);
+.bm-window button.bm-button-primary {
+  color: var(--wp-primary-content);
+  background: var(--wp-primary);
+  border: 2px solid var(--wp-ink);
+  box-shadow:
+    inset 2px 2px 0 var(--wp-primary-light),
+    inset -2px -2px 0 var(--wp-primary-shade);
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window a:not(:has(*)) {
-  color: var(--chromora-link);
+.bm-window button.bm-button-primary:hover:not(:disabled) {
+  color: var(--wp-primary-content);
+  background: var(--wp-primary-hover);
+  border-color: var(--wp-ink);
+  box-shadow:
+    inset 2px 2px 0 var(--wp-primary-light),
+    inset -2px -2px 0 var(--wp-primary-shade);
+}
+
+.bm-window button.bm-button-primary:active:not(:disabled) {
+  box-shadow:
+    inset 2px 2px 0 var(--wp-primary-shade),
+    inset -2px -2px 0 var(--wp-primary-light);
+}
+
+.bm-window button.bm-button-secondary {
+  color: var(--wp-title);
+  background: var(--wp-btn);
+  border: 2px solid var(--wp-btn-frame);
+  border-radius: 0;
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-btn-shade);
+}
+
+.bm-window button.bm-button-secondary:hover:not(:disabled) {
+  background: var(--wp-btn-hover);
+  border-color: var(--wp-ink);
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-btn-shade);
+}
+
+.bm-window button.bm-button-secondary:active:not(:disabled) {
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-shade),
+    inset -2px -2px 0 var(--wp-btn-light);
+}
+
+.bm-window .bm-button-circle {
+  color: var(--wp-title);
+  background: var(--wp-btn) !important;
+  border: 2px solid var(--wp-btn-frame) !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-btn-shade) !important;
+}
+
+.bm-window .bm-button-circle:hover:not(:disabled) {
+  background: var(--wp-btn-hover) !important;
+  border-color: var(--wp-ink) !important;
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-btn-shade) !important;
+}
+
+.bm-window .bm-button-circle:active:not(:disabled) {
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-shade),
+    inset -2px -2px 0 var(--wp-btn-light) !important;
+}
+
+.bm-window .bm-button-circle[aria-pressed="true"] {
+  color: var(--wp-primary-content) !important;
+  background: var(--wp-primary) !important;
+  border-color: var(--wp-ink) !important;
+  box-shadow:
+    inset 2px 2px 0 var(--wp-primary-shade),
+    inset -2px -2px 0 var(--wp-primary-light) !important;
+}
+
+/* Transparent icon buttons inside color swatches remain borderless. */
+.bm-window button.bm-button-trans {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ============================================================================
+ * INPUTS, SELECTS, CHECKBOXES, LINKS & SCROLLBARS
+ * ============================================================================ */
+
+.bm-window :is(input[type="number"], select, textarea) {
+  color: var(--wp-title);
+  background: var(--wp-base-100);
+  border: 2px solid var(--wp-ink);
+  border-radius: 0;
+  box-shadow: inset 3px 3px 0 var(--wp-field-shade);
+}
+
+.bm-window select {
+  background: var(--wp-btn);
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-btn-shade);
+}
+
+.bm-window :is(textarea, input)::placeholder {
+  color: var(--wp-placeholder);
+}
+
+.bm-window a:not(:has(*)) {
+  color: var(--wp-primary);
   text-decoration-color: currentColor;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window .bm-container.bm-scrollable {
-  scrollbar-color: var(--chromora-scrollbar) var(--chromora-scrollbar-track);
+:root[data-chromora-theme="dark"] .bm-window a:not(:has(*)),
+:root:not([data-chromora-theme])[data-theme="dark"] .bm-window a:not(:has(*)) {
+  color: var(--wp-soft-ink);
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window .bm-container.bm-scrollable::-webkit-scrollbar-thumb {
-  background: var(--chromora-scrollbar);
-  border-color: var(--chromora-scrollbar-track);
+/* Native slim (10 px) Wplace Pixel UI scrollbars across every Chromora scrollable area.
+ * Force scrollbar-width/color to auto in Chromium/WebKit so Wplace's root scrollbar-color
+ * never disables ::-webkit-scrollbar, and override Wplace's 18 px arrowed defaults cleanly. */
+.bm-window .bm-container.bm-scrollable,
+.bm-window .bm-window-content {
+  scrollbar-width: auto !important;
+  scrollbar-color: auto !important;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window .bm-container.bm-scrollable::-webkit-scrollbar-track {
-  background: var(--chromora-scrollbar-track);
+@-moz-document url-prefix() {
+  .bm-window .bm-container.bm-scrollable,
+  .bm-window .bm-window-content {
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--wp-scrollbar-moz-thumb) var(--wp-scrollbar-track) !important;
+  }
 }
 
-/* Main window surfaces and labels. */
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-main .bm-main-stat-card {
-  color: var(--chromora-text);
-  background: var(--chromora-panel-bg);
-  border-color: var(--chromora-border);
-  box-shadow: var(--chromora-panel-shadow);
+.bm-window .bm-container.bm-scrollable::-webkit-scrollbar,
+.bm-window .bm-window-content::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background: transparent;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-main .bm-main-stat-value {
-  color: var(--chromora-heading);
+.bm-window .bm-container.bm-scrollable::-webkit-scrollbar-track,
+.bm-window .bm-window-content::-webkit-scrollbar-track {
+  background: var(--wp-scrollbar-track);
+  background-image: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    inset 0 0 0 1px var(--wp-ink),
+    inset 2px 2px 0 var(--wp-scrollbar-track-shade);
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-main .bm-main-stat-label {
-  color: var(--chromora-text-secondary);
+.bm-window .bm-container.bm-scrollable::-webkit-scrollbar-thumb,
+.bm-window .bm-window-content::-webkit-scrollbar-thumb {
+  background: var(--wp-scrollbar-thumb);
+  background-image: none;
+  background-clip: border-box;
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    inset 0 0 0 1px var(--wp-ink),
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-scrollbar-thumb-shade);
 }
 
-/* Settings window, including the theme picker itself. */
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-settings :is(
-  .bm-settings-drag-title,
-  .bm-settings-hotkey-button
-) {
-  color: var(--chromora-heading);
+.bm-window .bm-container.bm-scrollable::-webkit-scrollbar-thumb:hover,
+.bm-window .bm-window-content::-webkit-scrollbar-thumb:hover {
+  background: var(--wp-scrollbar-hover);
+  background-image: none;
+  box-shadow:
+    inset 0 0 0 1px var(--wp-ink),
+    inset 2px 2px 0 var(--wp-scrollbar-hover-light),
+    inset -2px -2px 0 var(--wp-scrollbar-hover-shade);
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-settings :is(
-  .bm-settings-subheading,
-  .bm-settings-hotkey-row,
-  .bm-settings-checkbox,
-  .bm-settings-theme-description
-) {
-  color: var(--chromora-text-secondary);
+.bm-window .bm-container.bm-scrollable::-webkit-scrollbar-thumb:active,
+.bm-window .bm-window-content::-webkit-scrollbar-thumb:active {
+  background: var(--wp-primary);
+  background-image: none;
+  box-shadow:
+    inset 0 0 0 1px var(--wp-ink),
+    inset 2px 2px 0 var(--wp-scrollbar-active-shade),
+    inset -2px -2px 0 var(--wp-scrollbar-active-light);
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-settings .bm-settings-theme-option[aria-checked="true"] {
-  background: var(--chromora-control-selected-bg);
-  border-color: var(--chromora-border-strong);
-  box-shadow: 0 0 0 3px var(--chromora-focus-ring), var(--chromora-panel-shadow);
+.bm-window .bm-container.bm-scrollable::-webkit-scrollbar-corner,
+.bm-window .bm-window-content::-webkit-scrollbar-corner {
+  background: var(--wp-scrollbar-track);
+  box-shadow: inset 0 0 0 1px var(--wp-ink);
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) :is(
-  #bm-window-settings .bm-settings-checkbox,
-  #bm-window-filter .bm-filter-sort-checkbox
-) input[type="checkbox"] {
-  background: var(--chromora-control-bg);
-  border-color: var(--chromora-border);
+.bm-window .bm-container.bm-scrollable::-webkit-scrollbar-button,
+.bm-window .bm-container.bm-scrollable::-webkit-scrollbar-button:single-button,
+.bm-window .bm-window-content::-webkit-scrollbar-button,
+.bm-window .bm-window-content::-webkit-scrollbar-button:single-button {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
   box-shadow: none;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) :is(
-  #bm-window-settings .bm-settings-checkbox,
-  #bm-window-filter .bm-filter-sort-checkbox
-) input[type="checkbox"]:is(:hover, :focus-visible) {
-  background: var(--chromora-control-hover-bg);
-  border-color: var(--chromora-border-strong);
-  box-shadow: 0 0 0 3px var(--chromora-focus-ring);
+:root[data-chromora-ui="standard"] .bm-window .bm-container.bm-scrollable::-webkit-scrollbar,
+:root[data-chromora-ui="standard"] .bm-window .bm-window-content::-webkit-scrollbar,
+:root:not([data-chromora-ui])[data-standard-ui] .bm-window .bm-container.bm-scrollable::-webkit-scrollbar,
+:root:not([data-chromora-ui])[data-standard-ui] .bm-window .bm-window-content::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) :is(
-  #bm-window-settings .bm-settings-checkbox,
-  #bm-window-filter .bm-filter-sort-checkbox
-) input[type="checkbox"]:checked {
-  background: var(--chromora-primary-bg);
-  border-color: var(--chromora-border-strong);
+:root[data-chromora-ui="standard"] .bm-window .bm-container.bm-scrollable::-webkit-scrollbar-track,
+:root[data-chromora-ui="standard"] .bm-window .bm-window-content::-webkit-scrollbar-track,
+:root:not([data-chromora-ui])[data-standard-ui] .bm-window .bm-container.bm-scrollable::-webkit-scrollbar-track,
+:root:not([data-chromora-ui])[data-standard-ui] .bm-window .bm-window-content::-webkit-scrollbar-track {
+  background: var(--wp-base-200);
+  border-radius: 999px;
+  box-shadow: none;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) :is(
-  #bm-window-settings .bm-settings-checkbox,
-  #bm-window-filter .bm-filter-sort-checkbox
-) input[type="checkbox"]::before {
-  border-color: var(--chromora-checkmark);
+:root[data-chromora-ui="standard"] .bm-window .bm-container.bm-scrollable::-webkit-scrollbar-thumb,
+:root[data-chromora-ui="standard"] .bm-window .bm-window-content::-webkit-scrollbar-thumb,
+:root:not([data-chromora-ui])[data-standard-ui] .bm-window .bm-container.bm-scrollable::-webkit-scrollbar-thumb,
+:root:not([data-chromora-ui])[data-standard-ui] .bm-window .bm-window-content::-webkit-scrollbar-thumb {
+  background: var(--wp-scrollbar-moz-thumb);
+  border-radius: 999px;
+  box-shadow: none;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-settings .bm-highlight-grid > button[data-status="Disabled"] {
-  background: var(--chromora-panel-bg);
-  border-color: var(--chromora-border);
+/* ============================================================================
+ * MAIN WINDOW
+ * ============================================================================ */
+
+#bm-window-main .bm-main-stat-card {
+  color: var(--wp-content);
+  background: var(--wp-base-200);
+  border: 2px solid var(--wp-btn-frame);
+  border-radius: 0;
+  box-shadow: inset -2px -2px 0 var(--wp-well-shade);
 }
 
-/* Filter window chrome. Palette-colored fullscreen cards remain untouched. */
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter :is(
+#bm-window-main.bm-grid-window .bm-main-stat-card {
+  border-width: 1px;
+  box-shadow: inset -1px -1px 0 var(--wp-well-shade);
+}
+
+#bm-window-main .bm-main-stat-value {
+  color: var(--wp-title);
+  font-weight: 700;
+}
+
+#bm-window-main .bm-main-stat-label {
+  color: var(--wp-muted);
+  font-family: var(--bm-font-body);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+#bm-window-main .bm-main-actions > button {
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-btn-shade) !important;
+}
+
+#bm-window-main .bm-main-actions > button.bm-button-primary {
+  box-shadow:
+    inset 2px 2px 0 var(--wp-primary-light),
+    inset -2px -2px 0 var(--wp-primary-shade) !important;
+}
+
+#bm-window-main .bm-main-actions > button:active:not(:disabled) {
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-shade),
+    inset -2px -2px 0 var(--wp-btn-light) !important;
+}
+
+#bm-window-main .bm-main-actions > button.bm-button-primary:active:not(:disabled) {
+  box-shadow:
+    inset 2px 2px 0 var(--wp-primary-shade),
+    inset -2px -2px 0 var(--wp-primary-light) !important;
+}
+
+/* ============================================================================
+ * SETTINGS WINDOW
+ * ============================================================================ */
+
+#bm-window-settings .bm-settings-drag-title {
+  color: var(--wp-title);
+  font-family: var(--bm-font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+#bm-window-settings :is(.bm-settings-subheading, .bm-settings-hotkey-row, .bm-settings-checkbox) {
+  color: var(--wp-content);
+  font-family: var(--bm-font-body);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.84rem;
+}
+
+#bm-window-settings .bm-settings-subheading {
+  color: var(--wp-muted);
+  font-weight: 600;
+}
+
+#bm-window-settings .bm-settings-hotkey-button {
+  color: var(--wp-title);
+  font-family: var(--bm-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+#bm-window-settings .bm-settings-hotkey-button[data-recording="true"] {
+  color: var(--wp-primary-content);
+  background: var(--wp-primary);
+  border-color: var(--wp-ink);
+  box-shadow:
+    inset 2px 2px 0 var(--wp-primary-shade),
+    inset -2px -2px 0 var(--wp-primary-light);
+}
+
+#bm-window-settings .bm-settings-status:not(:empty) {
+  border-left: 3px solid var(--wp-warning);
+  background: var(--wp-base-200);
+  color: var(--wp-title);
+}
+
+:is(#bm-window-settings .bm-settings-checkbox, #bm-window-filter .bm-filter-sort-checkbox) input[type="checkbox"] {
+  border: 2px solid var(--wp-ink);
+  border-radius: 0;
+  background: var(--wp-base-100);
+  box-shadow: inset 2px 2px 0 var(--wp-field-shade);
+}
+
+:is(#bm-window-settings .bm-settings-checkbox, #bm-window-filter .bm-filter-sort-checkbox) input[type="checkbox"]:hover {
+  border-color: var(--wp-primary);
+  background: var(--wp-base-200);
+  box-shadow: inset 2px 2px 0 var(--wp-field-shade);
+}
+
+:is(#bm-window-settings .bm-settings-checkbox, #bm-window-filter .bm-filter-sort-checkbox) input[type="checkbox"]:checked {
+  border-color: var(--wp-ink);
+  background: var(--wp-primary);
+  box-shadow: inset 2px 2px 0 var(--wp-primary-shade);
+}
+
+:is(#bm-window-settings .bm-settings-checkbox, #bm-window-filter .bm-filter-sort-checkbox) input[type="checkbox"]::before {
+  border-color: var(--wp-primary-content);
+}
+
+#bm-window-settings .bm-highlight-preset-container span {
+  color: var(--wp-content);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+#bm-window-settings .bm-highlight-preset-container button {
+  padding: 2px;
+  border: 2px solid var(--wp-ink);
+  background: var(--wp-base-200);
+  box-shadow: inset -2px -2px 0 var(--wp-well-shade);
+}
+
+#bm-window-settings .bm-highlight-grid {
+  border: 1px solid var(--wp-ink);
+}
+
+#bm-window-settings .bm-highlight-grid > button {
+  border: 1px solid var(--wp-ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#bm-window-settings .bm-highlight-grid > button[data-status="Disabled"] {
+  background: var(--wp-base-200);
+}
+
+#bm-window-settings .bm-highlight-grid > button[data-status="Incorrect"] {
+  background: var(--wp-error);
+}
+
+#bm-window-settings .bm-highlight-grid > button[data-status="Template"] {
+  background: var(--wp-primary);
+}
+
+/* ============================================================================
+ * TEMPLATES & COORDINATE PICKER WINDOWS
+ * ============================================================================ */
+
+#bm-window-templates .bm-templates-toolbar,
+#bm-window-templates .bm-template-card,
+#bm-window-templates .bm-templates-message,
+#bm-window-templates .bm-templates-empty,
+#bm-window-templates .bm-template-preview,
+#bm-window-template-coordinates .bm-template-coordinate-file,
+#bm-window-template-coordinates .bm-template-coordinate-status {
+  border-radius: 0;
+}
+
+#bm-window-templates .bm-templates-toolbar,
+#bm-window-templates .bm-template-card {
+  border: 2px solid var(--wp-btn-frame);
+  background: var(--wp-base-200);
+  box-shadow: inset -2px -2px 0 var(--wp-well-shade);
+}
+
+#bm-window-templates .bm-template-card-heading > strong,
+#bm-window-templates .bm-templates-empty strong {
+  color: var(--wp-title);
+  font-family: var(--bm-font-display);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#bm-window-templates .bm-template-preview {
+  border: 2px solid var(--wp-ink);
+}
+
+#bm-window-templates .bm-template-toggle[aria-checked="true"] {
+  color: var(--wp-soft-ink);
+  background: var(--wp-soft);
+  border-color: var(--wp-soft-frame);
+  box-shadow:
+    inset 2px 2px 0 var(--wp-soft-light),
+    inset -2px -2px 0 var(--wp-soft-shade);
+}
+
+#bm-window-templates .bm-template-toggle::before {
+  border-radius: 0;
+}
+
+#bm-window-templates .bm-template-toggle[aria-checked="true"]::before {
+  border-color: var(--wp-primary);
+  background: var(--wp-primary);
+  box-shadow: none;
+}
+
+#bm-window-templates .bm-template-delete {
+  color: var(--wp-error);
+  background: var(--wp-error-bg);
+  border-color: var(--wp-error);
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-error-shade);
+}
+
+#bm-window-templates .bm-template-delete:hover:not(:disabled) {
+  background: var(--wp-error);
+  color: #ffffff;
+  border-color: var(--wp-ink);
+}
+
+#bm-window-templates progress {
+  height: 0.5rem;
+  border: 2px solid var(--wp-ink);
+  border-radius: 0;
+  background: var(--wp-well-shade);
+}
+
+#bm-window-templates progress::-webkit-progress-bar {
+  border-radius: 0;
+  background: var(--wp-well-shade);
+}
+
+#bm-window-templates progress::-webkit-progress-value {
+  border-radius: 0;
+  background: var(--wp-primary);
+}
+
+#bm-window-templates progress::-moz-progress-bar {
+  border-radius: 0;
+  background: var(--wp-primary);
+}
+
+#bm-window-template-coordinates .bm-template-coordinate-step,
+#bm-window-template-coordinates .bm-template-coordinate-field > span {
+  font-family: var(--bm-font-body);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--wp-muted);
+}
+
+/* ============================================================================
+ * COLOR FILTER WINDOW (WINDOWED + HORIZONTAL + FULLSCREEN)
+ * ============================================================================ */
+
+#bm-window-filter :is(
   .bm-filter-windowed-summary,
   .bm-filter-windowed-summary-value,
   .bm-filter-drag-title,
@@ -268,10 +791,13 @@
   .bm-filter-stat-value,
   .bm-filter-sort-dropdown-option
 ) {
-  color: var(--chromora-heading);
+  color: var(--wp-title);
+  font-family: var(--bm-font-display);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter :is(
+#bm-window-filter :is(
   .bm-filter-windowed-summary-label,
   .bm-filter-stat-label,
   .bm-filter-sort-heading,
@@ -279,179 +805,325 @@
   .bm-filter-sort-suffix,
   .bm-filter-sort-checkbox
 ) {
-  color: var(--chromora-text-secondary);
+  color: var(--wp-muted);
+  font-family: var(--bm-font-body);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter :is(
-  .bm-filter-stat-card,
-  .bm-filter-sort-panel
-),
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter.bm-windowed .bm-filter-color {
-  background: var(--chromora-panel-bg);
-  border-color: var(--chromora-border);
-  box-shadow: var(--chromora-panel-shadow);
+#bm-window-filter .bm-filter-stat-label {
+  font-weight: 600;
+  text-transform: uppercase;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter.bm-windowed .bm-filter-color:hover,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter.bm-windowed .bm-filter-color:focus-within {
-  border-color: var(--chromora-border-strong);
-  box-shadow: var(--chromora-panel-shadow);
+#bm-window-filter .bm-filter-sort-heading {
+  font-weight: 700;
+  color: var(--wp-title);
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter.bm-windowed .bm-filter-color[data-highlight="incorrect"] {
-  border-color: rgba(255, 82, 82, 0.72);
-  box-shadow: 0 0 0 3px rgba(255, 82, 82, 0.18), var(--chromora-panel-shadow);
+#bm-window-filter :is(.bm-filter-stat-card, .bm-filter-sort-panel) {
+  background: var(--wp-base-200);
+  border: 2px solid var(--wp-btn-frame);
+  border-radius: 0;
+  box-shadow: inset -2px -2px 0 var(--wp-well-shade);
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter.bm-windowed .bm-filter-color[data-highlight="missing"] {
-  border-color: rgba(84, 211, 239, 0.76);
-  box-shadow: 0 0 0 3px rgba(84, 211, 239, 0.2), var(--chromora-panel-shadow);
+#bm-window-filter .bm-filter-sort-dropdown-trigger {
+  border-radius: 0 !important;
+  border: 2px solid var(--wp-ink) !important;
+  background: var(--wp-btn);
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-btn-shade);
+  letter-spacing: 0;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter .bm-filter-sort-dropdown-menu {
-  background: var(--chromora-panel-bg);
-  border-color: var(--chromora-border);
-  box-shadow: var(--chromora-shadow);
+#bm-window-filter .bm-filter-sort-dropdown.is-open .bm-filter-sort-dropdown-trigger {
+  border-color: var(--wp-primary) !important;
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-shade),
+    inset -2px -2px 0 var(--wp-btn-light) !important;
+}
+
+#bm-window-filter .bm-filter-sort-dropdown-menu {
+  background: var(--wp-base-100);
+  border: 2px solid var(--wp-ink);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--wp-shadow);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter .bm-filter-sort-dropdown-option:hover,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter .bm-filter-sort-dropdown-option:focus-visible {
-  background: var(--chromora-control-hover-bg) !important;
-  border-color: var(--chromora-border) !important;
+#bm-window-filter .bm-filter-sort-dropdown-option {
+  border-radius: 0 !important;
+  border: 1px solid transparent !important;
+  letter-spacing: 0;
+}
+
+#bm-window-filter .bm-filter-sort-dropdown-option:hover,
+#bm-window-filter .bm-filter-sort-dropdown-option:focus-visible {
+  background: var(--wp-base-200) !important;
+  border-color: var(--wp-btn-frame) !important;
   box-shadow: none !important;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter .bm-filter-sort-dropdown-option.is-selected {
-  color: var(--chromora-text);
-  background: var(--chromora-control-selected-bg) !important;
-  border-color: var(--chromora-border-strong) !important;
+#bm-window-filter .bm-filter-sort-dropdown-option.is-selected {
+  color: var(--wp-soft-ink);
+  background: var(--wp-soft) !important;
+  border-color: var(--wp-soft-frame) !important;
   box-shadow: none !important;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter.bm-windowed .bm-resize-corner {
-  color: var(--chromora-text-secondary) !important;
+#bm-window-filter .bm-filter-color {
+  border-radius: 0;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter:not(.bm-windowed) .bm-filter-color:is([data-id="-1"], [data-id="0"]),
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter.bm-windowed .bm-filter-color:is([data-id="-1"], [data-id="0"]) .bm-filter-container-rgb {
-  background-color: var(--chromora-checker-bg) !important;
+#bm-window-filter .bm-filter-container-rgb,
+#bm-window-filter.bm-windowed .bm-filter-container-rgb,
+#bm-window-filter .bm-filter-container-rgb button,
+#bm-window-filter .bm-filter-color-highlight {
+  border-radius: 0;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter.bm-windowed .bm-filter-color:is([data-id="-1"], [data-id="0"]) :is(h2, .bm-filter-color-pxl-cnt) {
-  color: var(--chromora-text) !important;
+#bm-window-filter.bm-windowed.bm-filter-layout-horizontal .bm-filter-toolbar-horizontal > button {
+  border-radius: 0 !important;
 }
 
-/* Template wizard cards. */
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-wizard-tlist > .bm-container {
-  color: var(--chromora-text);
-  background: var(--chromora-panel-bg);
-  border: 1px solid var(--chromora-border);
+/* Fullscreen palette cards preserve their exact Wplace palette color fill. */
+#bm-window-filter:not(.bm-windowed) .bm-filter-color {
+  border: 2px solid var(--wp-ink);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--wp-shadow);
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-wizard-tlist > .bm-container:hover,
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-wizard-tlist > .bm-container:focus-within {
-  background: var(--chromora-panel-soft-bg);
+#bm-window-filter:not(.bm-windowed) .bm-filter-color:hover,
+#bm-window-filter:not(.bm-windowed) .bm-filter-color:focus-within {
+  transform: translate(-1px, -1px);
+  border-color: var(--wp-ink);
+  box-shadow: 4px 4px 0 var(--wp-shadow);
 }
 
-:root[data-chromora-theme="light"] .bm-status-success { color: #16734f; }
-:root[data-chromora-theme="light"] .bm-status-warning { color: #8a5b00; }
-:root[data-chromora-theme="light"] .bm-status-error { color: #b52e45; }
-:root[data-chromora-theme="dark"] .bm-status-success { color: #78e8b8; }
-:root[data-chromora-theme="dark"] .bm-status-warning { color: #ffd478; }
-:root[data-chromora-theme="dark"] .bm-status-error { color: #ff8fa1; }
+#bm-window-filter:not(.bm-windowed) .bm-filter-color .bm-filter-color-pxl-cnt {
+  font-family: var(--bm-font-body);
+}
 
-/* Floating area-selection controls live outside .bm-window. */
-:root[data-chromora-theme="light"] .bm-paint-area-controls .bm-paint-area-toggle {
-  color: #182941;
+/* Windowed color cards keep tight border thickness for horizontal grid math. */
+#bm-window-filter.bm-windowed .bm-filter-color {
+  background: var(--wp-base-200);
+  border: 1px solid var(--wp-btn-frame);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#bm-window-filter.bm-windowed .bm-filter-color:hover,
+#bm-window-filter.bm-windowed .bm-filter-color:focus-within {
+  transform: none;
+  border-color: var(--wp-ink);
+  box-shadow: none;
+}
+
+#bm-window-filter.bm-windowed .bm-filter-color[data-highlight="incorrect"] {
+  border-color: var(--wp-error);
+  box-shadow: 0 0 0 2px rgba(229, 84, 109, 0.25);
+}
+
+#bm-window-filter.bm-windowed .bm-filter-color[data-highlight="missing"] {
+  border-color: var(--wp-primary);
+  box-shadow: 0 0 0 2px var(--chromora-focus-ring);
+}
+
+#bm-window-filter.bm-windowed .bm-resize-corner {
+  color: var(--wp-muted) !important;
+}
+
+#bm-window-filter:not(.bm-windowed) .bm-filter-color:is([data-id="-1"], [data-id="0"]),
+#bm-window-filter.bm-windowed .bm-filter-color:is([data-id="-1"], [data-id="0"]) .bm-filter-container-rgb {
+  background-color: var(--wp-checker-bg) !important;
+}
+
+#bm-window-filter.bm-windowed .bm-filter-color:is([data-id="-1"], [data-id="0"]) :is(h2, .bm-filter-color-pxl-cnt) {
+  color: #ffffff !important;
+}
+
+/* ============================================================================
+ * TEMPLATE WIZARD & STATUS TEXT
+ * ============================================================================ */
+
+#bm-wizard-tlist > .bm-container {
+  color: var(--wp-content);
+  background: var(--wp-base-200);
+  border: 2px solid var(--wp-btn-frame);
+  border-radius: 0;
+  box-shadow: inset -2px -2px 0 var(--wp-well-shade);
+}
+
+#bm-wizard-tlist > .bm-container:hover,
+#bm-wizard-tlist > .bm-container:focus-within {
+  background: var(--wp-base-300);
+  border-color: var(--wp-ink);
+}
+
+.bm-status-success { color: var(--wp-success); }
+.bm-status-warning { color: var(--wp-warning); }
+.bm-status-error { color: var(--wp-error); }
+
+/* ============================================================================
+ * FLOATING PAINT AREA CONTROLS, ALERTS & GRID TOOLBAR
+ * ============================================================================ */
+
+.bm-paint-area-controls .bm-paint-area-toggle {
+  color: var(--wp-title);
   color-scheme: light;
-  background: #ffffff;
-  border-color: #c6d1df;
-  box-shadow: 0 10px 24px rgba(25, 44, 70, 0.2);
+  background: var(--wp-btn);
+  border: 2px solid var(--wp-ink);
+  border-radius: 0;
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-btn-shade),
+    4px 4px 0 var(--wp-shadow);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
-:root[data-chromora-theme="dark"] .bm-paint-area-controls .bm-paint-area-toggle {
-  color: #edf5ff;
+:root[data-chromora-theme="dark"] .bm-paint-area-controls .bm-paint-area-toggle,
+:root:not([data-chromora-theme])[data-theme="dark"] .bm-paint-area-controls .bm-paint-area-toggle {
   color-scheme: dark;
-  background: #1a2638;
-  border-color: #40536e;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.46);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
-:root[data-chromora-theme="dark"] .bm-paint-area-controls .bm-paint-area-toggle img {
+.bm-paint-area-controls .bm-paint-area-toggle:hover:not(:disabled) {
+  scale: 1;
+  background: var(--wp-btn-hover);
+  border-color: var(--wp-ink);
+}
+
+.bm-paint-area-controls .bm-paint-area-toggle:active:not(:disabled) {
+  scale: 1;
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-shade),
+    inset -2px -2px 0 var(--wp-btn-light),
+    2px 2px 0 var(--wp-shadow);
+}
+
+:root[data-chromora-theme="dark"] .bm-paint-area-controls .bm-paint-area-toggle img,
+:root:not([data-chromora-theme])[data-theme="dark"] .bm-paint-area-controls .bm-paint-area-toggle img {
   filter: brightness(0) invert(1) opacity(0.92);
 }
 
-:root[data-chromora-theme="light"] .bm-paint-area-controls .bm-paint-area-toggle[data-state="active"],
-:root[data-chromora-theme="light"] .bm-paint-area-controls .bm-paint-area-toggle[data-state="selecting"] {
-  color: #082738;
-  background: #ccecf5;
-  border-color: #4a9dbc;
+.bm-paint-area-controls .bm-paint-area-toggle[data-state="active"],
+.bm-paint-area-controls .bm-paint-area-toggle[data-state="selecting"] {
+  color: var(--wp-primary-content);
+  background: var(--wp-primary);
+  border-color: var(--wp-ink);
+  box-shadow:
+    inset 2px 2px 0 var(--wp-primary-shade),
+    inset -2px -2px 0 var(--wp-primary-light),
+    4px 4px 0 var(--wp-shadow);
 }
 
-:root[data-chromora-theme="dark"] .bm-paint-area-controls .bm-paint-area-toggle[data-state="active"],
-:root[data-chromora-theme="dark"] .bm-paint-area-controls .bm-paint-area-toggle[data-state="selecting"] {
-  color: #e6fbff;
-  background: #17485b;
-  border-color: #67d7ec;
+.bm-paint-area-controls .bm-paint-area-toggle[data-state="active"] img,
+.bm-paint-area-controls .bm-paint-area-toggle[data-state="selecting"] img {
+  filter: brightness(0) invert(1);
 }
 
-:root[data-chromora-theme="light"] .bm-paint-area-controls .bm-paint-area-toggle[data-state="success"] {
-  color: #14533f;
-  background: #dcf5e9;
-  border-color: #69aa91;
+.bm-paint-area-controls .bm-paint-area-toggle[data-state="success"] {
+  color: var(--wp-success);
+  background: var(--wp-success-bg);
+  border-color: var(--wp-success);
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-success-shade),
+    4px 4px 0 var(--wp-shadow);
 }
 
-:root[data-chromora-theme="dark"] .bm-paint-area-controls .bm-paint-area-toggle[data-state="success"] {
-  color: #ddfff1;
-  background: #1b4438;
-  border-color: #58ad8c;
+.bm-paint-area-controls .bm-paint-area-toggle[data-state="error"] {
+  color: var(--wp-error);
+  background: var(--wp-error-bg);
+  border-color: var(--wp-error);
+  box-shadow:
+    inset 2px 2px 0 var(--wp-btn-light),
+    inset -2px -2px 0 var(--wp-error-shade),
+    4px 4px 0 var(--wp-shadow);
 }
 
-:root[data-chromora-theme="light"] .bm-paint-area-controls .bm-paint-area-toggle[data-state="error"] {
-  color: #762844;
-  background: #fde4ec;
-  border-color: #c87994;
+.bm-paint-area-marquee {
+  border-radius: 0;
+  border: 2px solid var(--wp-primary);
+  background: rgba(0, 105, 255, 0.14);
+  box-shadow: 0 0 0 1px var(--wp-ink);
 }
 
-:root[data-chromora-theme="dark"] .bm-paint-area-controls .bm-paint-area-toggle[data-state="error"] {
-  color: #ffe9f0;
-  background: #51283a;
-  border-color: #d37c9b;
-}
-
-:root[data-chromora-theme="light"] .bm-paint-area-alert {
-  color: #762844;
-  color-scheme: light;
-  background: #fde8ef;
-  border-color: #d29aae;
-  box-shadow: 0 14px 32px rgba(54, 28, 40, 0.22);
+.bm-paint-area-alert,
+.bm-alert {
+  color: var(--wp-title);
+  background: var(--wp-base-100);
+  border: 2px solid var(--wp-ink);
+  border-radius: 0;
+  box-shadow:
+    inset -3px -3px 0 var(--wp-base-300),
+    4px 4px 0 var(--wp-shadow);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  font-family: var(--font-sans, "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
 }
 
-:root[data-chromora-theme="dark"] .bm-paint-area-alert {
-  color: #ffe9f0;
-  color-scheme: dark;
-  background: #51283a;
-  border-color: #9b546e;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+.bm-paint-area-alert {
+  color: var(--wp-error);
+  background: var(--wp-error-bg);
+  border-color: var(--wp-error);
+  box-shadow: 4px 4px 0 var(--wp-shadow);
 }
 
-/* Keep keyboard focus visible after all solid-theme component overrides. */
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) .bm-window :is(button, input, select, textarea):focus-visible {
-  border-color: var(--chromora-focus) !important;
-  box-shadow: 0 0 0 3px var(--chromora-focus-ring), var(--chromora-panel-shadow) !important;
+/* ============================================================================
+ * KEYBOARD FOCUS RING (WPLACE SPECIFICATION)
+ * ============================================================================ */
+
+.bm-window :is(button, input, select, textarea):focus-visible,
+#bm-window-filter :is(.bm-filter-sort-dropdown-trigger, .bm-filter-sort-dropdown-option):focus-visible,
+.bm-paint-area-controls .bm-paint-area-toggle:focus-visible {
+  outline: 2px solid var(--wp-primary) !important;
+  outline-offset: 2px;
+  border-color: var(--wp-primary) !important;
 }
 
-:root:is([data-chromora-theme="light"], [data-chromora-theme="dark"], [data-chromora-theme="aero"]) #bm-window-filter :is(.bm-filter-sort-dropdown-trigger, .bm-filter-sort-dropdown-option):focus-visible {
-  border-color: var(--chromora-focus) !important;
-  box-shadow: 0 0 0 3px var(--chromora-focus-ring), var(--chromora-panel-shadow) !important;
+/* ============================================================================
+ * WPLACE LEGACY UI MODE (SYNCED FROM <html data-standard-ui>)
+ * ============================================================================ */
+
+:root:is([data-chromora-ui="standard"], :not([data-chromora-ui])[data-standard-ui]) .bm-window {
+  border-width: 1px;
+  border-color: var(--wp-divider);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(2, 20, 49, 0.16);
+}
+
+:root[data-chromora-theme="dark"]:is([data-chromora-ui="standard"], :not([data-chromora-ui])[data-standard-ui]) .bm-window,
+:root:not([data-chromora-theme])[data-theme="dark"]:is([data-chromora-ui="standard"], :not([data-chromora-ui])[data-standard-ui]) .bm-window {
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+}
+
+:root:is([data-chromora-ui="standard"], :not([data-chromora-ui])[data-standard-ui]) .bm-window button {
+  border-width: 1px;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(2, 20, 49, 0.08);
+}
+
+:root:is([data-chromora-ui="standard"], :not([data-chromora-ui])[data-standard-ui]) .bm-window .bm-button-circle {
+  border-width: 1px !important;
+  border-radius: 50% !important;
+  box-shadow: 0 1px 2px rgba(2, 20, 49, 0.08) !important;
+}
+
+:root:is([data-chromora-ui="standard"], :not([data-chromora-ui])[data-standard-ui]) .bm-window :is(input[type="number"], select, textarea),
+:root:is([data-chromora-ui="standard"], :not([data-chromora-ui])[data-standard-ui]) #bm-window-main .bm-main-stat-card,
+:root:is([data-chromora-ui="standard"], :not([data-chromora-ui])[data-standard-ui]) #bm-window-templates :is(.bm-templates-toolbar, .bm-template-card, .bm-template-preview),
+:root:is([data-chromora-ui="standard"], :not([data-chromora-ui])[data-standard-ui]) #bm-window-filter :is(.bm-filter-stat-card, .bm-filter-sort-panel, .bm-filter-sort-dropdown-menu, .bm-filter-color) {
+  border-width: 1px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(2, 20, 49, 0.08);
+}
+
+:root:is([data-chromora-ui="standard"], :not([data-chromora-ui])[data-standard-ui]) .bm-paint-area-controls .bm-paint-area-toggle {
+  border-width: 1px;
+  border-radius: 50%;
+  box-shadow: 0 8px 22px rgba(2, 20, 49, 0.18);
 }

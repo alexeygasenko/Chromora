@@ -23,18 +23,25 @@ test('horizontal filter keeps its original cards and scroll aligned to the grid 
     await page.addScriptTag({content: bundle.outputFiles[0].text});
     await page.evaluate(() => {
       window.settings = {userSettings: {flags: [], windowFilter: {colorLayout: 'horizontal', showUnused: true},
-        gridLayout: {enabled: true, windows: {windowFilter: {x: 0, y: 0, width: 1750, height: 200}}}}, saveUserStorageNow: async () => {}};
+        gridLayout: {enabled: true, windows: {windowFilterHorizontal: {x: 0, y: 0, width: 1750, height: 200}}}}, saveUserStorageNow: async () => {}};
       const manager = {templatesArray: [], shouldFilterColor: new Map(), onTemplatesChanged: () => () => {}, getTemplateStatisticsState: () => 'ready'};
       window.filter = new UI.WindowFilter({name: 'Chromora', version: 'test', settingsManager: settings, apiManager: {templateManager: manager}});
       filter.buildWindowed('horizontal');
     });
-    for (const theme of ['glass', 'light', 'dark', 'aero']) {
+    await page.waitForSelector('#bm-window-filter.bm-grid-window');
+    for (const mode of [
+      {theme: 'light', ui: 'pixel'},
+      {theme: 'dark', ui: 'pixel'},
+      {theme: 'light', ui: 'standard'},
+      {theme: 'dark', ui: 'standard'}
+    ]) {
       for (const height of [200, 250]) {
-        await page.evaluate(({theme, height}) => {
-          document.documentElement.dataset.chromoraTheme = theme;
-          settings.userSettings.gridLayout.windows.windowFilter.height = height;
+        await page.evaluate(({mode, height}) => {
+          document.documentElement.dataset.chromoraTheme = mode.theme;
+          document.documentElement.dataset.chromoraUi = mode.ui;
+          settings.userSettings.gridLayout.windows.windowFilterHorizontal.height = height;
           window.dispatchEvent(new Event('resize'));
-        }, {theme, height});
+        }, {mode, height});
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
         const metrics = await page.evaluate(() => {
           const root = document.getElementById('bm-window-filter');
@@ -50,14 +57,14 @@ test('horizontal filter keeps its original cards and scroll aligned to the grid 
             colorHeight: list.firstElementChild.querySelector('.bm-filter-container-rgb').getBoundingClientRect().height,
             rows: getComputedStyle(list).gridTemplateRows.split(' ').length};
         });
-        assert.ok(metrics.gap <= 10, `${theme}/${height}: extra space below scrollbar: ${metrics.gap}`);
+        assert.ok(metrics.gap <= 10, `${mode.theme}/${mode.ui}/${height}: extra space below scrollbar: ${metrics.gap}`);
         assert.ok(metrics.width >= 260, 'keep the original wide color cards');
         assert.ok(metrics.cardHeight - metrics.colorHeight <= 6, 'color background fills the card height with only its border/padding');
         assert.equal(metrics.horizontalScroll, true);
         assert.equal(metrics.verticalScroll, false, JSON.stringify(metrics));
         assert.equal(metrics.rows, 2, 'keep the original two rows');
         assert.equal(await page.locator('.bm-window-content .bm-filter-toolbar-horizontal').isVisible(), true);
-        if (process.env.HORIZONTAL_HEIGHT_PREVIEW && theme === 'glass' && height === 200) {
+        if (process.env.HORIZONTAL_HEIGHT_PREVIEW && mode.theme === 'light' && mode.ui === 'pixel' && height === 200) {
           await page.locator('#bm-window-filter').screenshot({path: process.env.HORIZONTAL_HEIGHT_PREVIEW});
         }
       }

@@ -1,14 +1,17 @@
 /** Preferred rectangles are persistent; fitted rectangles are only a viewport projection. */
 export const GRID_STEP = 50;
-export const GRID_WINDOWS = ['windowMain', 'windowTemplates', 'windowSettings', 'windowFilter', 'windowFilterFullscreen'];
-const floatingWindow = key => ['windowSettings', 'windowFilter', 'windowFilterFullscreen'].includes(key);
-export const canOverlapWindows = (a, b) => floatingWindow(a) && floatingWindow(b);
+export const GRID_WINDOWS = ['windowMain', 'windowTemplates', 'windowSettings', 'windowFilter', 'windowFilterHorizontal', 'windowFilterFullscreen'];
+const isFilterWindow = key => key === 'windowFilter' || key === 'windowFilterHorizontal' || key === 'windowFilterFullscreen';
+export const canOverlapWindows = (a, b) =>
+  (a === 'windowSettings' && (isFilterWindow(b) || b === 'windowTemplates'))
+  || (b === 'windowSettings' && (isFilterWindow(a) || a === 'windowTemplates'))
+  || (isFilterWindow(a) && isFilterWindow(b));
 export const snapGrid = value => Math.round(value / GRID_STEP) * GRID_STEP;
 const overlap = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width
   && a.y < b.y + b.height && b.y < a.y + a.height;
 
 export function normalizeGridLayout(value) {
-  const layout = {enabled: value?.enabled === true, windows: {}};
+  const layout = {enabled: true, windows: {}};
   if (GRID_WINDOWS.includes(value?.priority)) {layout.priority = value.priority;}
   for (const key of GRID_WINDOWS) {
     const rect = value?.windows?.[key];

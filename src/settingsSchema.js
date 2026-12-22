@@ -2,12 +2,26 @@ import {normalizeGridLayout} from './windowGrid.js';
 
 /** Stable, validated persisted settings, shared with the renderer. */
 export const DEFAULT_HIGHLIGHT = Object.freeze([Object.freeze([2, 0, 0])]);
-export const INTERFACE_THEMES = Object.freeze([
-  {id: 'glass', label: 'Glass', description: 'Transparent & blurred'},
-  {id: 'light', label: 'Light', description: 'Solid light surfaces'},
-  {id: 'dark', label: 'Dark', description: 'Solid dark surfaces'},
-  {id: 'aero', label: 'Frutiger Aero', description: 'Sky, glass & fresh green'}
-]);
+
+/** Reads Wplace's live light/dark theme and Pixel/Legacy UI preference from the host document.
+ * @param {Document | null | undefined} [doc]
+ * @param {Storage | null | undefined} [storage]
+ * @returns {{theme: 'light'|'dark', ui: 'pixel'|'standard'}}
+ */
+export function resolveWplaceTheme(doc = globalThis.document, storage = undefined) {
+  const root = doc?.documentElement;
+  let theme = 'light';
+  if (root?.hasAttribute?.('data-theme')) {
+    theme = root.getAttribute('data-theme')?.toLowerCase() === 'dark' ? 'dark' : 'light';
+  } else {
+    try {
+      const targetStorage = storage === undefined ? globalThis.localStorage : storage;
+      if (targetStorage?.getItem?.('theme')?.toLowerCase() === 'dark') {theme = 'dark';}
+    } catch {}
+  }
+  const ui = root?.hasAttribute?.('data-standard-ui') ? 'standard' : 'pixel';
+  return {theme, ui};
+}
 
 const isRecord = value => !!value && typeof value === 'object' && !Array.isArray(value);
 export function normalizeHighlight(value) {
@@ -38,6 +52,7 @@ export function normalizeUserSettings(value) {
     settings.hotkeys.paintAllArea = settings.hotkeys.paintArea === 'ControlLeft' ? 'AltLeft' : 'ControlLeft';
   }
   delete settings.hotkeys.clearPaintArea;
+  delete settings.theme;
   const windowKeys = ['windowMain', 'windowFilter', 'windowSettings', 'windowTemplates'];
   for (const key of windowKeys) {
     settings[key] = isRecord(settings[key]) ? settings[key] : {};

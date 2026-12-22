@@ -1,4 +1,4 @@
-// Real layout, input events, storage snapshots, and fresh-page restoration.
+// Real layout, input events, storage snapshots, and fresh-page restoration on the always-on 50 px grid.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -72,8 +72,8 @@ function assertPosition(actual, expected, label) {
 async function keyboardMove(page, selector, steps) {
   await page.locator(`${selector} .bm-dragbar`).focus();
   await page.keyboard.press('Home');
-  for (let index = 0; index < steps; index++) {await page.keyboard.press('Shift+ArrowRight');}
-  await page.keyboard.press('Shift+ArrowDown');
+  for (let index = 0; index < steps; index++) {await page.keyboard.press('ArrowRight');}
+  await page.keyboard.press('ArrowDown');
 }
 async function pointerMove(page, selector, dx, dy) {
   const title = await page.locator(`${selector} .bm-dragbar h1`).boundingBox();
@@ -101,15 +101,16 @@ try {
         const selector = `#bm-window-${name}`;
         await test.settle();
         await keyboardMove(page, selector, steps);
+        await test.settle();
         const beforePointer = await page.locator(selector).boundingBox();
-        assertPosition(beforePointer, {x: 8 + steps * 50, y: 58}, `${name} keyboard movement`);
-        assertPosition(JSON.parse(await test.snapshot())[stateKey], beforePointer, `${name} keyboard-only save`);
-        await pointerMove(page, selector, 17, 23);
+        assertPosition(beforePointer, {x: steps * 50, y: 50}, `${name} keyboard movement`);
+        assertPosition(JSON.parse(await test.snapshot()).gridLayout.windows[stateKey], beforePointer, `${name} keyboard-only save`);
+        await pointerMove(page, selector, 52, 48);
         await test.settle();
         positions[stateKey] = await page.locator(selector).boundingBox();
-        assertPosition(positions[stateKey], {x: beforePointer.x + 17, y: beforePointer.y + 23}, `${name} pointer drag`);
+        assertPosition(positions[stateKey], {x: beforePointer.x + 50, y: beforePointer.y + 50}, `${name} pointer drag`);
         const saved = JSON.parse(await test.snapshot());
-        assertPosition(saved[stateKey], positions[stateKey], `${name} saved coordinates`);
+        assertPosition(saved.gridLayout.windows[stateKey], positions[stateKey], `${name} saved coordinates`);
         await minimize(page, selector);
         await test.settle();
         assert.equal(JSON.parse(await test.snapshot())[stateKey].collapsed, true);
@@ -117,9 +118,7 @@ try {
       const saved = await test.snapshot();
       await page.evaluate(() => {window.picker = new UI.WindowTemplateCoordinates(main, new File([], 'template.png')); picker.buildWindow();});
       await test.settle();
-      for (const stateKey of ['windowMain', 'windowTemplates', 'windowSettings']) {
-        assert.deepEqual(JSON.parse(await test.snapshot())[stateKey], JSON.parse(saved)[stateKey], `${stateKey} survives coordinate mode`);
-      }
+      assert.deepEqual(JSON.parse(await test.snapshot()).gridLayout, JSON.parse(saved).gridLayout, 'gridLayout survives coordinate mode');
       await page.getByRole('button', {name: 'Cancel', exact: true}).click();
       await test.settle();
       await page.evaluate(() => {main.dispose(); settings.dispose();});
@@ -147,7 +146,10 @@ try {
     }
 
     {
-      const test = await fixture(reducedMotion, {seed: {windowFilter: {isOpen: true, mode: 'windowed', x: 500, y: 160, width: 520, height: 560}}});
+      const test = await fixture(reducedMotion, {seed: {
+        windowFilter: {isOpen: true, mode: 'windowed'},
+        gridLayout: {enabled: true, windows: {windowFilter: {x: 500, y: 150, width: 500, height: 550}}}
+      }});
       const {page} = test;
       const selector = '#bm-window-filter';
       const expanded = await page.locator(selector).boundingBox();
@@ -155,10 +157,10 @@ try {
       await minimize(page, selector);
       await test.settle();
       assert.equal(await page.locator('#bm-filter-windowed-color-totals-dragbar').evaluate(element => element.style.display), 'none');
-      await pointerMove(page, selector, 35, 40);
+      await pointerMove(page, selector, 52, 48);
       await test.settle();
       const collapsed = await page.locator(selector).boundingBox();
-      const saved = JSON.parse(await test.snapshot()).windowFilter;
+      const saved = JSON.parse(await test.snapshot()).gridLayout.windows.windowFilter;
       assertPosition(saved, collapsed, 'collapsed filter drag');
       assert.equal(saved.width, Math.round(expanded.width));
       assert.equal(saved.height, Math.round(expanded.height));
@@ -176,10 +178,10 @@ try {
       assert.equal(await page.locator('#bm-filter-windowed-color-totals-dragbar').evaluate(element => element.style.display), '');
       assert.equal(restored.width, expanded.width);
       assert.equal(restored.height, expanded.height);
-      const beforePicker = JSON.parse(await test.snapshot()).windowFilter;
+      const beforePicker = JSON.parse(await test.snapshot()).gridLayout.windows.windowFilter;
       await page.evaluate(() => {window.picker = new UI.WindowTemplateCoordinates(main, new File([], 'template.png')); picker.buildWindow();});
       await test.settle();
-      assert.deepEqual(JSON.parse(await test.snapshot()).windowFilter, beforePicker, 'hidden coordinate mode must not zero geometry');
+      assert.deepEqual(JSON.parse(await test.snapshot()).gridLayout.windows.windowFilter, beforePicker, 'hidden coordinate mode must not zero geometry');
       await page.getByRole('button', {name: 'Cancel', exact: true}).click();
       await test.settle();
       assertPosition(await page.locator(selector).boundingBox(), restored, 'filter after coordinate picker');
@@ -194,16 +196,17 @@ try {
 
     for (const [name, stateKey] of [['main', 'windowMain'], ['templates', 'windowTemplates'], ['settings', 'windowSettings'], ['filter', 'windowFilter']]) {
       const test = await fixture(reducedMotion, {height: 900, seed: {
-        [stateKey]: {isOpen: true, collapsed: true, x: 600, y: 820, mode: 'windowed', width: 520, height: 560}
+        [stateKey]: {isOpen: true, collapsed: true, mode: 'windowed'},
+        gridLayout: {enabled: true, windows: {[stateKey]: {x: 600, y: 800, width: 500, height: 550}}}
       }});
       const {page} = test;
       const selector = `#bm-window-${name}`;
       const collapsed = await page.locator(selector).boundingBox();
-      assertPosition(collapsed, {x: 600, y: 820}, `${name} restored using collapsed height`);
+      assertPosition(collapsed, {x: 600, y: 800}, `${name} restored using collapsed height`);
       await minimize(page, selector);
       await test.settle();
       const expanded = await page.locator(selector).boundingBox();
-      assert.ok(expanded.y >= 8 && expanded.y + expanded.height <= 893,
+      assert.ok(expanded.y >= 0 && expanded.y + expanded.height <= 900,
         `${name} expands inside viewport: ${JSON.stringify(expanded)}`);
       assert.equal(JSON.parse(await test.snapshot())[stateKey].collapsed, false);
       await test.close();

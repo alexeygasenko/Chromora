@@ -204,26 +204,15 @@ if (!bundledJS.includes(cssInjectionPoint)) {
 // Injects the CSS into the userscript.
 let chromoraJS = bundledJS.replace(cssInjectionPoint, `\`${bundledCSS}\``);
 
-// Embed all fonts and their redistribution notices; runtime never needs a CDN.
+// Embed bundled monospace fallback font and its redistribution notice; runtime never needs a CDN.
 const robotoMonoLatinBase64 = fs.readFileSync('build/assets/RobotoMonoLatin.woff2').toString('base64');
 let fontfaces = `@font-face{font-family:'Roboto Mono';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${robotoMonoLatinBase64})format('woff2');}`;
-const fontDirectories = ['build/assets/aero', 'build/assets/interface'];
-for (const directory of fontDirectories) {
-  const fonts = JSON.parse(fs.readFileSync(`${directory}/manifest.json`, 'utf8'));
-  for (const font of fonts) {
-    const bytes = fs.readFileSync(`${directory}/${font.file}`);
-    if (bytes.readUInt32BE(0) !== 0x774f4632 || bytes.length !== font.bytes) {throw new Error(`Invalid bundled font: ${font.file}`);}
-    fontfaces += `@font-face{font-family:'${font.family}';font-style:${font.style};font-weight:${font.weight};font-display:swap;src:url(data:font/woff2;base64,${bytes.toString('base64')})format('woff2');unicode-range:${font.unicodeRange};}`;
-  }
-}
 if (!chromoraJS.includes('chromoraFontInjectionPoint')) {throw new Error('Missing font injection point');}
 // JSON string encoding handles CSS quotes and any future font metadata safely.
 chromoraJS = chromoraJS.replace(/(['"])chromoraFontInjectionPoint\1/g, () => JSON.stringify(fontfaces));
-for (const directory of ['build/assets', ...fontDirectories]) {
-  for (const file of fs.readdirSync(directory).filter(file => /OFL.*\.txt$|.*-OFL\.txt$/i.test(file))) {
-    const license = fs.readFileSync(`${directory}/${file}`, 'utf8').replace(/\*\//g, '* /').replace(/[\t ]+$/gm, '');
-    chromoraJS += `\n/*! Bundled font license: ${file}\n${license}\n*/\n`;
-  }
+for (const file of fs.readdirSync('build/assets').filter(file => /OFL.*\.txt$|.*-OFL\.txt$/i.test(file))) {
+  const license = fs.readFileSync(`build/assets/${file}`, 'utf8').replace(/\*\//g, '* /').replace(/[\t ]+$/gm, '');
+  chromoraJS += `\n/*! Bundled font license: ${file}\n${license}\n*/\n`;
 }
 
 // Updates the update/download URLs

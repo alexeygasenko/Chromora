@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {DEFAULT_HIGHLIGHT, INTERFACE_THEMES, normalizeHighlight, normalizeUserSettings} from '../src/settingsSchema.js';
+import {DEFAULT_HIGHLIGHT, normalizeHighlight, normalizeUserSettings, resolveWplaceTheme} from '../src/settingsSchema.js';
 
 test('malformed persisted records recover without losing valid settings', () => {
   for (const value of [null, [], 4, 'broken', {flags: 4, highlight: [[3, 1, 1]], filter: 'red', windowSettings: []}]) {
@@ -10,9 +10,10 @@ test('malformed persisted records recover without losing valid settings', () => 
     assert.ok(Array.isArray(settings.filter));
     assert.equal(settings.hotkeys.paintArea, 'AltLeft');
   }
-  const original = {flags: ['hl-noTrans', null, 'hl-noTrans'], filter: [1, 1, -2, NaN],
+  const original = {theme: 'aero', flags: ['hl-noTrans', null, 'hl-noTrans'], filter: [1, 1, -2, NaN],
     windowSettings: {x: 15, y: Infinity}, windowFilter: {width: -50}, customPreference: 'keep'};
   const normalized = normalizeUserSettings(original);
+  assert.equal(normalized.theme, undefined);
   assert.deepEqual(normalized.flags, ['hl-noTrans']);
   assert.deepEqual(normalized.filter, [1, -2]);
   assert.deepEqual(normalized.windowSettings, {x: 15});
@@ -45,7 +46,17 @@ test('legacy duplicate shortcuts become two usable distinct actions', () => {
     assert.equal(hotkeys.paintArea, code);
     assert.notEqual(hotkeys.paintArea, hotkeys.paintAllArea);
   }
-  assert.deepEqual(INTERFACE_THEMES.map(theme => theme.id), ['glass', 'light', 'dark', 'aero']);
+  const mockDoc = (attrs = {}) => ({
+    documentElement: {
+      hasAttribute: name => Object.hasOwn(attrs, name),
+      getAttribute: name => attrs[name] ?? null
+    }
+  });
+  const mockStorage = value => ({getItem: key => (key === 'theme' ? value : null)});
+  assert.deepEqual(resolveWplaceTheme(mockDoc({'data-theme': 'custom-winter'}), mockStorage('dark')), {theme: 'light', ui: 'pixel'});
+  assert.deepEqual(resolveWplaceTheme(mockDoc({'data-theme': 'dark'}), mockStorage('custom-winter')), {theme: 'dark', ui: 'pixel'});
+  assert.deepEqual(resolveWplaceTheme(mockDoc({}), mockStorage('dark')), {theme: 'dark', ui: 'pixel'});
+  assert.deepEqual(resolveWplaceTheme(mockDoc({'data-theme': 'dark', 'data-standard-ui': ''}), mockStorage(null)), {theme: 'dark', ui: 'standard'});
 });
 
 test('window persistence validates new records while preserving legacy geometry', () => {

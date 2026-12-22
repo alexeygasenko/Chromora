@@ -93,15 +93,18 @@
   color: #a92842;
 }
 
-:root[data-chromora-theme="dark"] #bm-window-templates .bm-templates-message[data-tone="success"] {
+:root[data-chromora-theme="dark"] #bm-window-templates .bm-templates-message[data-tone="success"],
+:root:not([data-chromora-theme])[data-theme="dark"] #bm-window-templates .bm-templates-message[data-tone="success"] {
   color: #78e8b8;
 }
 
-:root[data-chromora-theme="dark"] #bm-window-templates .bm-templates-message[data-tone="warning"] {
+:root[data-chromora-theme="dark"] #bm-window-templates .bm-templates-message[data-tone="warning"],
+:root:not([data-chromora-theme])[data-theme="dark"] #bm-window-templates .bm-templates-message[data-tone="warning"] {
   color: #ffd478;
 }
 
-:root[data-chromora-theme="dark"] #bm-window-templates .bm-templates-message[data-tone="error"] {
+:root[data-chromora-theme="dark"] #bm-window-templates .bm-templates-message[data-tone="error"],
+:root:not([data-chromora-theme])[data-theme="dark"] #bm-window-templates .bm-templates-message[data-tone="error"] {
   color: #ff8fa1;
 }
 
@@ -322,7 +325,8 @@
   cursor: progress;
 }
 
-:root[data-chromora-theme="dark"] #bm-window-templates .bm-template-delete {
+:root[data-chromora-theme="dark"] #bm-window-templates .bm-template-delete,
+:root:not([data-chromora-theme])[data-theme="dark"] #bm-window-templates .bm-template-delete {
   color: #ff8fa1;
 }
 

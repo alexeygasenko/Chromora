@@ -1393,12 +1393,13 @@ export default class Overlay {
 
     const content = windowElement.querySelector('.bm-window-content');
     const dragbar = windowElement.querySelector('.bm-dragbar');
+    const clipRadius = getComputedStyle(windowElement).borderTopLeftRadius || '0px';
     windowElement.classList.add('bm-window-motion');
 
     const animations = [
       startMotion(windowElement, [
-        {opacity: 0.32, clipPath: 'inset(0 0 86% 0 round 16px)'},
-        {opacity: 1, clipPath: 'inset(0 0 0 0 round 16px)'}
+        {opacity: 0.32, clipPath: `inset(0 0 86% 0 round ${clipRadius})`},
+        {opacity: 1, clipPath: `inset(0 0 0 0 round ${clipRadius})`}
       ], {duration: motionTiming.window, easing: motionTiming.spring}),
       startMotion(content, [
         {opacity: 0, transform: 'translateY(-10px) scaleY(.97)'},
@@ -1475,13 +1476,14 @@ export default class Overlay {
 
     const content = windowElement.querySelector('.bm-window-content');
     const dragbar = windowElement.querySelector('.bm-dragbar');
+    const clipRadius = getComputedStyle(windowElement).borderTopLeftRadius || '0px';
     windowElement.classList.add('bm-window-motion', 'bm-window-closing');
     windowElement.setAttribute('aria-hidden', 'true');
 
     const animations = [
       startMotion(windowElement, [
-        {opacity: 1, clipPath: 'inset(0 0 0 0 round 16px)'},
-        {opacity: 0, clipPath: 'inset(0 0 88% 0 round 16px)'}
+        {opacity: 1, clipPath: `inset(0 0 0 0 round ${clipRadius})`},
+        {opacity: 0, clipPath: `inset(0 0 88% 0 round ${clipRadius})`}
       ], {duration: 220, easing: motionTiming.ease}),
       startMotion(content, [
         {opacity: 1, transform: 'translateY(0) scaleY(1)'},
@@ -1680,10 +1682,11 @@ export default class Overlay {
       button.title = button.ariaLabel; // Tooltip label
 
       const clipBottom = Math.max(0, expandedRect.height - collapsedHeight);
+      const clipRadius = getComputedStyle(window).borderTopLeftRadius || '0px';
       const animations = [
         motion(window, [
-          {clipPath: 'inset(0 0 0 0 round 16px)'},
-          {clipPath: `inset(0 0 ${clipBottom}px 0 round 16px)`}
+          {clipPath: `inset(0 0 0 0 round ${clipRadius})`},
+          {clipPath: `inset(0 0 ${clipBottom}px 0 round ${clipRadius})`}
         ], {duration: motionTiming.window, easing: motionTiming.spring}),
         motion(windowContent, [
           {opacity: 1, transform: 'translateY(0) scaleY(1)'},
@@ -1727,6 +1730,7 @@ export default class Overlay {
       window.style.width = window.dataset['widthBeforeMinimize'] ?? ''; // Restores width to the pre-minimized value
       window.style.minHeight = window.dataset['minHeightBeforeMinimize'] ?? ''; // Restores resizable windows
       window.style.height = window.dataset['heightBeforeMinimize'] ?? ''; // Restores height to the pre-minimized value
+      layoutForWindow(window)?.render();
       const expandedRect = window.getBoundingClientRect();
 
       button.innerHTML = minimizeIconExpanded; // Swap button icon
@@ -1736,10 +1740,11 @@ export default class Overlay {
       button.title = button.ariaLabel; // Tooltip label
 
       const clipBottom = Math.max(0, expandedRect.height - collapsedRect.height);
+      const clipRadius = getComputedStyle(window).borderTopLeftRadius || '0px';
       const animations = [
         motion(window, [
-          {clipPath: `inset(0 0 ${clipBottom}px 0 round 16px)`},
-          {clipPath: 'inset(0 0 0 0 round 16px)'}
+          {clipPath: `inset(0 0 ${clipBottom}px 0 round ${clipRadius})`},
+          {clipPath: `inset(0 0 0 0 round ${clipRadius})`}
         ], {duration: motionTiming.window, easing: motionTiming.spring}),
         motion(windowContent, [
           {opacity: 0, transform: 'translateY(-10px) scaleY(.96)'},

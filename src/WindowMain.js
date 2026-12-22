@@ -2,8 +2,6 @@ import Overlay, { minimizeIconExpanded } from "./Overlay";
 import { settingsIcon, templatesIcon } from "./uiIcons";
 import WindowFilter from "./WindowFilter";
 import WindowTemplates from "./WindowTemplates";
-import {getWindowLayout} from './WindowLayout.js';
-import {gridIcon} from './uiIcons.js';
 
 /** The overlay builder for the main Blue Marble window.
  * @description This class handles the overlay UI for the main window of the Blue Marble userscript.
@@ -55,38 +53,6 @@ export default class WindowMain extends Overlay {
           .addHeader(1, {'class': 'bm-dragbar-title-persistent', 'textContent': this.name}).buildElement()
         .buildElement()
         .addDiv({'class': 'bm-flex-center'})
-          .addButton({'class': 'bm-button-circle', 'innerHTML': gridIcon, 'title': 'Arrange windows', 'aria-label': 'Arrange windows', 'aria-pressed': 'false', 'data-layout-button': 'true'}, (instance, button) => {
-            button.onclick = async () => {
-              const layout = getWindowLayout(instance.settingsManager);
-              if (!layout) {return;}
-              button.disabled = true;
-              try {
-                if (layout.editing) {layout.setEditing(false); return;}
-                const openedForLayout = [];
-                if (!document.getElementById('bm-window-templates')) {
-                  instance.buildWindowTemplates();
-                  openedForLayout.push(() => instance.windowTemplates?.handleWindowClose(document.getElementById('bm-window-templates')));
-                }
-                if (!document.getElementById('bm-window-settings')) {
-                  instance.settingsManager.buildWindow();
-                  openedForLayout.push(() => instance.settingsManager.handleWindowClose(document.getElementById('bm-window-settings')));
-                }
-                if (!document.getElementById('bm-window-filter')) {
-                  instance.buildWindowFilter();
-                  openedForLayout.push(() => instance.windowFilter?.closeLayoutPreview());
-                }
-                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-                layout.onFinish = () => {
-                  for (const close of openedForLayout) {
-                    void Promise.resolve(close()).catch(error => instance.handleDisplayError(String(error)));
-                  }
-                };
-                layout.setEditing(true);
-              } catch (error) {
-                instance.handleDisplayError(`Could not arrange windows: ${error?.message || String(error)}`);
-              } finally {button.disabled = false;}
-            };
-          }).buildElement()
           .addButton({'class': 'bm-button-circle', 'innerHTML': templatesIcon, 'title': 'Templates', 'aria-label': 'Open templates'}, (instance, button) => {
             button.onclick = () => instance.buildWindowTemplates();
           }).buildElement()

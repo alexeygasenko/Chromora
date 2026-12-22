@@ -23,6 +23,24 @@ export function sleep(time) {
   return new Promise(resolve => setTimeout(resolve, time));
 }
 
+/** Resolves once the DOM is ready for body injection and observers.
+ * @returns {Promise<void>}
+ * @since 1.5.1
+ */
+export function waitForDOMReady() {
+  return new Promise(resolve => {
+    if (typeof document == 'undefined' || (document.readyState !== 'loading' && document.body)) {
+      resolve();
+      return;
+    }
+    const done = () => {
+      if (document.body) {resolve();}
+      else {requestAnimationFrame(done);}
+    };
+    document.addEventListener('DOMContentLoaded', done, {once: true});
+  });
+}
+
 /** View the canvas in a new tab.
  * @param {HTMLCanvasElement | OffscreenCanvas} canvas - The canvas to view
  * @param {number} [lifeDuration=60_000] - (Optional) The lifetime of the URL blob in milliseconds

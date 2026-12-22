@@ -1,12 +1,12 @@
 <div align="center">
 
 <a href="https://alexeygasenko.github.io/Chromora/">
-  <img src="./docs/assets/chromora-header.png" alt="Chromora 1.5.0 — 2D Graphic Y2K Wplace workspace banner with Chromora's Y2K anime mascot, 50 px snap grid, and pixel Earth globe" width="1280">
+  <img src="./docs/assets/chromora-header.png" alt="Chromora 1.5.1 — 2D Graphic Y2K Wplace workspace banner with Chromora's Y2K anime mascot, 50 px snap grid, and pixel Earth globe" width="1280">
 </a>
 
 <br>
 
-[![Version 1.5.0](https://img.shields.io/badge/VERSION-1.5.0-c6ff1a?style=for-the-badge&labelColor=1a191f)](https://github.com/alexeygasenko/Chromora/releases/latest)
+[![Version 1.5.1](https://img.shields.io/badge/VERSION-1.5.1-c6ff1a?style=for-the-badge&labelColor=1a191f)](https://github.com/alexeygasenko/Chromora/releases/latest)
 [![Interactive Website](https://img.shields.io/badge/LIVE_DEMO-CHROMORA_SITE-00b0c8?style=for-the-badge&labelColor=1a191f)](https://alexeygasenko.github.io/Chromora/)
 [![50px Snap Grid](https://img.shields.io/badge/WORKSPACE-50PX_SNAP_GRID-f6f3ed?style=for-the-badge&labelColor=1a191f)](./docs/FEATURES.md#make-it-your-space)
 [![License MPL-2.0](https://img.shields.io/badge/LICENSE-MPL--2.0-ff6b42?style=for-the-badge&labelColor=1a191f)](./LICENSE.txt)
@@ -15,7 +15,7 @@
 
 **Multi-template overlays, sortable color analytics, 3×3 pixel highlights, drag-to-draft patches, and a 50 px window snap grid for [Wplace](https://wplace.live/) — 100% inside your browser.**
 
-[**Get Chromora 1.5.0 →**](#install--01--02--03) · [**Try 5 Interactive Demos ↗**](https://alexeygasenko.github.io/Chromora/) · [**Illustrated Guide**](./docs/FEATURES.md) · [**Releases**](https://github.com/alexeygasenko/Chromora/releases)
+[**Get Chromora 1.5.1 →**](#install--01--02--03) · [**Try 5 Interactive Demos ↗**](https://alexeygasenko.github.io/Chromora/) · [**Illustrated Guide**](./docs/FEATURES.md) · [**Releases**](https://github.com/alexeygasenko/Chromora/releases)
 
 </div>
 
@@ -23,7 +23,7 @@
 
 ## `INSTALL // 01 → 02 → 03`
 
-| `01` Userscript Manager | `02` Install Chromora `1.5.0` | `03` Meet on Wplace |
+| `01` Userscript Manager | `02` Install Chromora `1.5.1` | `03` Meet on Wplace |
 | :--- | :--- | :--- |
 | Install **[Tampermonkey](https://www.tampermonkey.net/)** for Chrome, Firefox, Edge, or Brave. | Open the **[latest release](https://github.com/alexeygasenko/Chromora/releases/latest)**, pick `Chromora.user.js`, and confirm install. | Refresh **[wplace.live](https://wplace.live/)**, click **Templates** in Chromora's title bar, and pin your first pixel artwork. |
 

@@ -1,4 +1,4 @@
-import {GRID_STEP, GRID_WINDOWS, canOverlapWindows, fitGridWindows, normalizeGridLayout, snapGrid} from './windowGrid.js';
+import {GRID_STEP, GRID_WINDOWS, fitGridWindows, normalizeGridLayout, snapGrid} from './windowGrid.js';
 
 const layouts = new WeakMap();
 const windowLayouts = new WeakMap();
@@ -199,11 +199,7 @@ class WindowLayout {
 
   pointerDown(event, entry) {
     if (!this.enabled) {return;}
-    if (canOverlapWindows(entry.key, entry.key)) {
-      for (const other of this.windows.values()) {
-        if (canOverlapWindows(entry.key, other.key)) {other.element.style.zIndex = other === entry ? '9001' : '9000';}
-      }
-    }
+    entry.owner?.bringWindowToFront?.(entry.element);
     const mode = this.target(event);
     if (!mode) {return;}
     event.stopImmediatePropagation();

@@ -8,8 +8,8 @@ import test from 'node:test';
 import {minify} from 'terser';
 import mangleSelectors from '../build/cssMangler.js';
 
-const buildSource = fs.readFileSync(new URL('../build/build.js', import.meta.url), 'utf8');
-const workflow = fs.readFileSync(new URL('../.github/workflows/build.yml', import.meta.url), 'utf8');
+const buildSource = fs.readFileSync(new URL('../build/build.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+const workflow = fs.readFileSync(new URL('../.github/workflows/build.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 
 function temporaryDirectory(callback) {
   const root = path.resolve(os.tmpdir());

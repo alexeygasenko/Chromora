@@ -2,7 +2,7 @@
 
 [Install Chromora](../README.md#installation) · [Project home](../README.md) · [Website](https://alexeygasenko.github.io/Chromora/)
 
-Add your artwork, find an unfinished patch, and prepare your next draft. This guide walks through the controls in **Chromora 1.5.0**.
+Add your artwork, find an unfinished patch, and prepare your next draft. This guide walks through the controls in **Chromora 1.5.1**.
 
 Every screenshot in this guide was captured on Wplace in a real browser, with the **Glass** theme selected.
 

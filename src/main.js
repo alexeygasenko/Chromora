@@ -5,7 +5,7 @@
 import Observers from './observers.js';
 import ApiManager from './apiManager.js';
 import TemplateManager from './templateManager.js';
-import { consoleLog, consoleWarn } from './utils.js';
+import { consoleLog, consoleWarn, waitForDOMReady } from './utils.js';
 import WindowMain from './WindowMain.js';
 import SettingsManager from './settingsManager.js';
 import paintSelectedIcon from './assets/paint-selected.png';
@@ -16,17 +16,26 @@ const version = GM_info.script.version.toString(); // Version of userscript
 const consoleStyle = 'color: cornflowerblue;'; // The styling for the console logs
 
 /** Injects code into the client
- * This code will execute outside of TamperMonkey's sandbox
+ * This code will execute outside of TamperMonkey's sandbox.
+ * Waits safely via MutationObserver if `document.documentElement` is not mounted yet.
  * @param {*} callback - The code to execute
  * @since 0.11.15
  */
 function inject(callback, ...args) {
-    const script = document.createElement('script');
-    script.setAttribute('bm-name', name); // Passes in the name value
-    script.setAttribute('bm-cStyle', consoleStyle); // Passes in the console style value
-    script.textContent = `(${callback})(${args.map(argument => JSON.stringify(argument)).join(',')});`;
-    document.documentElement?.appendChild(script);
-    script.remove();
+  if (!document.documentElement) {
+    new MutationObserver((mutations, observer) => {
+      if (!document.documentElement) {return;}
+      observer.disconnect();
+      inject(callback, ...args);
+    }).observe(document, {childList: true});
+    return;
+  }
+  const script = document.createElement('script');
+  script.setAttribute('bm-name', name); // Passes in the name value
+  script.setAttribute('bm-cStyle', consoleStyle); // Passes in the console style value
+  script.textContent = `(${callback})(${args.map(argument => JSON.stringify(argument)).join(',')});`;
+  document.documentElement.appendChild(script);
+  script.remove();
 }
 
 /** What code to execute instantly in the client (webpage) to spy on fetch calls.
@@ -1017,152 +1026,180 @@ inject((paintAreaIcons) => {
   setupPaintAreaBridge();
 
   // Spys on "spontaneous" fetch requests made by the client
-  const originalFetch = window.fetch; // Saves a copy of the original fetch
+  // Wraps window.fetch in a composable factory so other Wplace userscripts that
+  // also hook window.fetch remain compatible instead of silently shadowing Chromora.
+  function buildFetchHook(possiblyHookedFetch) {
+    const boundFetch = possiblyHookedFetch.bind(window);
 
-  // Overrides fetch
-  window.fetch = async function(...args) {
+    return async function(...args) {
 
-    const endpointName = ((args[0] instanceof Request) ? args[0]?.url : args[0])?.toString() || 'ignore';
-    const observedEndpoint = getObservedEndpoint(endpointName);
-    const requestSequence = observedEndpoint == 'tile' ? ++tileRequestSequence
-      : observedEndpoint == 'pixel' ? ++pixelRequestSequence : 0;
-    const revision = tileRefreshRevision;
-    const signal = args[1]?.signal ?? ((args[0] instanceof Request) ? args[0].signal : null);
-    let fetchArgs = args;
-    let requestRefreshRevision = 0;
+      const endpointName = ((args[0] instanceof Request) ? args[0]?.url : args[0])?.toString() || 'ignore';
+      const observedEndpoint = getObservedEndpoint(endpointName);
+      const requestSequence = observedEndpoint == 'tile' ? ++tileRequestSequence
+        : observedEndpoint == 'pixel' ? ++pixelRequestSequence : 0;
+      const revision = tileRefreshRevision;
+      const signal = args[1]?.signal ?? ((args[0] instanceof Request) ? args[0].signal : null);
+      let fetchArgs = args;
+      let requestRefreshRevision = 0;
 
-    if (tileRefreshRevision && observedEndpoint == 'tile') {
-      try {
-        const refreshedURL = new URL(endpointName, window.location.href);
-        refreshedURL.searchParams.set('bm-revision', tileRefreshRevision.toString());
-        const refreshedInput = args[0] instanceof Request
-          ? new Request(refreshedURL.toString(), args[0])
-          : refreshedURL.toString();
-        fetchArgs = [refreshedInput, ...args.slice(1)];
-        requestRefreshRevision = tileRefreshRevision;
-      } catch (error) {
-        console.warn(`%c${name}%c: Failed to revise tile URL`, consoleStyle, '', error);
+      if (tileRefreshRevision && observedEndpoint == 'tile') {
+        try {
+          const refreshedURL = new URL(endpointName, window.location.href);
+          refreshedURL.searchParams.set('bm-revision', tileRefreshRevision.toString());
+          const refreshedInput = args[0] instanceof Request
+            ? new Request(refreshedURL.toString(), args[0])
+            : refreshedURL.toString();
+          fetchArgs = [refreshedInput, ...args.slice(1)];
+          requestRefreshRevision = tileRefreshRevision;
+        } catch (error) {
+          console.warn(`%c${name}%c: Failed to revise tile URL`, consoleStyle, '', error);
+        }
       }
-    }
 
-    if (requestRefreshRevision) {
-      window.postMessage({
-        source: 'blue-marble',
-        action: 'refresh-progress',
-        revision: requestRefreshRevision,
-        state: 'started'
-      }, '*');
-    }
+      if (requestRefreshRevision) {
+        window.postMessage({
+          source: 'blue-marble',
+          action: 'refresh-progress',
+          revision: requestRefreshRevision,
+          state: 'started'
+        }, '*');
+      }
 
-    let refreshCompletionSent = false;
-    const completeRefreshRequest = () => {
-      if (!requestRefreshRevision || refreshCompletionSent) {return;}
-      refreshCompletionSent = true;
-      window.postMessage({
-        source: 'blue-marble',
-        action: 'refresh-progress',
-        revision: requestRefreshRevision,
-        state: 'completed'
-      }, '*');
-    };
+      let refreshCompletionSent = false;
+      const completeRefreshRequest = () => {
+        if (!requestRefreshRevision || refreshCompletionSent) {return;}
+        refreshCompletionSent = true;
+        window.postMessage({
+          source: 'blue-marble',
+          action: 'refresh-progress',
+          revision: requestRefreshRevision,
+          state: 'completed'
+        }, '*');
+      };
 
-    let response;
-    try {
-      response = await originalFetch.apply(this, fetchArgs); // Sends a fetch
-    } catch (error) {
-      completeRefreshRequest();
-      throw error;
-    }
-    if (!observedEndpoint || !response.ok) {
-      completeRefreshRequest();
-      return response;
-    }
-    const cloned = response.clone(); // Leaves the original response available for every fallback.
-
-    // Check Content-Type to only process JSON
-    const contentType = cloned.headers.get('content-type') || '';
-    if (observedEndpoint != 'tile' && contentType.includes('application/json')) {
-
-
-      // Since this code does not run in the userscript, we can't use consoleLog().
-      console.log(`%c${name}%c: Sending JSON message about endpoint "${endpointName}"`, consoleStyle, '');
-
-      // Sends a message about the endpoint it spied on
-      cloned.json()
-        .then(jsonData => {
-          const endpointText = observedEndpoint;
-
-          // Cache the latest /me payload so the userscript can hydrate its UI
-          // even if the first response arrives before listeners are attached.
-          if (endpointText == 'me') {
-            try {
-              sessionStorage.setItem('bm-last-me', JSON.stringify(jsonData));
-            } catch (error) {
-              console.warn(`%c${name}%c: Failed to cache "/me" payload`, consoleStyle, '', error);
-            }
-          }
-
-          window.postMessage({
-            source: 'blue-marble',
-            endpoint: endpointName,
-            requestSequence,
-            jsonData: jsonData
-          }, window.location.origin);
-        })
-        .catch(err => {
-          console.error(`%c${name}%c: Failed to parse JSON: `, consoleStyle, '', err);
-        });
-    } else if (observedEndpoint == 'tile' && contentType.includes('image/')) {
-      // Bound both time and queue size. A missing/failed userscript consumer must
-      // never prevent the host page from receiving its successful tile response.
-      if (fetchedBlobQueue.size >= 128) {
+      let response;
+      try {
+        response = await boundFetch(...fetchArgs); // Sends a fetch
+      } catch (error) {
+        completeRefreshRequest();
+        throw error;
+      }
+      if (!observedEndpoint || !response.ok) {
         completeRefreshRequest();
         return response;
       }
-      return new Promise((resolve, reject) => {
-        const blobID = crypto.randomUUID();
-        let settled = false;
-        let posted = false;
-        let timer;
-        const finish = (processedBlob, abortError) => {
-          if (settled) {return;}
-          settled = true;
-          clearTimeout(timer);
-          signal?.removeEventListener('abort', onAbort);
-          fetchedBlobQueue.delete(blobID);
-          completeRefreshRequest();
-          if ((!processedBlob || abortError) && posted) {
-            try {window.postMessage({source: 'blue-marble', action: 'cancel-tile', blobID}, window.location.origin);} catch {}
-          }
-          if (abortError) {reject(abortError); return;}
-          if (!(processedBlob instanceof Blob)) {resolve(response); return;}
-          try {
-            const headers = new Headers(response.headers);
-            headers.delete('content-length');
-            headers.delete('content-encoding');
-            headers.set('content-type', processedBlob.type || contentType);
-            resolve(new Response(processedBlob, {headers, status: response.status, statusText: response.statusText}));
-          } catch {resolve(response);}
-        };
-        const onAbort = () => finish(null, signal.reason ?? new DOMException('The operation was aborted.', 'AbortError'));
-        fetchedBlobQueue.set(blobID, processedBlob => finish(processedBlob));
-        timer = setTimeout(() => finish(), tileProcessingTimeout);
-        signal?.addEventListener('abort', onAbort, {once: true});
-        if (signal?.aborted) {onAbort(); return;}
-        cloned.blob().then(blob => {
-          if (settled) {return;}
-          posted = true;
-          window.postMessage({
-            source: 'blue-marble', endpoint: endpointName, blobID, blobData: blob,
-            requestSequence, revision
-          }, window.location.origin);
-        }).catch(() => finish());
-      });
-    }
+      const cloned = response.clone(); // Leaves the original response available for every fallback.
 
-    completeRefreshRequest();
-    return response; // Returns the original response
-  };
+      // Check Content-Type to only process JSON
+      const contentType = cloned.headers.get('content-type') || '';
+      if (observedEndpoint != 'tile' && contentType.includes('application/json')) {
+
+
+        // Since this code does not run in the userscript, we can't use consoleLog().
+        console.log(`%c${name}%c: Sending JSON message about endpoint "${endpointName}"`, consoleStyle, '');
+
+        // Sends a message about the endpoint it spied on
+        cloned.json()
+          .then(jsonData => {
+            const endpointText = observedEndpoint;
+
+            // Cache the latest /me payload so the userscript can hydrate its UI
+            // even if the first response arrives before listeners are attached.
+            if (endpointText == 'me') {
+              try {
+                sessionStorage.setItem('bm-last-me', JSON.stringify(jsonData));
+              } catch (error) {
+                console.warn(`%c${name}%c: Failed to cache "/me" payload`, consoleStyle, '', error);
+              }
+            }
+
+            window.postMessage({
+              source: 'blue-marble',
+              endpoint: endpointName,
+              requestSequence,
+              jsonData: jsonData
+            }, window.location.origin);
+          })
+          .catch(err => {
+            console.error(`%c${name}%c: Failed to parse JSON: `, consoleStyle, '', err);
+          });
+      } else if (observedEndpoint == 'tile' && contentType.includes('image/')) {
+        // Bound both time and queue size. A missing/failed userscript consumer must
+        // never prevent the host page from receiving its successful tile response.
+        if (fetchedBlobQueue.size >= 128) {
+          completeRefreshRequest();
+          return response;
+        }
+        return new Promise((resolve, reject) => {
+          const blobID = crypto.randomUUID();
+          let settled = false;
+          let posted = false;
+          let timer;
+          const finish = (processedBlob, abortError) => {
+            if (settled) {return;}
+            settled = true;
+            clearTimeout(timer);
+            signal?.removeEventListener('abort', onAbort);
+            fetchedBlobQueue.delete(blobID);
+            completeRefreshRequest();
+            if ((!processedBlob || abortError) && posted) {
+              try {window.postMessage({source: 'blue-marble', action: 'cancel-tile', blobID}, window.location.origin);} catch {}
+            }
+            if (abortError) {reject(abortError); return;}
+            if (!(processedBlob instanceof Blob)) {resolve(response); return;}
+            try {
+              const headers = new Headers(response.headers);
+              headers.delete('content-length');
+              headers.delete('content-encoding');
+              headers.set('content-type', processedBlob.type || contentType);
+              resolve(new Response(processedBlob, {headers, status: response.status, statusText: response.statusText}));
+            } catch {resolve(response);}
+          };
+          const onAbort = () => finish(null, signal.reason ?? new DOMException('The operation was aborted.', 'AbortError'));
+          fetchedBlobQueue.set(blobID, processedBlob => finish(processedBlob));
+          timer = setTimeout(() => finish(), tileProcessingTimeout);
+          signal?.addEventListener('abort', onAbort, {once: true});
+          if (signal?.aborted) {onAbort(); return;}
+          cloned.blob().then(blob => {
+            if (settled) {return;}
+            posted = true;
+            window.postMessage({
+              source: 'blue-marble', endpoint: endpointName, blobID, blobData: blob,
+              requestSequence, revision
+            }, window.location.origin);
+          }).catch(() => finish());
+        });
+      }
+
+      completeRefreshRequest();
+      return response; // Returns the original response
+    };
+  }
+
+  let spyCodeFetch = buildFetchHook(window.fetch);
+  window.fetch = spyCodeFetch;
+
+  // Keep re-wrapping window.fetch briefly after load if another Wplace userscript overwrites it.
+  if (typeof setInterval == 'function' && typeof clearInterval == 'function') {
+    const mercyPeriodMs = 5000;
+    const wrappedFetches = new WeakSet([spyCodeFetch]);
+    const fetchWatchdogID = setInterval(() => {
+      const currentFetch = window.fetch;
+      if (currentFetch === spyCodeFetch || typeof currentFetch != 'function' || wrappedFetches.has(currentFetch)) {return;}
+      console.warn(`%c${name}%c: Another window.fetch hook was detected; chaining Chromora's fetch hook over it.`, consoleStyle, '');
+      spyCodeFetch = buildFetchHook(currentFetch);
+      wrappedFetches.add(spyCodeFetch);
+      window.fetch = spyCodeFetch;
+    }, 100);
+    const stopFetchWatchdog = () => {
+      setTimeout(() => clearInterval(fetchWatchdogID), mercyPeriodMs);
+    };
+    if (document.readyState === 'complete') {
+      stopFetchWatchdog();
+    } else if (typeof window.addEventListener == 'function') {
+      window.addEventListener('load', stopFetchWatchdog, {once: true});
+    }
+  }
 }, {
   ["matching"]: paintSelectedIcon,
   ["template"]: paintAllIcon
@@ -1262,6 +1299,7 @@ async function initializeBlueMarble() {
     console.error('Blue Marble: Could not import stored templates.', error);
   }
   stopTemplateStorageSync = templateManager.startTemplateStorageSync();
+  await waitForDOMReady();
 
   windowMain.buildWindow(); // Builds the main Blue Marble window
   windowMain.buildWindowFilter({'respectSavedVisibility': true}); // Restores the Color Filter window only if it was open before reload
@@ -1299,17 +1337,27 @@ function observeBlack() {
       move = document.createElement('button');
       move.id = 'bm-button-move';
       move.textContent = 'Move ↑';
+      move.dataset['screenPosition'] = 'bottom';
       move.className = 'btn btn-soft';
       move.onclick = function() {
-        const roundedBox = this.parentNode.parentNode.parentNode.parentNode; // Obtains the rounded box
-        const shouldMoveUp = (this.textContent == 'Move ↑');
-        roundedBox.parentNode.className = roundedBox.parentNode.className.replace(shouldMoveUp ? 'bottom' : 'top', shouldMoveUp ? 'top' : 'bottom'); // Moves the rounded box to the top
+        let paletteWindowVisible = null;
+        try {paletteWindowVisible = this.closest('div:has(dialog):not(:has([id="map"]))');} catch {}
+        const roundedBox = paletteWindowVisible || this.parentNode?.parentNode?.parentNode?.parentNode;
+        if (!roundedBox) {return;}
+        let paletteContainer = null;
+        try {paletteContainer = roundedBox.closest('div:is([class~="bottom-0"], [class~="top-0"])');} catch {}
+        paletteContainer = paletteContainer || roundedBox.parentNode;
+        const shouldMoveUp = this.dataset['screenPosition'] !== 'top' && this.textContent == 'Move ↑';
+        if (paletteContainer) {
+          paletteContainer.className = paletteContainer.className.replace(shouldMoveUp ? 'bottom' : 'top', shouldMoveUp ? 'top' : 'bottom');
+        }
         roundedBox.style.borderTopLeftRadius = shouldMoveUp ? '0px' : 'var(--radius-box)';
         roundedBox.style.borderTopRightRadius = shouldMoveUp ? '0px' : 'var(--radius-box)';
         roundedBox.style.borderBottomLeftRadius = shouldMoveUp ? 'var(--radius-box)' : '0px';
         roundedBox.style.borderBottomRightRadius = shouldMoveUp ? 'var(--radius-box)' : '0px';
+        this.dataset['screenPosition'] = shouldMoveUp ? 'top' : 'bottom';
         this.textContent = shouldMoveUp ? 'Move ↓' : 'Move ↑';
-      }
+      };
 
       // Attempts to find the "Paint Pixel" element for anchoring
       const paintPixelContainer = black.parentNode?.parentNode?.parentNode?.parentNode;
@@ -1319,7 +1367,7 @@ function observeBlack() {
     }
   });
 
-  observer.observe(document.body, { childList: true, subtree: true });
+  if (document.body) {observer.observe(document.body, { childList: true, subtree: true });}
   return () => observer.disconnect();
 }
 

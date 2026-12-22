@@ -1383,6 +1383,7 @@ export default class Overlay {
     if (!windowElement) {return;}
 
     this.addWindowCleanup(windowElement, () => {});
+    this.enableWindowDrawDepth(windowElement);
     if (!windowElement.hasAttribute('role')) {windowElement.setAttribute('role', 'dialog');}
     if (!windowElement.hasAttribute('aria-label') && !windowElement.hasAttribute('aria-labelledby')) {
       windowElement.setAttribute('aria-label', windowElement.querySelector('h1')?.textContent || this.name);
@@ -1412,6 +1413,51 @@ export default class Overlay {
     void waitForMotion(animations).then(() => {
       releaseMotion(animations);
       windowElement.classList.remove('bm-window-motion');
+    });
+  }
+
+  /** Brings a workspace window to the front of the bounded Chromora window stack (z-index 9000..9008).
+   * Keeps every workspace window strictly below the 50 px layout toolbar (9010) and coordinate picker (9200).
+   * @param {HTMLElement} windowElement - Window to focus
+   * @returns {number} Normalized draw depth (never NaN)
+   * @since 1.5.1
+   */
+  bringWindowToFront(windowElement) {
+    if (!windowElement?.isConnected || windowElement.id === 'bm-window-template-coordinates') {return 0;}
+    const openWindows = [...document.querySelectorAll('body .bm-window[data-draw-depth]')]
+      .filter(el => el.isConnected && el.id !== 'bm-window-template-coordinates' && !el.classList.contains('bm-window-closing'));
+
+    if (!openWindows.includes(windowElement)) {openWindows.push(windowElement);}
+    openWindows.sort((a, b) => {
+      const da = Number.parseInt(a.dataset['drawDepth'] ?? '0', 10);
+      const db = Number.parseInt(b.dataset['drawDepth'] ?? '0', 10);
+      return (Number.isFinite(da) ? da : 0) - (Number.isFinite(db) ? db : 0);
+    });
+
+    const ordered = openWindows.filter(el => el !== windowElement);
+    ordered.push(windowElement);
+
+    const maxOffset = 8;
+    const baseIndex = Math.max(0, ordered.length - 1 - maxOffset);
+    ordered.forEach((el, index) => {
+      const depth = Math.min(maxOffset, Math.max(0, index - baseIndex));
+      el.dataset['drawDepth'] = String(depth);
+      el.style.zIndex = String(9000 + depth);
+    });
+    return Number.parseInt(windowElement.dataset['drawDepth'] ?? '0', 10) || 0;
+  }
+
+  /** Attaches click/pointer-to-front stacking to a workspace window.
+   * @param {HTMLElement} windowElement
+   * @since 1.5.1
+   */
+  enableWindowDrawDepth(windowElement) {
+    if (!windowElement || windowElement.id === 'bm-window-template-coordinates') {return;}
+    this.bringWindowToFront(windowElement);
+    const onPointerDown = () => {this.bringWindowToFront(windowElement);};
+    windowElement.addEventListener('pointerdown', onPointerDown, true);
+    this.addWindowCleanup(windowElement, () => {
+      windowElement.removeEventListener('pointerdown', onPointerDown, true);
     });
   }
 

@@ -132,50 +132,51 @@ export default class ApiManager {
 
             const elementTextTrimmed = element.textContent.trim(); // Stores the text of the span element, without leading or trailing spaces
 
-            // If the text content of the element includes both coordinates seperatly (avoids failure when the comma seperator changes due to localization)
+            // If the text content of the element includes both coordinates separately (avoids failure when the comma separator changes due to localization)
             if (elementTextTrimmed.includes(displayTP[0]) && elementTextTrimmed.includes(displayTP[1])) {
 
-              let displayCoords = document.querySelector('#bm-display-coords'); // Find the additional pixel coords span
+              const displayCoordsStyle = 'display: flex; flex-wrap: wrap; gap: 0 1ch; font-size: small;';
+              let anchor = null;
+              try {
+                anchor = element.closest('div.flex[class^="mt-"]:has(div[class*="md"][class*="hidden"]), div.flex[class*=" mt-"]:has(div[class*="md"][class*="hidden"])');
+              } catch {}
+              anchor = anchor || element.parentNode?.parentNode?.parentNode;
+              if (!anchor) {continue;}
 
-              const text = `(Tl X: ${coordsTile[0]}, Tl Y: ${coordsTile[1]}, Px X: ${coordsPixel[0]}, Px Y: ${coordsPixel[1]})`;
-              
-              // All 4 coordinate labels, IDs, and values
-              const coordsLabel = ['Tl X:', 'Tl Y:', 'Px X:', 'Px Y:'];
-              const coordsID = ['bm-tile-x', 'bm-tile-y', 'bm-pixel-x', 'bm-pixel-y'];
-              // If we could not find the addition coord span, we make it then update the textContent with the new coords
-              if (!displayCoords) {
+              let displayCoords = anchor.parentNode?.querySelector?.('#bm-display-coords') ?? document.querySelector('#bm-display-coords');
+
+              // Recreate or reattach when Wplace remounts its pixel popup
+              if (!displayCoords || !displayCoords.isConnected || (anchor.parentNode && displayCoords.parentNode !== anchor.parentNode)) {
+                displayCoords?.remove?.();
                 displayCoords = document.createElement('span');
                 displayCoords.id = 'bm-display-coords';
-                displayCoords.style = 'display: flex; flex-wrap: wrap; gap: 0 1ch; font-size: small;';
+                displayCoords.style = displayCoordsStyle;
+                anchor.insertAdjacentElement?.('afterend', displayCoords);
+              }
 
-                // For each of the 4 coordinates...
-                for (const [coordIndex, coordValue] of coordsCombined.entries()) {
+              // Rebuild both Tile (Tl X/Y) and Pixel (Px X/Y) groups cleanly so updates never stall
+              const coordsLabel = ['Tl X:', 'Tl Y:', 'Px X:', 'Px Y:'];
+              const coordsID = ['bm-tile-x', 'bm-tile-y', 'bm-pixel-x', 'bm-pixel-y'];
+              const coordsTileContainer = document.createElement('span');
+              const coordsPixelContainer = document.createElement('span');
+              coordsTileContainer.style = displayCoordsStyle;
+              coordsPixelContainer.style = displayCoordsStyle;
 
-                  const coordElement = document.createElement('span'); // Creates a `<span>` element
-
-                  coordElement.id = coordsID[coordIndex] ?? ''; // Applys the ID to the coord element
-
-                  // Outputs something like "Tl X: 483"
-                  coordElement.textContent = `${coordsLabel[coordIndex] ?? '??:'} ${coordValue}`;
-                  // Or if the amount of labels is less than the provided values, it outputs something like "??: 483" instead of failing
-
-                  displayCoords.appendChild(coordElement); // Adds the span coordinate as a child for the flexbox container
-                }
-
-                // Adds the display coordinate flexbox container to the pixel info menu
-                element.parentNode.parentNode.parentNode.insertAdjacentElement('afterend', displayCoords);
-              } else {
-                
-                // For each of the 4 coordinates...
-                for (const [coordIndex, coordID] of coordsID.entries()) {
-
-                  const coordElement = document.getElementById(coordID); // Obtains the coordinate element
-
-                  // Outputs something like "Tl X: 483"
-                  coordElement.textContent = `${coordsLabel[coordIndex] ?? '??:'} ${coordsCombined[coordIndex]}`;
-                  // Or if the amount of labels is less than the provided values, it outputs something like "??: 483" instead of failing
+              for (const [coordIndex, coordValue] of coordsCombined.entries()) {
+                const coordElement = document.createElement('span');
+                coordElement.id = coordsID[coordIndex] ?? '';
+                coordElement.textContent = `${coordsLabel[coordIndex] ?? '??:'} ${coordValue}`;
+                if (coordIndex <= 1) {
+                  coordsTileContainer.appendChild(coordElement);
+                } else if (coordIndex <= 3) {
+                  coordsPixelContainer.appendChild(coordElement);
+                } else {
+                  displayCoords.appendChild(coordElement);
                 }
               }
+
+              displayCoords.replaceChildren(coordsTileContainer, coordsPixelContainer);
+              break;
             }
           }
           break;

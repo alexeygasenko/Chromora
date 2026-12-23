@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {pathToFileURL} from 'node:url';
 
-const modulePath = process.env.RENDER_PLAYWRIGHT_MODULE || process.env.AUDIT_PLAYWRIGHT_MODULE;
+const modulePath = process.env.RENDER_PLAYWRIGHT_MODULE || process.env.PLAYWRIGHT_MODULE;
 let chromium;
 try {({chromium} = await import(modulePath ? pathToFileURL(modulePath) : 'playwright'));} catch {}
 

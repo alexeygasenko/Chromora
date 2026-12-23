@@ -4,7 +4,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {build} from 'esbuild';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const modulePath = process.env.PLAYWRIGHT_MODULE || process.env.AUDIT_PLAYWRIGHT_MODULE;
+const modulePath = process.env.PLAYWRIGHT_MODULE;
 const {chromium} = modulePath ? await import(pathToFileURL(modulePath)) : await import('playwright');
 const bundle = await build({
   stdin: {contents: "export {default as WindowFilter} from './src/WindowFilter.js';", resolveDir: root},

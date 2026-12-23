@@ -8,7 +8,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {build} from 'esbuild';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const playwrightModule = process.env.PLAYWRIGHT_MODULE || process.env.AUDIT_PLAYWRIGHT_MODULE;
+const playwrightModule = process.env.PLAYWRIGHT_MODULE;
 const {chromium} = playwrightModule ? await import(pathToFileURL(playwrightModule)) : await import('playwright');
 const bundle = await build({
   stdin: {contents: `export {default as Overlay} from './src/Overlay.js';

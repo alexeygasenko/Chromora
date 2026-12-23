@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>WindowLayout.js - Documentation</title>
+
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+</head>
+<body>
+
+<input type="checkbox" id="nav-trigger" class="nav-trigger" />
+<label for="nav-trigger" class="navicon-button x">
+  <div class="navicon"></div>
+</label>
+
+<label for="nav-trigger" class="overlay"></label>
+
+<nav>
+    <li class="nav-link nav-home-link"><a href="index.html">Home</a></li><li class="nav-heading">Classes</li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="ApiManager.html">ApiManager</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="ConfettiManager.html">ConfettiManager</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="Observers.html">Observers</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="Overlay.html">Overlay</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="SettingsManager.html">SettingsManager</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="Template.html">Template</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="TemplateManager.html">TemplateManager</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="WindowCredits.html">WindowCredits</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="WindowFilter.html">WindowFilter</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="WindowLayout.html">WindowLayout</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="WindowMain.html">WindowMain</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="WindowSettings.html">WindowSettings</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="WindowWizard.html">WindowWizard</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="module.exports.html">exports</a></span></li><li class="nav-heading"><span class="nav-item-type type-class">C</span><span class="nav-item-name"><a href="module.exports_module.exports.html">exports</a></span></li><li class="nav-heading"><a href="global.html">Globals</a></li><li class="nav-item"><span class="nav-item-type type-member">M</span><span class="nav-item-name"><a href="global.html#DEFAULT_HIGHLIGHT">DEFAULT_HIGHLIGHT</a></span></li><li class="nav-item"><span class="nav-item-type type-member">M</span><span class="nav-item-name"><a href="global.html#GRID_STEP">GRID_STEP</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addBr">addBr</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addButton">addButton</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addButtonHelp">addButtonHelp</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addCaption">addCaption</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addCheckbox">addCheckbox</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addDetails">addDetails</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addDiv">addDiv</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addDragbar">addDragbar</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addFieldset">addFieldset</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addForm">addForm</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addHeader">addHeader</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addHr">addHr</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addImg">addImg</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addInput">addInput</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addInputFile">addInputFile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addLegend">addLegend</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addLi">addLi</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addMenu">addMenu</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addOl">addOl</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addOption">addOption</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addP">addP</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addSelect">addSelect</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addSmall">addSmall</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addSpan">addSpan</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addSummary">addSummary</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addTable">addTable</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addTbody">addTbody</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addTd">addTd</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addTextarea">addTextarea</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addTfoot">addTfoot</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addTh">addTh</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addThead">addThead</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addTimer">addTimer</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addTr">addTr</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addUl">addUl</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#addWindowCleanup">addWindowCleanup</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#animateLayoutChange">animateLayoutChange</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#animateListReorder">animateListReorder</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#animateStateChange">animateStateChange</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#applyCachedUserData">applyCachedUserData</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#applyUserDataToOverlay">applyUserDataToOverlay</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#base64ToUint8">base64ToUint8</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#bringWindowToFront">bringWindowToFront</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#buildElement">buildElement</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#buildHighlight">buildHighlight</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#buildHotkeys">buildHotkeys</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#buildOverlay">buildOverlay</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#buildPreferredWindow">buildPreferredWindow</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#buildTemplate">buildTemplate</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#buildWindow">buildWindow</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#buildWindowFilter">buildWindowFilter</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#buildWindowTemplates">buildWindowTemplates</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#buildWindowed">buildWindowed</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#calculateCanvasTransparency">calculateCanvasTransparency</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#calculateCoordsFromChunked">calculateCoordsFromChunked</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#calculateRelativeLuminance">calculateRelativeLuminance</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#clampWindowPosition">clampWindowPosition</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#closeLayoutPreview">closeLayoutPreview</a></span></li><li class="nav-item"><span class="nav-item-type type-member">M</span><span class="nav-item-name"><a href="global.html#colorpalette">colorpalette</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#colorpaletteForBlueMarble">colorpaletteForBlueMarble</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#consoleError">consoleError</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#consoleLog">consoleLog</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#consoleWarn">consoleWarn</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#convertTemplateToBlob">convertTemplateToBlob</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#convertTemplateToImage">convertTemplateToImage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#createConfetti">createConfetti</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#createJSON">createJSON</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#createObserverBody">createObserverBody</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#createTemplate">createTemplate</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#createTemplateTiles">createTemplateTiles</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#deleteTemplate">deleteTemplate</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#disableTemplate">disableTemplate</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#dispose">dispose</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#downloadAllTemplates">downloadAllTemplates</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#downloadAllTemplatesFromStorage">downloadAllTemplatesFromStorage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#downloadTemplate">downloadTemplate</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#drawTemplateOnTile">drawTemplateOnTile</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#enableTemplate">enableTemplate</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#enableWindowDrawDepth">enableWindowDrawDepth</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#encodedToNumber">encodedToNumber</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#escapeHTML">escapeHTML</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#findTemplatePixelRuns">findTemplatePixelRuns</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#fitGridWindows">fitGridWindows</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getChunkedOrigin">getChunkedOrigin</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getIncorrectHighlightColorID">getIncorrectHighlightColorID</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getIncorrectHighlightMode">getIncorrectHighlightMode</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getObserverBody">getObserverBody</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getTemplateStatisticsState">getTemplateStatisticsState</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#getWplaceVersion">getWplaceVersion</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleDisplayError">handleDisplayError</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleDisplayStatus">handleDisplayStatus</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleDrag">handleDrag</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleMinimization">handleMinimization</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleResize">handleResize</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleWindowClose">handleWindowClose</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#handleWindowOpen">handleWindowOpen</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#hexToRGB">hexToRGB</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#importJSON">importJSON</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#initializeWindowState">initializeWindowState</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#inject">inject</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#localizeDate">localizeDate</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#localizeDuration">localizeDuration</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#localizeNumber">localizeNumber</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#localizePercent">localizePercent</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#negativeSafeModulo">negativeSafeModulo</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#numberToEncoded">numberToEncoded</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#observe">observe</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#onCoordinatesChanged">onCoordinatesChanged</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#onTemplatesChanged">onTemplatesChanged</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#refreshColorList">refreshColorList</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#requestCanvasRefresh">requestCanvasRefresh</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#requestCurrentUserData">requestCurrentUserData</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#resolveWplaceTheme">resolveWplaceTheme</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#rgbToHex">rgbToHex</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#saveUserStorage">saveUserStorage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#saveUserStorageNow">saveUserStorageNow</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#saveWindowState">saveWindowState</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#serverTPtoDisplayTP">serverTPtoDisplayTP</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#setApiManager">setApiManager</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#setColorFiltered">setColorFiltered</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#setColorsFiltered">setColorsFiltered</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#setHighlightPattern">setHighlightPattern</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#setIncorrectHighlightColor">setIncorrectHighlightColor</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#setPaintAreaHotkey">setPaintAreaHotkey</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#setSettingsManager">setSettingsManager</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#setTemplateEnabled">setTemplateEnabled</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#setTemplatesShouldBeDrawn">setTemplatesShouldBeDrawn</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#setWindowMain">setWindowMain</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#shouldAutoOpen">shouldAutoOpen</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#sleep">sleep</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#spontaneousResponseListener">spontaneousResponseListener</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#startPaintAreaSelectionBridge">startPaintAreaSelectionBridge</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#startTemplateStorageSync">startTemplateStorageSync</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#stopPaintAreaSelectionBridge">stopPaintAreaSelectionBridge</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#stopSpontaneousResponseListener">stopSpontaneousResponseListener</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#syncTemplatesFromStorage">syncTemplatesFromStorage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#syncWplaceTheme">syncWplaceTheme</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#teleportToTemplate">teleportToTemplate</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#toggleFlag">toggleFlag</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#toggleIncorrectHighlightColor">toggleIncorrectHighlightColor</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#uint8ToBase64">uint8ToBase64</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#updateColorList">updateColorList</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#updateInnerHTML">updateInnerHTML</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#updateUserStorage">updateUserStorage</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#viewCanvasInNewTab">viewCanvasInNewTab</a></span></li><li class="nav-item"><span class="nav-item-type type-function">F</span><span class="nav-item-name"><a href="global.html#waitForDOMReady">waitForDOMReady</a></span></li>
+</nav>
+
+<div id="main">
+    
+    <h1 class="page-title">WindowLayout.js</h1>
+    
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>import {GRID_STEP, GRID_WINDOWS, fitGridWindows, normalizeGridLayout, snapGrid} from './windowGrid.js';
+
+const layouts = new WeakMap();
+const windowLayouts = new WeakMap();
+export const layoutForWindow = element => windowLayouts.get(element);
+export function getWindowLayout(manager) {
+  if (!manager?.userSettings) {return null;}
+  if (!layouts.has(manager)) {layouts.set(manager, new WindowLayout(manager));}
+  return layouts.get(manager);
+}
+
+const MIN_SIZES = {
+  windowMain: {width: 200, height: 150},
+  windowTemplates: {width: 300, height: 200},
+  windowSettings: {width: 250, height: 200},
+  windowFilter: {width: 300, height: 200},
+  windowFilterHorizontal: {width: 350, height: 200},
+  windowFilterFullscreen: {width: 350, height: 250}
+};
+
+function keyForWindow(element, owner) {
+  if (owner.windowStateKey !== 'windowFilter') {return owner.windowStateKey;}
+  if (!element.classList.contains('bm-windowed')) {return 'windowFilterFullscreen';}
+  return element.classList.contains('bm-filter-layout-horizontal') ? 'windowFilterHorizontal' : 'windowFilter';
+}
+
+/** One always-on 50 px grid coordinator per workspace.
+ * Automatic fitting adapts to smaller browser windows without overwriting preferred geometry.
+ */
+class WindowLayout {
+  constructor(manager) {
+    this.manager = manager;
+    manager.userSettings.gridLayout = normalizeGridLayout(manager.userSettings.gridLayout);
+    this.windows = new Map();
+    this.frame = null;
+    this.gesture = null;
+    this.onResize = () => this.schedule();
+  }
+
+  get enabled() {return true;}
+  get preferences() {return this.manager.userSettings.gridLayout.windows;}
+
+  save() {
+    void Promise.resolve(this.manager.saveUserStorageNow?.()).catch(error => {
+      console.error('Chromora: Could not save window layout.', error);
+    });
+  }
+
+  register(element, owner) {
+    const key = keyForWindow(element, owner);
+    if (!GRID_WINDOWS.includes(key)) {return;}
+    if (this.windows.get(key)?.element === element) {return;}
+    const entry = {element, owner, key};
+    this.windows.set(key, entry);
+    windowLayouts.set(element, this);
+    if (this.windows.size === 1) {
+      window.addEventListener('resize', this.onResize);
+      this.visibilityObserver = new MutationObserver(() => this.schedule());
+      this.visibilityObserver.observe(document.body, {attributes: true, attributeFilter: ['class']});
+    }
+    const observer = new MutationObserver(() => {
+      const nextKey = keyForWindow(element, owner);
+      if (nextKey !== entry.key &amp;&amp; GRID_WINDOWS.includes(nextKey)) {
+        if (this.windows.get(entry.key) === entry) {this.windows.delete(entry.key);}
+        entry.key = nextKey;
+        this.windows.set(nextKey, entry);
+        this.ensurePreference(entry);
+      }
+      this.schedule();
+    });
+    observer.observe(element, {attributes: true, attributeFilter: ['class']});
+    const onPointer = event => this.pointerDown(event, entry);
+    const onKey = event => this.keyDown(event, entry);
+    element.addEventListener('pointerdown', onPointer, true);
+    element.addEventListener('keydown', onKey, true);
+    let grip = element.querySelector('.bm-resize-corner');
+    if (!grip) {
+      grip = document.createElement('div');
+      grip.className = 'bm-grid-resize bm-resize-corner';
+      grip.tabIndex = 0;
+      grip.setAttribute('role', 'button');
+      grip.setAttribute('aria-label', 'Resize window in 50 pixel steps with arrow keys');
+      element.appendChild(grip);
+    }
+    owner.addWindowCleanup(element, () => {
+      observer.disconnect();
+      element.removeEventListener('pointerdown', onPointer, true);
+      element.removeEventListener('keydown', onKey, true);
+      if (this.gesture?.entry === entry) {this.endGesture(false);}
+      if (this.windows.get(entry.key) === entry) {this.windows.delete(entry.key);}
+      windowLayouts.delete(element);
+      if (!this.windows.size) {
+        window.removeEventListener('resize', this.onResize);
+        this.visibilityObserver?.disconnect();
+        document.documentElement.classList.remove('bm-layout-editing');
+        cancelAnimationFrame(this.frame);
+        this.frame = null;
+      } else {this.schedule();}
+    });
+    this.ensurePreference(entry);
+    this.render();
+  }
+
+  ensurePreference({element, key}) {
+    if (this.preferences[key]) {return;}
+    const rect = element.getBoundingClientRect();
+    if (!rect.width || !rect.height) {return;}
+    const isFilterKey = key === 'windowFilter' || key === 'windowFilterHorizontal' || key === 'windowFilterFullscreen';
+    const state = this.manager.userSettings[isFilterKey ? 'windowFilter' : key];
+    const min = MIN_SIZES[key] ?? {width: 200, height: 150};
+
+    let x = Number.isFinite(Number(state?.x)) ? Number(state.x) : rect.x;
+    let y = Number.isFinite(Number(state?.y)) ? Number(state.y) : rect.y;
+    let width = Number.isFinite(Number(state?.width)) ? Number(state.width) : rect.width;
+    let height = state?.collapsed
+      ? (Number.isFinite(Number(state?.height)) ? Number(state.height) : 300)
+      : (Number.isFinite(Number(state?.height)) ? Number(state.height) : rect.height);
+
+    if (key === 'windowFilterHorizontal') {
+      const horiz = state?.layoutSizes?.horizontal;
+      x = Number.isFinite(Number(horiz?.x)) ? Number(horiz.x) : Math.max(0, rect.x);
+      y = Number.isFinite(Number(horiz?.y)) ? Number(horiz.y) : Math.max(0, rect.y);
+      width = Number.isFinite(Number(horiz?.width))
+        ? Number(horiz.width)
+        : Math.min(800, Math.max(min.width, snapGrid(window.innerWidth - 100)));
+      height = Number.isFinite(Number(horiz?.height)) ? Math.max(min.height, Number(horiz.height)) : 200;
+    } else if (key === 'windowFilter') {
+      const vert = state?.layoutSizes?.vertical;
+      if (Number.isFinite(Number(vert?.x))) {x = Number(vert.x);}
+      if (Number.isFinite(Number(vert?.y))) {y = Number(vert.y);}
+      if (Number.isFinite(Number(vert?.width))) {width = Number(vert.width);}
+      if (Number.isFinite(Number(vert?.height))) {height = Number(vert.height);}
+      width = Math.max(350, width);
+      height = Math.max(350, height);
+    }
+
+    this.preferences[key] = {
+      x: Math.max(0, snapGrid(x)),
+      y: Math.max(0, snapGrid(y)),
+      width: Math.max(min.width, snapGrid(width)),
+      height: Math.max(min.height, snapGrid(height))
+    };
+  }
+
+  schedule() {
+    if (this.frame != null) {return;}
+    this.frame = requestAnimationFrame(() => {this.frame = null; this.render();});
+  }
+
+  render(priority) {
+    if (document.body.classList.contains('bm-template-coordinate-mode')) {return;}
+    const entries = [...this.windows.values()].filter(({element}) => element.isConnected
+      &amp;&amp; !element.classList.contains('bm-window-closing') &amp;&amp; element.getBoundingClientRect().width);
+    const preferred = entries.filter(entry => this.preferences[entry.key]).map(({key, element}) => ({key,
+      ...this.preferences[key], ...(this.gesture?.entry.key === key ? this.gesture.preview : {}),
+      collapsed: element.classList.contains('bm-window-collapsed')}));
+    this.fitted = fitGridWindows(preferred, window.innerWidth, window.innerHeight,
+      priority ?? this.manager.userSettings.gridLayout.priority);
+    for (const {key, element} of entries) {
+      const rect = this.fitted[key];
+      if (!rect) {continue;}
+      element.style.setProperty('--bm-grid-width', `${rect.width}px`);
+      element.style.setProperty('--bm-grid-height', `${rect.height}px`);
+      if (!element.classList.contains('bm-grid-window')) {element.classList.add('bm-grid-window');}
+      for (const [name, value] of Object.entries({left: '0px', top: '0px', right: 'auto',
+        width: `${rect.width}px`, height: `${rect.height}px`, 'min-width': '0px', 'min-height': '0px',
+        'max-width': 'none', 'max-height': 'none', transform: `translate3d(${rect.x}px, ${rect.y}px, 0)`})) {
+        const cssPriority = ['width', 'height', 'min-width', 'min-height', 'max-width', 'max-height'].includes(name) ? 'important' : '';
+        if (element.style.getPropertyValue(name) !== value || element.style.getPropertyPriority(name) !== cssPriority) {
+          element.style.setProperty(name, value, cssPriority);
+        }
+      }
+    }
+  }
+
+  target(event) {
+    const resize = event.target.closest('.bm-resize-corner');
+    const drag = event.target.closest('.bm-dragbar');
+    if (!resize &amp;&amp; (!drag || event.target.closest('button, a, input, select, textarea'))) {return null;}
+    return resize ? 'resize' : 'move';
+  }
+
+  keyDown(event, entry) {
+    const mode = this.target(event);
+    if (!mode || (mode === 'move' &amp;&amp; event.target !== entry.element.querySelector('.bm-dragbar'))) {return;}
+    const directions = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
+    if (!directions[event.key] &amp;&amp; event.key !== 'Home') {return;}
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (mode === 'resize' &amp;&amp; entry.element.classList.contains('bm-window-collapsed')) {return;}
+    const rect = entry.element.getBoundingClientRect();
+    const min = MIN_SIZES[entry.key] ?? {width: 200, height: 150};
+    const [dx, dy] = directions[event.key] ?? [0, 0];
+    this.commit(entry, mode === 'resize'
+      ? {width: Math.max(min.width, snapGrid(rect.width + dx * GRID_STEP)), height: Math.max(min.height, snapGrid(rect.height + dy * GRID_STEP))}
+      : {x: event.key === 'Home' ? 0 : Math.max(0, snapGrid(rect.x + dx * GRID_STEP)),
+        y: event.key === 'Home' ? 0 : Math.max(0, snapGrid(rect.y + dy * GRID_STEP))});
+  }
+
+  commit(entry, changes) {
+    this.manager.userSettings.gridLayout.priority = entry.key;
+    Object.assign(this.preferences[entry.key], changes);
+    this.render(entry.key);
+    // Only the window explicitly edited changes its saved preference. Neighbours
+    // and any small-screen fitting remain temporary projections.
+    const actual = this.fitted?.[entry.key];
+    if (actual) {
+      if (changes.x != null) {this.preferences[entry.key].x = actual.x;}
+      if (changes.y != null) {this.preferences[entry.key].y = actual.y;}
+      if (changes.width != null) {this.preferences[entry.key].width = actual.width;}
+      if (changes.height != null) {this.preferences[entry.key].height = actual.height;}
+    }
+    this.save();
+  }
+
+  pointerDown(event, entry) {
+    entry.owner?.bringWindowToFront?.(entry.element);
+    const mode = this.target(event);
+    if (!mode) {return;}
+    event.stopImmediatePropagation();
+    if (this.gesture || event.button !== 0
+      || (mode === 'resize' &amp;&amp; entry.element.classList.contains('bm-window-collapsed'))) {return;}
+    event.preventDefault();
+    const start = entry.element.getBoundingClientRect();
+    const min = MIN_SIZES[entry.key] ?? {width: 200, height: 150};
+    const gesture = this.gesture = {entry, mode, start, x: event.clientX, y: event.clientY,
+      preview: {}, pointerID: event.pointerId, capture: event.target, previousSelect: document.body.style.userSelect};
+    document.body.style.userSelect = 'none';
+    document.documentElement.classList.add('bm-layout-editing');
+    entry.element.classList.add('bm-window-interacting');
+    const move = next => {
+      if (next.pointerId !== gesture.pointerID) {return;}
+      const dx = next.clientX - gesture.x, dy = next.clientY - gesture.y;
+      gesture.preview = mode === 'resize'
+        ? {width: Math.max(min.width, snapGrid(start.width + dx)), height: Math.max(min.height, snapGrid(start.height + dy))}
+        : {x: Math.max(0, snapGrid(start.x + dx)), y: Math.max(0, snapGrid(start.y + dy))};
+      this.render(entry.key);
+    };
+    const up = next => {if (next.pointerId === gesture.pointerID) {this.endGesture(next.type === 'pointerup');}};
+    const blur = () => this.endGesture(false);
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    window.addEventListener('blur', blur);
+    gesture.capture.addEventListener('lostpointercapture', up);
+    gesture.cleanup = () => {
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up); window.removeEventListener('blur', blur);
+      gesture.capture.removeEventListener('lostpointercapture', up);
+    };
+    gesture.capture.setPointerCapture?.(gesture.pointerID);
+  }
+
+  endGesture(commit) {
+    const gesture = this.gesture;
+    if (!gesture) {return;}
+    this.gesture = null;
+    gesture.cleanup();
+    if (gesture.capture.hasPointerCapture?.(gesture.pointerID)) {gesture.capture.releasePointerCapture(gesture.pointerID);}
+    document.body.style.userSelect = gesture.previousSelect;
+    document.documentElement.classList.remove('bm-layout-editing');
+    gesture.entry.element.classList.remove('bm-window-interacting');
+    if (commit &amp;&amp; Object.keys(gesture.preview).length) {this.commit(gesture.entry, gesture.preview);}
+    else {this.render();}
+  }
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+</div>
+
+<br class="clear">
+
+<footer>
+    Generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.5</a> on Wed Dec 23 2026 02:14:25 GMT+0000 (Coordinated Universal Time) using the Minami theme.
+</footer>
+
+<script>prettyPrint();</script>
+<script src="scripts/linenumber.js"></script>
+</body>
+</html>
